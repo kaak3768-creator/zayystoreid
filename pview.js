@@ -42,7 +42,6 @@
       <button type="button" class="pv-x" id="pvX" aria-label="Tutup">×</button>
       <div class="pv-gal">
         <div class="pv-stage" id="pvStage">
-          <div class="pv-badges" id="pvBadges"></div>
           <div class="pv-art"><b>ZAYY<br>STORE</b></div>
           <img class="pv-main" id="pvMain" alt="" draggable="false">
           <button type="button" class="pv-nav prev" id="pvPrev" aria-label="Foto sebelumnya">‹</button>
@@ -105,6 +104,7 @@
 
     const ci = catInfo(p.cat);
     g("pvChips").innerHTML = (ci ? `<span class="pv-chip">${esc(ci.c.icon)} ${esc(ci.name)}</span>` : "")
+      + (p.featured ? '<span class="pv-chip hot">🔥 Terlaris</span>' : "") + (p.bundle ? '<span class="pv-chip bun">★ Paket hemat</span>' : "")
       + (p.auto ? '<span class="pv-chip fast">⚡ Proses instan</span>' : '<span class="pv-chip quick">🕒 Pembuatan cepat</span>');
     g("pvTitle").textContent = p.name;
     g("pvTag").textContent = p.detail ? (p.desc || "") : "";
@@ -122,7 +122,6 @@
     g("pvWas").textContent = save ? money(p.worth) : "";
     g("pvPrice").textContent = money(p.price);
     g("pvSave").textContent = save ? `Hemat ${money(save)}` : "";
-    g("pvBadges").innerHTML = (p.featured ? '<span class="hot">🔥 TERLARIS</span>' : "") + (p.bundle ? '<span class="bun">★ PAKET HEMAT</span>' : "");
     buy.disabled = p.stock === 0;
     buy.textContent = p.stock === 0 ? "Stok habis" : "🛒 Tambah ke keranjang";
 
