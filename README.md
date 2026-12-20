@@ -36,11 +36,19 @@ Setelah lancar, ganti `KIPAY_API_KEY` ke key production → tombol simulasi hila
 
 ## Admin Panel
 1. Klik **Login** di toko, masuk dengan akun admin (bawaan `admin122@gmail.com` / `admin123`) → tombol **Admin Panel** muncul di samping tombol Keluar. **Ganti kredensial ini** lewat env `ADMIN_EMAIL` & `ADMIN_PASSWORD`.
-2. Isi Admin Panel: **Produk** (foto, nama, harga, deskripsi, pesan setelah bayar), **List User**, **Riwayat Transaksi** (berhasil / pending / gagal + akun pembeli), **Aktivitas Akun** (terakhir buka web & total kunjungan).
+2. Isi Admin Panel: **Produk** (foto sampul, foto galeri, nama, harga, deskripsi singkat & lengkap, pesan setelah bayar), **List User**, **Riwayat Transaksi** (berhasil / pending / gagal + akun pembeli), **Aktivitas Akun** (terakhir buka web & total kunjungan).
 3. Semua data (produk, akun, riwayat) disimpan di Upstash Redis → **Redis wajib** untuk fitur ini.
 4. Password pengguna disimpan sebagai hash (scrypt), tidak bisa dilihat; admin bisa **Reset password** bila pengguna lupa.
 5. Tombol "Simulasikan pembayaran berhasil" (sandbox) hanya muncul & hanya berfungsi untuk admin.
 6. Kode promo: `COUPONS` di `lib/catalog.js`.
+
+## Halaman produk (foto di kiri, deskripsi di kanan)
+Saat produk diklik (kartu atau tombol "Lihat detail"), terbuka halaman produk: **foto-foto di kiri** (pilih lewat thumbnail, panah, geser jari, atau tombol ← →; klik foto untuk memperbesar) dan **deskripsi di kanan**, dengan tombol beli yang selalu terlihat. Di HP tampil sebagai lembar dari bawah. Mendukung mode malam, dan link bagikan `?p=idProduk` langsung membuka halaman produk itu.
+Diisi lewat Admin Panel → form produk:
+- **Foto sampul**: tampil di kartu produk dan jadi foto pertama di halaman produk.
+- **Foto dalam produk (galeri)**: maksimal 8, bisa pilih banyak sekaligus, atur urutan dengan ◀ ▶, hapus dengan ✕. Foto otomatis dikecilkan.
+- **Deskripsi singkat**: tampil di kartu produk. **Deskripsi lengkap**: tampil di sebelah foto (maks 4000 karakter). Awali baris dengan `-` untuk poin-poin; baris pendek berakhiran `:` jadi judul bagian.
+File: `pview.js` + `pview.css` (hapus keduanya beserta barisnya di index.html bila tidak ingin dipakai). Foto disimpan di Redis (`zs:img:<id>` sampul, `zs:gimg:<id>:<kode>` galeri) dan disajikan oleh `api/img.js`.
 
 ## Mode tanpa Redis
 Produk, akun & Admin Panel **tidak berfungsi** (etalase kosong). **Redis wajib.**
