@@ -26,9 +26,6 @@ html.pv-lock{overflow:hidden}
 .pv-art{display:none;text-align:center;padding:10px}
 .pv-stage.is-empty .pv-art{display:block}
 .pv-art b{display:block;font-family:"Lilita One",Poppins,sans-serif;font-weight:400;font-size:clamp(46px,9vw,84px);line-height:.98;color:#ffd23f;-webkit-text-stroke:9px #17335f;paint-order:stroke fill;text-shadow:0 6px 0 #17335f;letter-spacing:1px}
-.pv-badges{position:absolute;left:0;top:14px;z-index:3;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
-.pv-badges span{font-size:11px;font-weight:800;color:#fff;padding:6px 13px 6px 11px;border-radius:0 12px 12px 0;box-shadow:0 4px 10px #0003;letter-spacing:.3px}
-.pv-badges .hot{background:linear-gradient(135deg,#ff2d55,#ff7a1a)}.pv-badges .bun{background:linear-gradient(135deg,#ffd23f,#ff9f1a);color:#3a2300}
 .pv-nav{position:absolute;top:50%;z-index:4;width:44px;height:44px;margin-top:-22px;border:0;border-radius:50%;background:#ffffffee;color:#0b2447;font-size:28px;line-height:1;cursor:pointer;
   box-shadow:0 6px 16px #0003;display:grid;place-items:center;padding:0 0 3px;transition:transform .15s,background .15s,opacity .2s}
 .pv-nav:hover{background:var(--pv-gold);transform:scale(1.1)}.pv-nav.prev{left:12px}.pv-nav.next{right:12px}
@@ -51,6 +48,7 @@ html.pv-lock{overflow:hidden}
 .pv-scroll{flex:1;overflow-y:auto;padding:30px 28px 14px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9ccdf4 transparent}
 .pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 46px 12px 0}
 .pv-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:20px;background:var(--pv-soft);color:#0a73c4}
+.pv-chip.hot{background:linear-gradient(135deg,#ff2d55,#ff7a1a);color:#fff}.pv-chip.bun{background:linear-gradient(135deg,#ffd23f,#ff9f1a);color:#3a2300}
 .pv-chip.fast{background:#dcfaea;color:#0b8a4b}.pv-chip.quick{background:#fff1d6;color:#b36200}
 .pv-info h2{font-family:"Lilita One",Poppins,sans-serif;font-weight:400;font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 6px;color:var(--pv-navy);letter-spacing:.2px;word-break:break-word}
 .pv-tag{margin:0 0 12px;color:var(--pv-mute);font-size:14px;line-height:1.6}.pv-tag:empty{display:none}
