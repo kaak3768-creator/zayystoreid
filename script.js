@@ -154,7 +154,7 @@ document.addEventListener("click",e=>{
 const DEMO={categories:[{id:"skins",name:"Skins",icon:"🧍"},{id:"premium",name:"Minecraft Premium",icon:"💎"},{id:"server",name:"Server Premium",icon:"🖥️"},{id:"plugin",name:"Plugin Server",icon:"🔌"},{id:"mod",name:"Mod Premium",icon:"🧩",subs:[{id:"mod-bedrock",name:"Mod Minecraft Bedrock"},{id:"mod-java",name:"Mod Minecraft Java"}]},{id:"setup",name:"Jasa Setup Server",icon:"🛠️"}],
   products:[["Custom Skin Minecraft",30000,"skins",1],["Bundle Akun Java + Skin",199000,"premium",1],["Server Minecraft 2GB",25000,"server",1],["Plugin EssentialsX Pro",25000,"plugin"],["Mod Dragon (Bedrock)",40000,"mod-bedrock",1],["Mod Tech (Java)",45000,"mod-java"],["Jasa Setup Server",50000,"setup"]].map(([name,price,cat,featured],i)=>({id:"demo"+i,name,price,cat,featured:!!featured,desc:"Contoh tampilan — data asli muncul saat web berjalan di server.",img:null}))};
 async function loadProducts(demo){
-  const card=(p,hot)=>`<article class="product-card sv-card" data-id="${esc(p.id)}" data-cat="${esc(p.cat||"")}"><div class="sv-img g-account${p.img?" has-photo":""}">${hot?'<span class="sv-hot-tag">🔥 TERLARIS</span>':""}${p.bundle?'<span class="sv-bundle">★ PAKET HEMAT</span>':""}${p.img?`<img class="sv-photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="sv-art"><b>ZAYY<br>STORE</b></div>'}</div><div class="sv-body">${catChip(p.cat)}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${p.bundle?`<ul class="sv-inc">${p.bundle.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}${p.detail?`<button type="button" class="sv-detail" data-detail="${esc(p.id)}">ℹ️ Lihat detail</button>`:""}<div class="zs-meta">${p.auto?'<span class="zs-proc fast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>PROSES INSTANT</span>':'<span class="zs-proc quick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>PEMBUATAN CEPAT</span>'}<span class="zs-rate" aria-label="Rating 5 dari 5"><b class="st1">★</b><em>5</em></span></div><div class="sv-price">${p.bundle&&p.worth>p.price?`<s>${money(p.worth)}</s><em>Hemat ${money(p.worth-p.price)}</em>`:""}<strong>${money(p.price)}</strong></div>${p.stock!=null?`<div class="sv-stock${p.stock===0?" out":""}">${p.stock===0?"Stok habis":"Stok tersisa: "+p.stock}</div>`:""}<button class="add-cart sv-buy${p.stock===0?" soldout":""}" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-price="${p.price}" data-stock="${p.stock==null?"":p.stock}" aria-label="Tambah ${esc(p.name)} ke keranjang">${p.stock===0?"Stok Habis":"🛒 Beli Sekarang"}</button></div></article>`;
+  const card=(p,hot)=>`<article class="product-card sv-card" data-id="${esc(p.id)}" data-cat="${esc(p.cat||"")}"><div class="sv-img g-account${p.img?" has-photo":""}">${hot?'<span class="sv-hot-tag">🔥 TERLARIS</span>':""}${p.bundle?'<span class="sv-bundle">★ PAKET HEMAT</span>':""}${p.img?`<img class="sv-photo" src="${esc(p.img)}" alt="${esc(p.name)}" loading="lazy">`:'<div class="sv-art"><b>ZAYY<br>STORE</b></div>'}${p.gallery&&p.gallery.length?`<span class="pv-photos">📷 ${p.gallery.length+(p.img?1:0)}</span>`:""}</div><div class="sv-body">${catChip(p.cat)}<h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>${p.bundle?`<ul class="sv-inc">${p.bundle.map(n=>`<li>${esc(n)}</li>`).join("")}</ul>`:""}<button type="button" class="sv-detail pv-open" data-detail="${esc(p.id)}">👁 Lihat detail</button><div class="zs-meta">${p.auto?'<span class="zs-proc fast"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>PROSES INSTANT</span>':'<span class="zs-proc quick"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 7v5.5l3.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>PEMBUATAN CEPAT</span>'}<span class="zs-rate" aria-label="Rating 5 dari 5"><b class="st1">★</b><em>5</em></span></div><div class="sv-price">${p.bundle&&p.worth>p.price?`<s>${money(p.worth)}</s><em>Hemat ${money(p.worth-p.price)}</em>`:""}<strong>${money(p.price)}</strong></div>${p.stock!=null?`<div class="sv-stock${p.stock===0?" out":""}">${p.stock===0?"Stok habis":"Stok tersisa: "+p.stock}</div>`:""}<button class="add-cart sv-buy${p.stock===0?" soldout":""}" data-id="${esc(p.id)}" data-name="${esc(p.name)}" data-price="${p.price}" data-stock="${p.stock==null?"":p.stock}" aria-label="Tambah ${esc(p.name)} ke keranjang">${p.stock===0?"Stok Habis":"🛒 Beli Sekarang"}</button></div></article>`;
   const grid=$("#productGrid");
   try{
     const data=demo||await (await fetch("/api/products")).json(); const list=data.products||[];
@@ -180,22 +180,4 @@ if (cart.length) refreshQuote();
 window.toast = toast;
 // Setelah pesanan dibuat, keranjang dikosongkan (pesanan tersimpan di "Pesanan Saya").
 document.addEventListener("zs:ordercreated", () => { cart = []; coupon = ""; quote = null; saveCart(); renderCart(); });
-
-/* ===================== DETAIL PRODUK ===================== */
-(() => {
-  const ov = $("#detailOverlay"), close = () => ov.classList.remove("open");
-  document.addEventListener("click", e => {
-    const b = e.target.closest(".sv-detail"); if (!b) return;
-    const p = (window.ZS_LIST || []).find(x => x.id === b.dataset.detail); if (!p) return;
-    $("#dtTitle").textContent = p.name;
-    $("#dtPrice").textContent = money(p.price) + (p.stock != null ? " • " + (p.stock === 0 ? "Stok habis" : "Stok " + p.stock) : "");
-    $("#dtDesc").textContent = p.desc || "";
-    $("#dtBody").textContent = p.detail || "";
-    $("#dtBuy").dataset.id = p.id;
-    ov.classList.add("open");
-  });
-  $("#dtBuy").addEventListener("click", e => { const btn = document.querySelector(`.add-cart[data-id="${e.currentTarget.dataset.id}"]`); close(); if (btn) btn.click(); });
-  $("#dtClose").addEventListener("click", close);
-  ov.addEventListener("click", e => { if (e.target === ov) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-})();
+/* Halaman detail produk (foto di kiri, deskripsi di kanan) ada di pview.js */

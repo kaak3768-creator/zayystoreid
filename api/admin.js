@@ -2,7 +2,9 @@
 /**
  * API Admin Panel (semua butuh sesi admin: header Authorization: Bearer <token dari /api/auth>)
  *  GET  ?action=products | users | orders | activity
- *  POST {action:"save-product", id?, name, price, desc, delivery, needsUsername, cat (id kategori, wajib), featured?: bool, bundle?: [idProduk,...], image?}
+ *  POST {action:"save-product", id?, name, price, desc (singkat, di kartu), detail (deskripsi lengkap, di halaman produk), delivery, needsUsername, cat (id kategori, wajib), featured?: bool, bundle?: [idProduk,...], image? (foto sampul), removeImage?: bool}
+ *  POST {action:"add-gallery", id, image}            -> tambah 1 foto galeri (maks 8), balasan: {token, gallery}
+ *  POST {action:"set-gallery", id, order:[token,..]} -> atur urutan galeri; foto yang tidak ada di daftar dihapus
  *  POST {action:"delete-product", id}
  *  POST {action:"reset-password", email, password}
  */
@@ -12,6 +14,9 @@ const store = require('../lib/store');
 const { getProducts, CAT_IDS } = require('../lib/catalog');
 
 const IMG_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const MAX_IMG_CHARS = 900_000;            // batas ukuran 1 foto (data URL)
+const MAX_GALLERY = 8;                    // jumlah maksimal foto galeri per produk
+const TOK_RE = /^[a-f0-9]{8}$/;
 
 async function allUsers() {
   const emails = await store.smembers('zs:users');
@@ -110,7 +115,7 @@ module.exports = handler(async (req, res) => {
           p.bundle = ids;
         }
       }
-      Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 2000), needsUsername: !!b.needsUsername, type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
+      Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 4000), needsUsername: !!b.needsUsername, type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
       if (p.type === 'auto' && !p.autoText) throw new HttpError(400, 'Produk otomatis wajib mengisi teks yang akan dikirim ke pembeli.');
       let stockVal = null;                                  // kosong = tanpa batas
       if (b.stock !== '' && b.stock !== null && b.stock !== undefined) {
@@ -118,14 +123,44 @@ module.exports = handler(async (req, res) => {
         if (!Number.isInteger(stockVal) || stockVal < 0 || stockVal > 100000) throw new HttpError(400, 'Stok harus bilangan bulat 0–100.000 (kosongkan bila tanpa batas).');
       }
       if (b.image) {
-        if (!IMG_RE.test(b.image) || b.image.length > 900_000) throw new HttpError(400, 'Foto tidak valid / terlalu besar (maks ±600 KB).');
+        if (!IMG_RE.test(b.image) || b.image.length > MAX_IMG_CHARS) throw new HttpError(400, 'Foto tidak valid / terlalu besar (maks ±600 KB).');
         await store.setJson(`zs:img:${p.id}`, b.image, 0);
         p.img = Date.now().toString(36);
+      } else if (b.removeImage && p.img) {                 // hapus foto sampul
+        await store.del(`zs:img:${p.id}`).catch(() => {});
+        delete p.img;
       }
       await store.setJson('zs:products', list, 0);
       if (stockVal === null) await store.del(`zs:stock:${p.id}`).catch(() => {});
       else await store.setNum(`zs:stock:${p.id}`, stockVal);
       return send(res, 200, { ok: true, product: p });
+    }
+
+    if (b.action === 'add-gallery') {                       // tambah 1 foto galeri (dikirim satu-satu supaya request kecil)
+      const list = (await store.getJson('zs:products')) || [];
+      const p = list.find((x) => x.id === b.id);
+      if (!p) throw new HttpError(404, 'Produk tidak ditemukan. Simpan produk dulu.');
+      p.gallery = Array.isArray(p.gallery) ? p.gallery : [];
+      if (p.gallery.length >= MAX_GALLERY) throw new HttpError(400, `Foto dalam produk maksimal ${MAX_GALLERY}.`);
+      if (!IMG_RE.test(String(b.image || '')) || b.image.length > MAX_IMG_CHARS) throw new HttpError(400, 'Foto tidak valid / terlalu besar (maks ±600 KB).');
+      const token = crypto.randomBytes(4).toString('hex');
+      await store.setJson(`zs:gimg:${p.id}:${token}`, b.image, 0);
+      p.gallery.push(token);
+      await store.setJson('zs:products', list, 0);
+      return send(res, 200, { ok: true, token, gallery: p.gallery });
+    }
+
+    if (b.action === 'set-gallery') {                       // atur urutan; token yang tidak disebut = dihapus
+      const list = (await store.getJson('zs:products')) || [];
+      const p = list.find((x) => x.id === b.id);
+      if (!p) throw new HttpError(404, 'Produk tidak ditemukan.');
+      const have = Array.isArray(p.gallery) ? p.gallery : [];
+      const order = [...new Set((Array.isArray(b.order) ? b.order : []).map(String))];
+      if (order.length > MAX_GALLERY || order.some((t) => !TOK_RE.test(t) || !have.includes(t))) throw new HttpError(400, 'Daftar foto tidak valid.');
+      for (const t of have) if (!order.includes(t)) await store.del(`zs:gimg:${p.id}:${t}`).catch(() => {});
+      if (order.length) p.gallery = order; else delete p.gallery;
+      await store.setJson('zs:products', list, 0);
+      return send(res, 200, { ok: true, gallery: order });
     }
 
     if (b.action === 'mark-shipped') {
@@ -138,8 +173,10 @@ module.exports = handler(async (req, res) => {
 
     if (b.action === 'delete-product') {
       const list = (await store.getJson('zs:products')) || [];
-      if (!list.some((x) => x.id === b.id)) throw new HttpError(404, 'Produk tidak ditemukan.');
+      const gone = list.find((x) => x.id === b.id);
+      if (!gone) throw new HttpError(404, 'Produk tidak ditemukan.');
       await store.setJson('zs:products', list.filter((x) => x.id !== b.id), 0);
+      for (const t of Array.isArray(gone.gallery) ? gone.gallery : []) await store.del(`zs:gimg:${b.id}:${t}`).catch(() => {});
       await store.del(`zs:img:${b.id}`).catch(() => {});
       await store.del(`zs:stock:${b.id}`).catch(() => {});
       return send(res, 200, { ok: true });

@@ -35,6 +35,7 @@ module.exports = handler(async (req, res) => {
     return {
       id: p.id, name: p.name, price: p.price, desc: p.desc || '', ...(p.cat ? { cat: p.cat } : {}), ...(p.featured ? { featured: true } : {}), ...(p.type === 'auto' ? { auto: true } : {}), ...(p.stock != null ? { stock: p.stock } : {}), ...(p.detail ? { detail: p.detail } : {}),
       img: p.img ? `/api/img?id=${p.id}&v=${p.img}` : null,
+      ...(Array.isArray(p.gallery) && p.gallery.length ? { gallery: p.gallery.map((t) => `/api/img?id=${p.id}&g=${t}`) } : {}),
       ...(parts.length > 1 ? { bundle: parts.map((x) => x.name), worth } : {}),
     };
   });

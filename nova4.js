@@ -40,13 +40,13 @@
     sync();
   }
 
-  /* 3. zoom foto produk */
+  /* 3. zoom foto produk (foto besar di halaman produk, pview.js) */
   const lb = document.createElement("div"); lb.className = "nova-lb"; lb.innerHTML = '<button type="button" aria-label="Tutup">×</button><img alt="">';
   document.body.appendChild(lb);
   const closeLb = () => lb.classList.remove("open");
   lb.addEventListener("click", closeLb);
   document.addEventListener("click", (e) => {
-    const im = e.target.closest("img.sv-photo"); if (!im) return;
+    const im = e.target.closest("img.pv-main"); if (!im || !im.getAttribute("src")) return;
     $("img", lb).src = im.currentSrc || im.src; $("img", lb).alt = im.alt || ""; lb.classList.add("open");
   });
 
