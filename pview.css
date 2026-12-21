@@ -199,7 +199,7 @@ html.nova-night .checkout-modal .co-summary{background:#13244f;border-color:#274
 .sv-img .sv-bundle{padding-left:12px}
 .sv-hot-tag svg{width:14px;height:14px;fill:#4a2a00}
 .sv-img .sv-hot-tag+.sv-bundle{top:42px}
-.sv-img .sv-off{position:absolute;right:10px;bottom:10px;z-index:3;padding:5px 11px;border-radius:999px;font:800 12px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4d7d,#ff1f55);box-shadow:0 4px 12px #ff1f5566}
+.sv-img .sv-off{position:absolute;right:10px;top:10px;bottom:auto;z-index:3;padding:5px 11px;border-radius:999px;font:800 12px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4d7d,#ff1f55);box-shadow:0 4px 12px #ff1f5566}
 .sv-card .sv-body .zs-meta{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:10px;margin:auto 0 0;padding-top:12px}
 .sv-card .zs-proc{display:inline-flex;align-items:center;gap:6px;white-space:normal;font:800 10.5px/1.1 Poppins,sans-serif;letter-spacing:.3px}
 .sv-card .zs-proc svg{width:21px;height:21px;flex:0 0 auto}
