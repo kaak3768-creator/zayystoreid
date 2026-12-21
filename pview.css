@@ -97,7 +97,6 @@ html.pv-lock{overflow:hidden}
 
 /* ---------- kartu produk di etalase: bisa diklik ---------- */
 .sv-card.product-card{cursor:pointer}
-.sv-img .pv-photos{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:#0b2447cc;color:#fff;font-size:11px;font-weight:700;padding:4px 10px;border-radius:20px;backdrop-filter:blur(3px)}
 .sv-detail.pv-open{display:inline-flex;align-items:center;gap:6px;background:#e8f4ff;border:0;color:#0a73c4;font-weight:700;font-size:12px;cursor:pointer;padding:7px 13px;border-radius:12px;margin:0 0 10px;transition:background .15s,transform .15s}
 .sv-detail.pv-open:hover{background:#cfe8ff;transform:translateY(-1px);text-decoration:none}
 
@@ -139,3 +138,28 @@ html.nova-night .pv-ask{color:#6ff0ae}html.nova-night .pv-ask:hover{color:#9cf7c
 }
 @media(max-width:420px){.pv-buy{gap:10px}.pv-price strong{font-size:22px}.pv-cta{padding:0 10px;font-size:13px}.pv-actions{gap:8px}}
 @media(prefers-reduced-motion:reduce){.pv-box,.pv-ov.open .pv-box,.pv-main,.pv-th,.pv-nav,.pv-x,.pv-cta{transition:none!important}.pv-ov.open #pvScroll>*,.pv-stock.low:before{animation:none!important}}
+
+/* ---------- lencana jumlah foto di sampul produk ---------- */
+.sv-img .pv-photos{position:absolute;left:10px;bottom:10px;z-index:3;display:inline-flex;align-items:center;gap:7px;padding:4px 11px 4px 4px;border-radius:999px;color:#fff;
+  background:linear-gradient(135deg,#0b2447d9,#0a4a8ccc);border:1px solid #ffffff59;
+  box-shadow:0 6px 16px #00000047,inset 0 1px 0 #ffffff40;backdrop-filter:blur(8px) saturate(1.4);-webkit-backdrop-filter:blur(8px) saturate(1.4);
+  font-family:Poppins,sans-serif;line-height:1;transition:transform .2s,box-shadow .2s}
+.sv-img .pv-photos .pv-ph-ic{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,#ffd23f,#ff9d1a);box-shadow:0 2px 8px #ff9d1a80}
+.sv-img .pv-photos svg{width:14px;height:14px;fill:none;stroke:#0b2447;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
+.sv-img .pv-photos svg circle{fill:#0b2447;stroke:none}
+.sv-img .pv-photos b{font-size:13px;font-weight:800;letter-spacing:.2px}
+.sv-img .pv-photos em{font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:1.2px;opacity:.85}
+.sv-card:hover .pv-photos{transform:translateY(-2px);box-shadow:0 10px 22px #0000005c,inset 0 1px 0 #ffffff4d}
+@media(max-width:700px){.sv-img .pv-photos{left:7px;bottom:7px;padding:3px 9px 3px 3px;gap:5px}.sv-img .pv-photos .pv-ph-ic{width:20px;height:20px}.sv-img .pv-photos svg{width:12px;height:12px}.sv-img .pv-photos b{font-size:11.5px}.sv-img .pv-photos em{font-size:8.5px}}
+
+/* ---------- semua kartu sama tinggi, harga + tombol rata di bawah ---------- */
+.sv-section .product-grid{align-items:stretch}
+.sv-card.product-card{display:flex;flex-direction:column;align-self:stretch}
+.sv-card.product-card .sv-img{flex:0 0 auto}
+.sv-card.product-card .sv-body{display:flex;flex-direction:column;flex:1 1 auto}
+.sv-card .sv-body .sv-detail.pv-open{align-self:flex-start}
+.sv-card .sv-body .zs-meta{margin-top:auto;padding-top:8px}
+.sv-card .sv-body .sv-price{margin-top:6px}
+.sv-card .sv-body .sv-stock{display:block;width:fit-content;min-height:24px;line-height:18px;margin-bottom:10px}
+.sv-card .sv-body .sv-stock.ph{visibility:hidden}
+.sv-card .sv-body .sv-buy{margin-top:0;flex:0 0 auto}
