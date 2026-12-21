@@ -53,7 +53,7 @@ module.exports = handler(async (req, res) => {
     if (a === 'orders') {
       const now = Date.now();
       const orders = (await loadOrders()).map(({ o, d, s }) => ({
-        orderId: o.o, trx: o.t, email: o.e, account: o.a || null, username: o.u || null,
+        orderId: o.o, trx: o.t, email: o.e, wa: o.w || null, account: o.a || null, username: o.u || null,
         items: o.i.map(([, q, n]) => `${n} ×${q}`), total: o.T, ts: o.ts, mode: o.m,
         status: d ? 'paid' : o.x < now ? 'failed' : 'pending',
         manual: !!(d && (d.deliveries || []).some((x) => x.manual)), shipped: !!s,
@@ -116,6 +116,12 @@ module.exports = handler(async (req, res) => {
         }
       }
       Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 4000), needsUsername: !!b.needsUsername, type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
+      // Harga asli (sebelum diskon) — opsional. Harga jual tetap "price"; kosong = tanpa diskon.
+      const orig = (b.orig === '' || b.orig === null || b.orig === undefined) ? null : Number(b.orig);
+      if (orig !== null) {
+        if (!Number.isInteger(orig) || orig <= price || orig > 100_000_000) throw new HttpError(400, 'Harga asli harus bilangan bulat dan lebih besar dari harga jual (kosongkan bila tanpa diskon).');
+        p.orig = orig;
+      } else delete p.orig;
       if (p.type === 'auto' && !p.autoText) throw new HttpError(400, 'Produk otomatis wajib mengisi teks yang akan dikirim ke pembeli.');
       let stockVal = null;                                  // kosong = tanpa batas
       if (b.stock !== '' && b.stock !== null && b.stock !== undefined) {

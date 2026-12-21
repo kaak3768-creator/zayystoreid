@@ -5,6 +5,7 @@ const { priceCart, getProducts } = require('../lib/catalog');
 const store = require('../lib/store');
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
+const WA_RE = /^628\d{7,11}$/;
 const USER_RE = /^[A-Za-z0-9_ .]{3,24}$/;
 
 function newOrderId() {
@@ -20,6 +21,13 @@ module.exports = handler(async (req, res) => {
 
   const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) throw new HttpError(400, 'Email tidak valid.');
+
+  // Nomor WhatsApp: terima 0812…, 812…, +62812…, simpan sebagai 62812…
+  let wa = String(body.wa || '').replace(/\D/g, '');
+  if (wa.startsWith('620')) wa = '62' + wa.slice(3);
+  else if (wa.startsWith('0')) wa = '62' + wa.slice(1);
+  else if (wa.startsWith('8')) wa = '62' + wa;
+  if (!WA_RE.test(wa)) throw new HttpError(400, 'Nomor WhatsApp tidak valid.');
 
   const cart = priceCart(body.items, body.coupon, await getProducts(), true); // true = cek stok
 
@@ -42,6 +50,7 @@ module.exports = handler(async (req, res) => {
     o: orderId,
     t: kp.trx_id,
     e: email,
+    w: wa,
     a: (getSession(req) || {}).e, // email akun yang login (kosong = tamu)
     i: cart.lines.map((l) => [l.id, l.qty, l.name]),
     c: cart.coupon ? cart.coupon.code : undefined,
