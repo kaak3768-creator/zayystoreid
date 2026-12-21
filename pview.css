@@ -158,8 +158,64 @@ html.nova-night .pv-ask{color:#6ff0ae}html.nova-night .pv-ask:hover{color:#9cf7c
 .sv-card.product-card .sv-img{flex:0 0 auto}
 .sv-card.product-card .sv-body{display:flex;flex-direction:column;flex:1 1 auto}
 .sv-card .sv-body .sv-detail.pv-open{align-self:flex-start}
-.sv-card .sv-body .zs-meta{margin-top:auto;padding-top:8px}
-.sv-card .sv-body .sv-price{margin-top:6px}
-.sv-card .sv-body .sv-stock{display:block;width:fit-content;min-height:24px;line-height:18px;margin-bottom:10px}
-.sv-card .sv-body .sv-stock.ph{visibility:hidden}
+
+/* ---------- checkout: tampilan baru (ringan: tanpa gambar & tanpa animasi berat) ---------- */
+.checkout-modal{border-radius:24px;background:linear-gradient(180deg,#eaf5ff 0,#fff 150px)}
+.co-head{display:flex;align-items:center;gap:14px;margin:2px 44px 16px 0}
+.co-head-ico{flex:0 0 auto;width:50px;height:50px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,#2cb8ff,#0a73c4);box-shadow:0 4px 0 #0668ab,0 10px 20px #0a73c433}
+.co-head-ico svg{width:25px;height:25px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.co-head .section-kicker{margin:0 0 2px}
+.checkout-modal .co-head h2{margin:0}
+.co-sub{margin:4px 0 0;font-size:12px;color:#71809a;line-height:1.5}
+.checkout-modal .co-summary{background:#fff;border:1px solid #d9e8fb;box-shadow:0 8px 22px #0a4a8c14}
+.checkout-modal form{gap:14px}
+.co-field{display:flex;flex-direction:column;gap:6px}
+.checkout-modal .co-field label{display:flex;align-items:center;gap:7px;margin:0;font-size:12.5px;font-weight:700;color:#142744}
+.co-field label svg{width:15px;height:15px;fill:none;stroke:#0a73c4;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.co-input{display:flex;align-items:stretch;background:#fff;border:1.5px solid #d3e2f6;border-radius:14px;overflow:hidden;transition:border-color .15s,box-shadow .15s}
+.co-input:focus-within{border-color:#1ea7ff;box-shadow:0 0 0 4px #1ea7ff26}
+.co-input.bad{border-color:#e5484d;box-shadow:0 0 0 4px #e5484d1f}
+.co-pre{display:grid;place-items:center;padding:0 14px;background:#eef5ff;color:#0a73c4;font-weight:800;font-size:14px;border-right:1.5px solid #d3e2f6}
+.checkout-modal .co-input input{flex:1;width:auto;min-width:0;height:50px;padding:0 14px;border:0;border-radius:0;outline:0;box-shadow:none;background:transparent;font-size:15px;color:#0e1a33}
+.checkout-modal .co-input input:focus{border:0;box-shadow:none}
+.co-hint{margin:0;font-size:11px;color:#8a97a9}
+.checkout-modal #coSubmit{height:52px;font-size:15px;border-radius:14px;margin-top:2px}
+.co-trust{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;font-size:11px;font-weight:600;color:#5d6c88}
+.co-trust li{display:flex;align-items:center;gap:5px}
+.co-trust svg{width:14px;height:14px;fill:none;stroke:#12a150;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:560px){.co-head{gap:11px}.co-head-ico{width:42px;height:42px;border-radius:13px}.co-head-ico svg{width:21px;height:21px}.co-sub{font-size:11px}.checkout-modal .co-input input{height:48px;font-size:16px}}
+html.nova-night .checkout-modal{background:linear-gradient(180deg,#13244f 0,#0f1d40 150px)}
+html.nova-night .co-sub,html.nova-night .co-hint,html.nova-night .co-trust{color:#9db2d6}
+html.nova-night .checkout-modal .co-field label{color:#eaf2ff}
+html.nova-night .co-input{background:#13244f;border-color:#27407a}
+html.nova-night .co-pre{background:#1b2e5c;border-color:#27407a;color:#8fd0ff}
+html.nova-night .checkout-modal .co-input input{color:#eaf2ff}
+html.nova-night .checkout-modal .co-summary{background:#13244f;border-color:#27407a}
+
+/* ---------- kartu produk: gaya baru (badge, harga coret + hemat, "Sisa", rating) ---------- */
+.sv-card .sv-body>p,.sv-card .sv-body .sv-detail.pv-open{display:none}
+.sv-card .sv-body h3{margin:12px 0 0;font-size:16px;line-height:1.3}
+.sv-img .sv-hot-tag,.sv-img .sv-bundle{position:absolute;left:10px;top:10px;right:auto;z-index:3;display:inline-flex;align-items:center;gap:5px;padding:5px 12px 5px 8px;border:0;border-radius:999px;font:800 11px Poppins,sans-serif;letter-spacing:.3px;color:#4a2a00;background:linear-gradient(135deg,#ffd23f,#ff9d1a);box-shadow:0 4px 12px #ff9d1a66}
+.sv-img .sv-bundle{padding-left:12px}
+.sv-hot-tag svg{width:14px;height:14px;fill:#4a2a00}
+.sv-img .sv-hot-tag+.sv-bundle{top:42px}
+.sv-img .sv-off{position:absolute;right:10px;bottom:10px;z-index:3;padding:5px 11px;border-radius:999px;font:800 12px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4d7d,#ff1f55);box-shadow:0 4px 12px #ff1f5566}
+.sv-card .sv-body .zs-meta{display:flex;align-items:center;justify-content:flex-start;flex-wrap:nowrap;gap:10px;margin:auto 0 0;padding-top:12px}
+.sv-card .zs-proc{display:inline-flex;align-items:center;gap:6px;white-space:normal;font:800 10.5px/1.1 Poppins,sans-serif;letter-spacing:.3px}
+.sv-card .zs-proc svg{width:21px;height:21px;flex:0 0 auto}
+.sv-card .zs-pt{display:block;max-width:78px}
+.zs-sep{flex:0 0 1px;align-self:stretch;min-height:24px;background:#cbd8ea}
+.sv-card .zs-rate{gap:4px;font:800 13px Poppins,sans-serif}
+.sv-card .sv-body .sv-price{margin:8px 0 12px}
+.sv-was{display:flex;align-items:center;gap:8px;min-height:26px}
+.sv-was.ph{visibility:hidden}
+.sv-was s{font-size:13px;font-weight:600;color:#9aa6ba}
+.sv-was em{font:800 11px Poppins,sans-serif;color:#fff;background:linear-gradient(135deg,#ff4d7d,#ff1f55);padding:4px 10px;border-radius:999px;box-shadow:0 3px 10px #ff1f5555}
+.sv-now{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.sv-card .sv-body .sv-now strong{display:block;margin:0;font-size:24px;line-height:1.2}
+.sv-card .sv-body .sv-stock{display:inline-flex;align-items:center;flex:0 0 auto;margin:0;padding:4px 12px;border:1px solid #bfeccf;border-radius:999px;background:#e2f8ec;color:#0e9a58;font:700 12px/1.2 Poppins,sans-serif;white-space:nowrap}
+.sv-card .sv-body .sv-stock.low{background:#fff0e0;border-color:#ffd5ad}
+.sv-card .sv-body .sv-stock.out{background:#ffe4ea;border-color:#ffc4d0;color:#d02a4f}
 .sv-card .sv-body .sv-buy{margin-top:0;flex:0 0 auto}
+.sv-buy .sv-cart{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){.sv-card .sv-body h3{font-size:14px}.sv-card .sv-body .sv-now strong{font-size:19px}.sv-was s{font-size:12px}.sv-was em{font-size:10px;padding:3px 8px}.sv-card .sv-body .sv-stock{font-size:11px;padding:3px 9px}.sv-card .zs-proc{font-size:9px}.sv-card .zs-pt{max-width:62px}.sv-img .sv-off{font-size:11px;padding:4px 9px}}

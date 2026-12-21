@@ -121,8 +121,8 @@
 
     g("pvBundle").innerHTML = Array.isArray(p.bundle) && p.bundle.length
       ? `<h4>🎁 Isi paket</h4><ul>${p.bundle.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
-    const save = p.bundle && p.worth > p.price ? p.worth - p.price : 0;
-    g("pvWas").textContent = save ? money(p.worth) : "";
+    const was = p.was > p.price ? p.was : 0, save = was ? was - p.price : 0;
+    g("pvWas").textContent = save ? money(was) : "";
     g("pvPrice").textContent = money(p.price);
     g("pvSave").textContent = save ? `Hemat ${money(save)}` : "";
     buy.disabled = p.stock === 0;

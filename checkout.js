@@ -58,9 +58,10 @@
         + (q.discount ? `<div class="co-line disc"><span>Diskon ${esc(q.coupon.code)}</span><b>-${money(q.discount)}</b></div>` : "")
         + `<div class="co-line total"><span>Total</span><strong>${money(q.total)}</strong></div>`;
       $("#coEmail").value = $("#coEmail").value || LS.get("zs_email", "") || ((window.zsAuth && zsAuth.session()) || {}).email || "";
+      $("#coWa").value = $("#coWa").value || LS.get("zs_wa", "");
       $("#coSubmit").disabled = false;
       $("#checkoutForm").dataset.coupon = q.coupon ? q.coupon.code : "";
-      setTimeout(() => $("#coEmail").focus(), 150);
+      setTimeout(() => ($("#coWa").value ? $("#coEmail") : $("#coWa")).focus(), 150);
     } catch (e) {
       $("#coSummary").innerHTML = "";
       showError(e.message);
@@ -69,19 +70,30 @@
 
   function showError(msg){ const el = $("#coError"); el.textContent = msg; el.hidden = false; }
 
+  $("#coWa").addEventListener("input", e => {
+    let d = e.target.value.replace(/\D/g, "");
+    if (d.startsWith("62") && d.length > 10) d = d.slice(2);
+    e.target.value = d.replace(/^0+/, "").slice(0, 13);
+    $("#coWaBox").classList.remove("bad");
+  });
+  $("#coEmail").addEventListener("input", () => $("#coEmailBox").classList.remove("bad"));
+
   $("#checkoutForm").addEventListener("submit", async e => {
     e.preventDefault();
     const email = $("#coEmail").value.trim();
+    const wa = "62" + $("#coWa").value.replace(/\D/g, "");
     $("#coError").hidden = true;
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return showError("Masukkan email yang valid.");
+    $$(".co-input").forEach(b => b.classList.remove("bad"));
+    if (!/^628\d{7,11}$/.test(wa)) { $("#coWaBox").classList.add("bad"); $("#coWa").focus(); return showError("Masukkan nomor WhatsApp yang valid, contoh: 812 3456 7890."); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("#coEmailBox").classList.add("bad"); $("#coEmail").focus(); return showError("Masukkan email yang valid."); }
     if (!(window.zsAuth && zsAuth.session())) return showError("Kamu harus login dulu untuk membayar.");
 
     const btn = $("#coSubmit"); btn.disabled = true; btn.classList.add("loading");
     try {
       const items = JSON.parse(localStorage.getItem("zs_cart") || "[]").map(i => ({ id:i.id, qty:i.qty }));
       const o = await api("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json", ...(window.zsAuth ? zsAuth.headers() : {})},
-        body: JSON.stringify({ items, email, coupon: e.target.dataset.coupon || "" }) });
-      LS.set("zs_email", email);
+        body: JSON.stringify({ items, email, wa, coupon: e.target.dataset.coupon || "" }) });
+      LS.set("zs_email", email); LS.set("zs_wa", wa.slice(2));
       upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" });
       document.dispatchEvent(new CustomEvent("zs:ordercreated"));
       startPay(o);

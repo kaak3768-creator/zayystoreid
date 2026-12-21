@@ -23,7 +23,7 @@
     $$(".sv-stock:not(.out):not([data-nova])").forEach((el) => {
       const m = el.textContent.match(/(\d+)/); if (!m) return;
       el.dataset.nova = "1";
-      if (+m[1] > 0 && +m[1] <= 5) { el.classList.add("low"); el.textContent = "🔥 Hampir habis — sisa " + m[1]; }
+      if (+m[1] > 0 && +m[1] <= 5) { el.classList.add("low"); el.textContent = "🔥 Sisa " + m[1]; }
     });
   }
   watch(grid, () => setTimeout(paintLow, 60)); watch(feat, () => setTimeout(paintLow, 60)); paintLow();
