@@ -46,16 +46,26 @@ html.pv-lock{overflow:hidden}
 /* ---------- kolom kanan: deskripsi ---------- */
 .pv-info{display:flex;flex-direction:column;min-width:0;min-height:0;background:radial-gradient(420px 220px at 100% 0,#3db2ff1f,transparent 70%),var(--pv-card)}
 .pv-scroll{flex:1;overflow-y:auto;padding:30px 28px 14px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#9ccdf4 transparent}
+@keyframes pv-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.pv-ov.open #pvScroll>*{animation:pv-rise .42s cubic-bezier(.2,.8,.2,1) backwards}
+.pv-ov.open #pvScroll>*:nth-child(1){animation-delay:.05s}.pv-ov.open #pvScroll>*:nth-child(2){animation-delay:.09s}
+.pv-ov.open #pvScroll>*:nth-child(3){animation-delay:.13s}.pv-ov.open #pvScroll>*:nth-child(4){animation-delay:.17s}
+.pv-ov.open #pvScroll>*:nth-child(5){animation-delay:.21s}.pv-ov.open #pvScroll>*:nth-child(6){animation-delay:.25s}
+.pv-ov.open #pvScroll>*:nth-child(7){animation-delay:.29s}
 .pv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 46px 12px 0}
 .pv-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:5px 13px;border-radius:20px;background:var(--pv-soft);color:#0a73c4}
 .pv-chip.hot{background:linear-gradient(135deg,#ff2d55,#ff7a1a);color:#fff}.pv-chip.bun{background:linear-gradient(135deg,#ffd23f,#ff9f1a);color:#3a2300}
 .pv-chip.fast{background:#dcfaea;color:#0b8a4b}.pv-chip.quick{background:#fff1d6;color:#b36200}
 .pv-info h2{font-family:"Lilita One",Poppins,sans-serif;font-weight:400;font-size:clamp(25px,3.2vw,34px);line-height:1.12;margin:0 0 6px;color:var(--pv-navy);letter-spacing:.2px;word-break:break-word}
 .pv-tag{margin:0 0 12px;color:var(--pv-mute);font-size:14px;line-height:1.6}.pv-tag:empty{display:none}
-.pv-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:16px;font-size:12.5px;font-weight:600}
-.pv-stars{color:#f5a400;letter-spacing:1px;font-size:14px}.pv-stars em{font-style:normal;color:var(--pv-mute);font-weight:700;margin-left:5px;letter-spacing:0}
+.pv-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;margin-bottom:16px;font-size:12.5px;font-weight:600}
 .pv-stock{display:inline-flex;align-items:center;gap:6px;color:#0b8a4b}.pv-stock:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #0b8a4b26}
-.pv-stock.low{color:#c77700}.pv-stock.low:before{box-shadow:0 0 0 4px #c7770026}.pv-stock.out{color:#d62b4f}.pv-stock.out:before{box-shadow:0 0 0 4px #d62b4f26}
+.pv-stock.low{color:#c77700}.pv-stock.low:before{box-shadow:0 0 0 4px #c7770026;animation:pv-pulse 1.6s ease-in-out infinite}
+.pv-stock.out{color:#d62b4f}.pv-stock.out:before{box-shadow:0 0 0 4px #d62b4f26}
+@keyframes pv-pulse{0%,100%{box-shadow:0 0 0 4px #c7770026}50%{box-shadow:0 0 0 7px #c7770012}}
+.pv-ask{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:#0b8a4b;text-decoration:none;padding:5px 2px;border-radius:8px;transition:color .15s}
+.pv-ask:hover{color:#066d39;text-decoration:underline}
+.pv-th-cap{margin:2px 0 0;font-size:11.5px;color:var(--pv-mute);text-align:center}
 .pv-bundle{margin:0 0 16px;padding:12px 14px;border-radius:16px;background:linear-gradient(135deg,#fff7de,#ffefc4);border:1px dashed #e8b92f}.pv-bundle:empty{display:none}
 .pv-bundle h4{margin:0 0 6px;font-size:12px;letter-spacing:.8px;color:#8a5a00;text-transform:uppercase}.pv-bundle ul{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-size:13.5px;font-weight:600;color:#4a3300}
 .pv-bundle li:before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;background:#f5a400;color:#fff;font-size:11px;font-weight:800}
@@ -107,6 +117,7 @@ html.nova-night .pv-th{background:#1b2e5c}
 html.nova-night .pv-th[aria-selected="true"]{box-shadow:0 0 0 2px #fff,0 8px 18px #0008}
 html.nova-night .pv-thumbs:focus-visible,html.nova-night .pv-th:focus-visible,html.nova-night .pv-nav:focus-visible,html.nova-night .pv-x:focus-visible,html.nova-night .pv-zoom:focus-visible,html.nova-night .pv-cta:focus-visible,html.nova-night .pv-share:focus-visible{outline-color:#fff}
 html.nova-night .sv-detail.pv-open{background:#1b2e5c;color:#8fd0ff}
+html.nova-night .pv-ask{color:#6ff0ae}html.nova-night .pv-ask:hover{color:#9cf7c8}
 
 /* ---------- HP / layar sempit: lembar dari bawah, foto di atas, deskripsi di bawahnya ---------- */
 @media(max-width:860px){
@@ -127,4 +138,4 @@ html.nova-night .sv-detail.pv-open{background:#1b2e5c;color:#8fd0ff}
   .pv-actions{min-width:0;flex:1 1 190px}.pv-cta{max-width:none;font-size:14px}.pv-share{width:46px;height:50px}
 }
 @media(max-width:420px){.pv-buy{gap:10px}.pv-price strong{font-size:22px}.pv-cta{padding:0 10px;font-size:13px}.pv-actions{gap:8px}}
-@media(prefers-reduced-motion:reduce){.pv-box,.pv-ov.open .pv-box,.pv-main,.pv-th,.pv-nav,.pv-x,.pv-cta{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.pv-box,.pv-ov.open .pv-box,.pv-main,.pv-th,.pv-nav,.pv-x,.pv-cta{transition:none!important}.pv-ov.open #pvScroll>*,.pv-stock.low:before{animation:none!important}}

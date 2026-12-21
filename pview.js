@@ -49,6 +49,7 @@
           <span class="pv-count" id="pvCount" aria-live="polite"></span>
           <button type="button" class="pv-zoom" id="pvZoom" aria-label="Perbesar foto">⤢</button>
         </div>
+        <p class="pv-th-cap" id="pvThCap">📷 Pilih salah satu foto di bawah untuk melihatnya lebih jelas</p>
         <div class="pv-thumbs" id="pvThumbs" role="tablist" aria-label="Pilih foto produk"></div>
       </div>
       <div class="pv-info">
@@ -56,7 +57,7 @@
           <div class="pv-chips" id="pvChips"></div>
           <h2 id="pvTitle"></h2>
           <p class="pv-tag" id="pvTag"></p>
-          <div class="pv-meta"><span class="pv-stars" aria-label="Rating 5 dari 5">★★★★★<em>5.0</em></span><span class="pv-stock" id="pvStock"></span></div>
+          <div class="pv-meta"><span class="pv-stock" id="pvStock"></span><a class="pv-ask" id="pvAsk" target="_blank" rel="noopener">💬 Tanya dulu ke admin</a></div>
           <div class="pv-bundle" id="pvBundle"></div>
           <section class="pv-desc"><h3>📝 Deskripsi produk</h3><div class="pv-body" id="pvBody"></div></section>
           <ul class="pv-trust"><li>⚡ Bayar pakai QRIS</li><li>🔒 Transaksi aman</li><li>💬 Dibantu admin</li></ul>
@@ -110,6 +111,8 @@
     g("pvTag").textContent = p.detail ? (p.desc || "") : "";
     g("pvBody").innerHTML = fmt(p.detail || p.desc) || '<p class="pv-none">Deskripsi produk belum diisi.</p>';
 
+    g("pvAsk").href = `https://wa.me/6282267785229?text=${encodeURIComponent(`Halo min, mau tanya soal produk "${p.name}"`)}`;
+
     const st = g("pvStock");
     if (p.stock == null) { st.className = "pv-stock"; st.textContent = "Stok tersedia"; }
     else if (p.stock === 0) { st.className = "pv-stock out"; st.textContent = "Stok habis"; }
@@ -129,6 +132,7 @@
     stage.classList.toggle("is-single", imgs.length < 2);
     stage.style.removeProperty("--pvbg");
     thumbs.classList.toggle("is-single", imgs.length < 2);
+    g("pvThCap").hidden = imgs.length < 2;
     thumbs.innerHTML = imgs.length > 1
       ? imgs.map((u, k) => `<button type="button" class="pv-th" role="tab" data-i="${k}" aria-label="Lihat foto ${k + 1}"><img src="${esc(u)}" alt="" loading="lazy" draggable="false"></button>`).join("") : "";
     main.removeAttribute("src");
