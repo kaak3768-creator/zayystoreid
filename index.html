@@ -43,7 +43,7 @@
     .intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:opacity .5s ease,visibility .5s;cursor:pointer}
     .intro ~ *,.intro:not(.out) ~ * *{animation-play-state:paused!important}
     .intro.out{opacity:0;visibility:hidden;pointer-events:none}
-    .intro-center{width:min(640px,100%);overflow:visible;font-family:Poppins,system-ui,sans-serif;font-weight:900;text-anchor:middle;will-change:transform,opacity;animation:introPop 1s ease-out both}
+    .intro-center{width:min(640px,100%);overflow:visible;font-family:Poppins,system-ui,sans-serif;font-weight:900;text-anchor:middle;will-change:transform,opacity;animation:introPop .9s ease-out both}
     .intro-center .l-white{fill:#fff;stroke:#fff;stroke-width:42;stroke-linejoin:round;}
     .intro-center .l-shadow{fill:#06386f;stroke:#06386f;stroke-width:42;stroke-linejoin:round;opacity:.75}
     .intro-center .l-blue{fill:#0a63c9;stroke:#0a63c9;stroke-width:31;stroke-linejoin:round}
@@ -59,7 +59,7 @@
     @keyframes introStar{0%,100%{opacity:0;transform:scale(0) rotate(0)}50%{opacity:1;transform:scale(1) rotate(60deg)}}
     .intro.out .intro-center{transform:scale(1.18);transition:transform .5s ease}
     @keyframes introSweep{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(900px) skewX(-20deg)}}
-    @keyframes introPop{0%{opacity:0;transform:scale(2.6) rotate(-10deg)}45%{opacity:1;transform:scale(.82) rotate(3deg)}65%{transform:scale(1.12) rotate(-2deg)}82%{transform:scale(.96) rotate(1deg)}100%{opacity:1;transform:none}}
+    @keyframes introPop{0%{opacity:0;transform:translateY(-60px) scale(.3) rotate(-9deg)}55%{opacity:1;transform:translateY(8px) scale(1.1) rotate(3deg)}75%{transform:translateY(-4px) scale(.96) rotate(-1.5deg)}100%{opacity:1;transform:none}}
     @media(prefers-reduced-motion:reduce){.intro-center,.intro-center *{animation:none!important}}
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
