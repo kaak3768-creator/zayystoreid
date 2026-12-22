@@ -2,7 +2,7 @@
 /**
  * Akun pengguna. POST JSON {action: register | login | me | ping, ...}
  *  - Password pengguna disimpan sebagai HASH (scrypt); tidak ada yang bisa membacanya, termasuk admin.
- *  - Admin = email/password dari env ADMIN_EMAIL / ADMIN_PASSWORD (bawaan ada di lib/core.js — segera ganti).
+ *  - Admin = email/password dari env ADMIN_EMAIL / ADMIN_PASSWORD (wajib diisi, tidak ada bawaan).
  */
 const { handler, send, readJson, requireMethod, HttpError, signSession, getSession, adminCreds, safeEq, hashPw, checkPw } = require('../lib/core');
 const store = require('../lib/store');
@@ -40,7 +40,7 @@ module.exports = handler(async (req, res) => {
 
     let sess = null;
     if (isAdminEmail) {
-      if (safeEq(pw, admin.password)) sess = { e: email, n: 'Admin', r: 'admin' };
+      if (admin.password && safeEq(pw, admin.password)) sess = { e: email, n: 'Admin', r: 'admin' };
     } else {
       const u = await store.getJson(uKey(email));
       if (u && checkPw(pw, u.pw)) {

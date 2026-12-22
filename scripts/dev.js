@@ -35,6 +35,8 @@ function startMock() {
   if (!process.env.MOCK_NO_REDIS) process.env.UPSTASH_REDIS_REST_URL = process.env.UPSTASH_REDIS_REST_URL || `http://localhost:${MOCK_PORT}/redis`;
   process.env.UPSTASH_REDIS_REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || 'mock';
   process.env.ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'admin-token-for-local-testing';
+  process.env.ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin@local.test';
+  process.env.ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'lokal-saja';
 
   const txs = new Map();
   const kv = new Map(); // string | array

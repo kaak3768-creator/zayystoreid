@@ -22,7 +22,7 @@ Upload folder ini ke GitHub → Vercel → *Add New Project* → pilih repo (Fra
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | otomatis terisi bila kamu tambah **Storage → Upstash Redis** (gratis) |
 | `RESEND_API_KEY`, `MAIL_FROM` | opsional, email otomatis ke pembeli (resend.com) |
 | `DISCORD_WEBHOOK_URL` | opsional, notifikasi pesanan ke Discord |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | login admin panel (ganti dari bawaan!) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | login admin panel (wajib, tanpa ini login admin nonaktif) |
 
 Setelah mengisi, **Redeploy**. Contoh lengkap ada di `.env.example`.
 
@@ -35,7 +35,7 @@ Pakai API key **sandbox** Kipay. Di popup QR akan muncul tombol **"Simulasikan p
 Setelah lancar, ganti `KIPAY_API_KEY` ke key production → tombol simulasi hilang otomatis.
 
 ## Admin Panel
-1. Klik **Login** di toko, masuk dengan akun admin (bawaan `admin122@gmail.com` / `admin123`) → tombol **Admin Panel** muncul di samping tombol Keluar. **Ganti kredensial ini** lewat env `ADMIN_EMAIL` & `ADMIN_PASSWORD`.
+1. Klik **Login** di toko, masuk dengan akun admin (dari env `ADMIN_EMAIL` & `ADMIN_PASSWORD`) → tombol **Admin Panel** muncul di samping tombol Keluar. Pakai password yang kuat.
 2. Isi Admin Panel: **Produk** (foto sampul, foto galeri, nama, harga, deskripsi singkat & lengkap, pesan setelah bayar), **List User**, **Riwayat Transaksi** (berhasil / pending / gagal + akun pembeli), **Aktivitas Akun** (terakhir buka web & total kunjungan).
 3. Semua data (produk, akun, riwayat) disimpan di Upstash Redis → **Redis wajib** untuk fitur ini.
 4. Password pengguna disimpan sebagai hash (scrypt), tidak bisa dilihat; admin bisa **Reset password** bila pengguna lupa.
