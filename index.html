@@ -43,9 +43,10 @@
     .intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(255,255,255,.35);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);transition:opacity .5s ease,visibility .5s;cursor:pointer}
     .intro.out{opacity:0;visibility:hidden;pointer-events:none}
     .intro-center{width:min(640px,100%);overflow:visible;font-family:Poppins,system-ui,sans-serif;font-weight:900;text-anchor:middle;animation:introPop .6s cubic-bezier(.2,1.5,.4,1) both}
-    .intro-center .l-blue{fill:#0a63c9;stroke:#0a63c9;stroke-width:26;stroke-linejoin:round;filter:drop-shadow(0 8px 14px #0a3f7a66)}
-    .intro-center .l-white{fill:#fff;stroke:#fff;stroke-width:7;stroke-linejoin:round}
-    .intro-center .t1{fill:#ffc61a}.intro-center .t2{fill:#1591ee}
+    .intro-center .l-white{fill:#fff;stroke:#fff;stroke-width:42;stroke-linejoin:round;filter:drop-shadow(0 7px 12px #0a3f7a55)}
+    .intro-center .l-blue{fill:#0a63c9;stroke:#0a63c9;stroke-width:31;stroke-linejoin:round}
+    .intro-center .band{fill:none;stroke:#0a63c9;stroke-linecap:round}
+    .intro-center .t1{fill:#ffc61a}.intro-center .t2{fill:#fff}
     @keyframes introPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
     @media(prefers-reduced-motion:reduce){.intro-center{animation:none}}
   </style>
@@ -53,10 +54,10 @@
 </head>
 <body class="no-scroll">
   <div class="intro" id="intro" role="status" aria-label="ZayyStore">
-    <svg class="intro-center" viewBox="0 0 600 180" aria-hidden="true">
-      <defs><g id="introTxt" text-anchor="middle"><text x="300" y="92" font-size="92" textLength="530" lengthAdjust="spacingAndGlyphs">ZAYYSTORE</text><text x="300" y="139" font-size="36" textLength="520" lengthAdjust="spacingAndGlyphs">#1 TOKO TERBAIK DI INDONESIA</text></g></defs>
-      <use href="#introTxt" class="l-blue"/><use href="#introTxt" class="l-white"/>
-      <text class="t1" x="300" y="92" font-size="92" textLength="530" lengthAdjust="spacingAndGlyphs">ZAYYSTORE</text><text class="t2" x="300" y="139" font-size="36" textLength="520" lengthAdjust="spacingAndGlyphs">#1 TOKO TERBAIK DI INDONESIA</text>
+    <svg class="intro-center" viewBox="0 0 600 190" aria-hidden="true">
+      <defs><path id="arc1" d="M30 112Q300 76 570 112"/><path id="arc2" d="M36 158Q300 122 564 158"/><g id="introTxt"><text class="t1" font-size="92"><textPath href="#arc1" startOffset="50%" textLength="520" lengthAdjust="spacingAndGlyphs">ZAYYSTORE</textPath></text><text class="t2" font-size="36"><textPath href="#arc2" startOffset="50%" textLength="505" lengthAdjust="spacingAndGlyphs">#1 TOKO TERBAIK DI INDONESIA</textPath></text></g></defs>
+      <use href="#introTxt" class="l-white"/><use href="#introTxt" class="l-blue"/><path class="band" d="M46 80Q300 44 554 80" stroke-width="54"/><path class="band" d="M56 120Q300 84 544 120" stroke-width="34"/><path class="band" d="M50 145Q300 109 550 145" stroke-width="40"/>
+      <text class="t1" font-size="92"><textPath href="#arc1" startOffset="50%" textLength="520" lengthAdjust="spacingAndGlyphs">ZAYYSTORE</textPath></text><text class="t2" font-size="36"><textPath href="#arc2" startOffset="50%" textLength="505" lengthAdjust="spacingAndGlyphs">#1 TOKO TERBAIK DI INDONESIA</textPath></text>
     </svg>
   </div>
   <header class="sv-header">
