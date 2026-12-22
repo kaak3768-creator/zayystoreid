@@ -15,7 +15,6 @@ module.exports = handler(async (req, res) => {
     status,
     mode: order.m,
     email: order.e,
-    username: order.u || null,
     items: itemsOf(order),
     subtotal: order.s,
     discount: order.d,

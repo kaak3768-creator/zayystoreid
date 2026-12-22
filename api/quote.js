@@ -13,6 +13,5 @@ module.exports = handler(async (req, res) => {
     discount: p.discount,
     total: p.total,
     coupon: p.coupon,
-    needsUsername: p.needsUsername,
   });
 });

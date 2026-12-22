@@ -2,7 +2,7 @@
 /**
  * API Admin Panel (semua butuh sesi admin: header Authorization: Bearer <token dari /api/auth>)
  *  GET  ?action=products | users | orders | activity
- *  POST {action:"save-product", id?, name, price, desc (singkat, di kartu), detail (deskripsi lengkap, di halaman produk), delivery, needsUsername, cat (id kategori, wajib), featured?: bool, bundle?: [idProduk,...], image? (foto sampul), removeImage?: bool}
+ *  POST {action:"save-product", id?, name, price, desc (singkat, di kartu), detail (deskripsi lengkap, di halaman produk), delivery, cat (id kategori, wajib), featured?: bool, bundle?: [idProduk,...], image? (foto sampul), removeImage?: bool}
  *  POST {action:"add-gallery", id, image}            -> tambah 1 foto galeri (maks 8), balasan: {token, gallery}
  *  POST {action:"set-gallery", id, order:[token,..]} -> atur urutan galeri; foto yang tidak ada di daftar dihapus
  *  POST {action:"delete-product", id}
@@ -53,7 +53,7 @@ module.exports = handler(async (req, res) => {
     if (a === 'orders') {
       const now = Date.now();
       const orders = (await loadOrders()).map(({ o, d, s }) => ({
-        orderId: o.o, trx: o.t, email: o.e, wa: o.w || null, account: o.a || null, username: o.u || null,
+        orderId: o.o, trx: o.t, email: o.e, wa: o.w || null, account: o.a || null,
         items: o.i.map(([, q, n]) => `${n} ×${q}`), total: o.T, ts: o.ts, mode: o.m,
         status: d ? 'paid' : o.x < now ? 'failed' : 'pending',
         manual: !!(d && (d.deliveries || []).some((x) => x.manual)), shipped: !!s,
@@ -115,7 +115,7 @@ module.exports = handler(async (req, res) => {
           p.bundle = ids;
         }
       }
-      Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 4000), needsUsername: !!b.needsUsername, type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
+      Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 4000), type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
       // Harga asli (sebelum diskon) — opsional. Harga jual tetap "price"; kosong = tanpa diskon.
       const orig = (b.orig === '' || b.orig === null || b.orig === undefined) ? null : Number(b.orig);
       if (orig !== null) {

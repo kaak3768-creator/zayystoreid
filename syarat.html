@@ -5,29 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Syarat &amp; Ketentuan — ZayyStore</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Titan+One&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#eef5fd;color:#0e1a33;font:15px/1.7 system-ui,sans-serif}
-main{max-width:720px;margin:24px auto;background:#fff;padding:24px;border-radius:16px}
-h1{font-size:24px;margin-top:0}h2{font-size:17px;margin:22px 0 6px}a{color:#0767b4}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#0b86d6,#0b2447) fixed;color:#0e1a33;font:15px/1.7 Poppins,system-ui,sans-serif;padding:20px 14px 40px}
+main{max-width:720px;margin:auto;counter-reset:s}
+.back{display:inline-block;color:#fff;text-decoration:none;font-weight:600;background:#ffffff26;border:1px solid #ffffff55;border-radius:30px;padding:8px 18px}
+header{text-align:center;color:#fff;padding:28px 0 18px}
+.logo{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:18px;background:#ffd23f;color:#0b2447;font:800 32px system-ui;box-shadow:0 6px 0 #c99a12}
+h1{font:400 clamp(28px,7vw,44px)/1.15 "Titan One",Poppins,sans-serif;margin:18px 0 6px;text-shadow:0 4px 0 #0a4f92}
+header p{margin:0;color:#d9efff}
+section{position:relative;background:#fff;border-radius:18px;padding:18px 20px 16px 70px;margin:14px 0;box-shadow:0 10px 24px #00000026;transition:.2s}
+section:hover{transform:translateY(-3px);box-shadow:0 0 28px #8be0ffaa}
+section:before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:18px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#3db2ff,#0767b4);color:#fff;font-weight:800}
+h2{font-size:17px;margin:4px 0 6px}p{margin:0}a{color:#0767b4}
+.cta{display:block;text-align:center;margin-top:22px;background:#25d366;color:#fff;font-weight:700;text-decoration:none;border-radius:14px;padding:14px;box-shadow:0 4px 0 #179c48}
 </style>
 </head>
 <body>
 <main>
-<a href="/">‹ Kembali ke toko</a>
-<h1>Syarat &amp; Ketentuan ZayyStore</h1>
-<p>Dengan membeli di ZayyStore, kamu menyetujui ketentuan berikut.</p>
-<h2>1. Akun</h2>
-<p>Pembelian memerlukan akun. Jaga kerahasiaan password-mu dan isi email serta nomor WhatsApp yang aktif.</p>
-<h2>2. Harga dan pembayaran</h2>
-<p>Pembayaran memakai QRIS. Bayar sesuai nominal persis yang tampil, sebelum waktunya habis. Pesanan diproses setelah pembayaran terkonfirmasi.</p>
-<h2>3. Pengiriman</h2>
-<p>Produk <b>Proses Instant</b> dikirim otomatis. Produk <b>Pembuatan Cepat</b> disiapkan admin secara manual; perkiraan waktunya mengikuti keterangan pesanan.</p>
-<h2>4. Pengembalian</h2>
-<p>Produk digital tidak dapat dikembalikan setelah dikirim.</p>
-<h2>5. Komplain</h2>
-<p>Jika sudah membayar tetapi produk belum diterima atau bermasalah, hubungi admin lewat <a href="https://wa.me/6282267785229" target="_blank" rel="noopener">WhatsApp</a> dengan menyertakan ID pesanan dan bukti bayar.</p>
-<h2>6. Data pembeli</h2>
-<p>Kami menyimpan data akun dan pesanan (nama, email, nomor WhatsApp, riwayat pembelian dan kunjungan) untuk memproses pesanan dan memberi bantuan. Password disimpan dalam bentuk hash. Nama yang disamarkan dapat tampil di notifikasi pembelian terbaru.</p>
+<a class="back" href="/">‹ Kembali ke toko</a>
+<header><div class="logo">Z</div><h1>Syarat &amp; Ketentuan</h1><p>Dengan membeli di ZayyStore, kamu menyetujui ketentuan berikut.</p></header>
+<section><h2>Akun</h2><p>Pembelian memerlukan akun. Jaga kerahasiaan password-mu dan isi email serta nomor WhatsApp yang aktif.</p></section>
+<section><h2>Harga dan pembayaran</h2><p>Pembayaran memakai QRIS. Bayar sesuai nominal persis yang tampil, sebelum waktunya habis. Pesanan diproses setelah pembayaran terkonfirmasi.</p></section>
+<section><h2>Pengiriman</h2><p>Produk <b>Proses Instant</b> dikirim otomatis. Produk <b>Pembuatan Cepat</b> disiapkan admin secara manual; perkiraan waktunya mengikuti keterangan pesanan.</p></section>
+<section><h2>Pengembalian</h2><p>Produk digital tidak dapat dikembalikan setelah dikirim.</p></section>
+<section><h2>Komplain</h2><p>Jika sudah membayar tetapi produk belum diterima atau bermasalah, hubungi admin lewat <a href="https://wa.me/6282267785229" target="_blank" rel="noopener">WhatsApp</a> dengan menyertakan ID pesanan dan bukti bayar.</p></section>
+<section><h2>Data pembeli</h2><p>Kami menyimpan data akun dan pesanan (nama, email, nomor WhatsApp, riwayat pembelian dan kunjungan) untuk memproses pesanan dan memberi bantuan. Password disimpan dalam bentuk hash. Nama yang disamarkan dapat tampil di notifikasi pembelian terbaru.</p></section>
+<a class="cta" href="https://wa.me/6282267785229" target="_blank" rel="noopener">💬 Ada pertanyaan? Chat admin</a>
 </main>
 </body>
 </html>

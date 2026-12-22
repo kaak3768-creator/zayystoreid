@@ -1,7 +1,7 @@
 # ZayyStore — pembayaran & pembelian otomatis (QRIS via Kipay) di Vercel 
 
 ## Alur otomatis
-1. Pembeli pilih produk → keranjang → isi email (& username Minecraft bila perlu)
+1. Pembeli pilih produk → keranjang → isi email
 2. Server membuat transaksi di Kipay → tampil **QRIS + nominal + hitung mundur**
 3. Pembeli bayar → Kipay kirim **webhook** → server verifikasi signature & cek ulang status ke Kipay
 4. Produk **otomatis dikirim**: tampil di layar, dikirim ke email, dan admin dapat notifikasi Discord

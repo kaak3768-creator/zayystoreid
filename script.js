@@ -9,7 +9,7 @@ const store = {
 };
 
 /* ===================== KERANJANG ===================== */
-// item: {id, name, price, qty, needsUsername}  — harga di sini hanya untuk tampilan; server menghitung ulang saat checkout.
+// item: {id, name, price, qty}  — harga di sini hanya untuk tampilan; server menghitung ulang saat checkout.
 let cart = store.get("zs_cart", []).filter(i => i && i.id && i.qty > 0);
 let coupon = store.get("zs_coupon", "");
 let quote = null; // hasil perhitungan server (diskon dsb.)
