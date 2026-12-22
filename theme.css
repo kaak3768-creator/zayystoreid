@@ -77,29 +77,6 @@ body{font-family:Poppins,Inter,system-ui,sans-serif;background:radial-gradient(1
 @media(prefers-reduced-motion:reduce){.sv-hero *,.sv-hero-bg,.sv-rays,.sv-photo{animation:none!important;transition:none!important}}
 
 /* ===== Layar pembuka: ZayyStore "ditambang" di atas foto blur ===== */
-.intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;overflow:hidden;background:#0b2447;transition:opacity .7s ease,visibility .7s}
-.intro.out{opacity:0;visibility:hidden;pointer-events:none}
-.intro-bg{position:absolute;inset:-6%;background:url(img/hero.jpg) center/cover,linear-gradient(160deg,#19b0ff,#0a6fd0 55%,#05509a);filter:blur(16px) saturate(1.2);transform:scale(1.08);animation:kb 18s ease-in-out infinite alternate}
-.intro-shade{position:absolute;inset:0;background:radial-gradient(ellipse at center,#06121f55,#06121fcc 85%)}
-.intro-center{position:relative;z-index:2;text-align:center;padding:0 16px}
-.intro-word{position:relative;display:flex;justify-content:center;font-family:"Press Start 2P","Pixelify Sans",monospace;font-weight:400;font-size:clamp(24px,7.2vw,76px);line-height:1.3;letter-spacing:2px}
-.intro-word .ch{position:relative;display:inline-block;color:#c4d4e6;opacity:.7;-webkit-text-stroke:6px #0a1a2e;paint-order:stroke fill;text-shadow:0 5px 0 #0a1a2e;transition:color .2s,opacity .2s,text-shadow .2s}
-.intro-word .ch.hit{animation:shake .17s linear}
-.intro-word .ch.mined{color:#fff;opacity:1;-webkit-text-stroke:6px #0a4f92;text-shadow:0 5px 0 #0a4f92,0 0 28px #6fd6ffaa}
-.intro-word .ch:after{content:"";position:absolute;inset:8% 0;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 60'%3E%3Cpath d='M20 0L17 14L24 22L15 34L22 44L18 60M17 14L6 20M24 22L35 26M15 34L4 40M22 44L33 50' fill='none' stroke='%23000' stroke-opacity='.85' stroke-width='2.4' stroke-linejoin='bevel'/%3E%3C/svg%3E") center/100% 100% no-repeat}
-.intro-word .ch[data-crack]:after{opacity:.9}
-.intro-word .ch[data-crack="1"]:after{opacity:.4}
-.intro-word .ch[data-crack="2"]:after{opacity:.7}
-.intro-pick{position:absolute;top:-54px;left:0;width:56px;margin-left:-6px;font-size:clamp(36px,7vw,60px);line-height:1;transform:translate(0,0);transition:transform .14s ease-out;pointer-events:none;filter:drop-shadow(0 6px 6px #0008)}
-.intro-pick.swing{animation:pick .17s ease-in}
-.intro-pick.gone{opacity:0;transition:opacity .3s}
-.intro-bar{width:min(320px,70vw);height:12px;margin:46px auto 12px;border:3px solid #0008;border-radius:4px;background:#0a1a2e99;overflow:hidden;box-shadow:0 4px 0 #0006}
-.intro-bar i{display:block;height:100%;width:0;background:linear-gradient(#7dff8f,#2fbf4a);transition:width .25s}
-.intro-text{color:#e8f4ff;font-weight:600;font-size:14px;letter-spacing:.5px;text-shadow:0 2px 8px #000a}.intro-text b{color:#ffd23f;margin-left:4px}
-.intro .chip{position:absolute;width:var(--s);height:var(--s);background:#ffd23f;box-shadow:0 0 6px #ffd23f99;pointer-events:none;animation:chip .65s ease-out forwards}
-.intro .chip:nth-child(odd){background:#cfd8e3;box-shadow:none}
-.intro-skip{position:absolute;right:18px;bottom:18px;z-index:3;background:#ffffff1f;border:1px solid #ffffff40;color:#fff;font-size:13px;font-weight:600;padding:8px 16px;border-radius:20px;backdrop-filter:blur(6px)}
-.intro-skip:hover{background:#ffffff38}
 @keyframes pick{0%{rotate:-25deg}60%{rotate:35deg}100%{rotate:20deg}}
 @keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,2px)}50%{transform:translate(3px,-2px)}75%{transform:translate(-2px,-1px)}}
 @keyframes chip{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),calc(var(--dy) + 70px))}}

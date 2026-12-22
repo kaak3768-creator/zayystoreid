@@ -16,11 +16,11 @@
   <title>ZayyStore — Minecraft Digital Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Titan+One&family=Lilita+One&family=Pixelify+Sans:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Titan+One&family=Lilita+One&family=Pixelify+Sans:wght@700&family=Press+Start+2P&display=swap" rel="stylesheet">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="style.css?v=20261113" />
-  <link rel="stylesheet" href="theme.css?v=20261113" />
-  <link rel="stylesheet" href="sv-theme.css?v=20261113" />
+  <link rel="stylesheet" href="theme.css?v=20261222" />
+  <link rel="stylesheet" href="sv-theme.css?v=20261222" />
   <link rel="stylesheet" href="fx.css?v=20261113" />
   <link rel="stylesheet" href="plus.css?v=20261113" />
   <link rel="stylesheet" href="more.css?v=20261113" />
@@ -40,20 +40,20 @@
     .sv-hot-title{margin:8px 0 0;font-family:"Titan One","Lilita One",Poppins,sans-serif;font-weight:400;font-size:clamp(30px,5vw,52px);line-height:1.05;color:#fff;text-shadow:0 4px 0 #0a4f92,0 10px 24px #0004}
     .sv-hot-head p{margin:8px 0 0;color:#e6f4ff;font-size:14px;max-width:560px;line-height:1.6}
     @media(max-width:700px){.dc-btn{display:none}.sv-hot-head{gap:12px}.sv-hot-head p{font-size:12.5px}}
+    .intro{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:16px;background:rgba(8,32,65,.35);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:opacity .5s ease,visibility .5s;cursor:pointer}
+    .intro.out{opacity:0;visibility:hidden;pointer-events:none}
+    .intro-center{text-align:center;font-family:Poppins,system-ui,sans-serif;font-weight:900;line-height:1.15;animation:introPop .6s cubic-bezier(.2,1.5,.4,1) both}
+    .intro-title,.intro-sub{-webkit-text-stroke:.16em #fff;paint-order:stroke fill;filter:drop-shadow(0 5px 0 #0a3f7a) drop-shadow(0 10px 18px #0006)}
+    .intro-title{font-size:clamp(40px,11vw,110px);color:#ffc61a}
+    .intro-sub{margin-top:8px;font-size:clamp(17px,4.6vw,44px);color:#1591ee}
+    @keyframes introPop{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){.intro-center{animation:none}}
   </style>
   <link rel="manifest" href="manifest.webmanifest" />
 </head>
 <body class="no-scroll">
-  <div class="intro" id="intro" aria-label="Memuat ZayyStore" role="status">
-    <div class="intro-bg" aria-hidden="true"></div>
-    <div class="intro-shade" aria-hidden="true"></div>
-    <div class="intro-center">
-      <div class="intro-word" id="introWord" aria-hidden="true"></div>
-      <div class="intro-pick" id="introPick" aria-hidden="true">⛏️</div>
-      <div class="intro-bar" aria-hidden="true"><i id="introFill"></i></div>
-      <div class="intro-text"><span id="introLabel">Menambang…</span> <b id="introPct">0%</b></div>
-    </div>
-    <button type="button" class="intro-skip" id="introSkip">Lewati ›</button>
+  <div class="intro" id="intro" role="status" aria-label="ZayyStore">
+    <div class="intro-center"><div class="intro-title">ZAYYSTORE</div><div class="intro-sub">#1 TOKO TERBAIK DI INDONESIA</div></div>
   </div>
   <header class="sv-header">
     <a class="sv-brand" href="#home"><span class="brand-mark">Z</span><b>ZAYYSTORE</b></a>
@@ -218,62 +218,19 @@
     <small class="demo-note">Riwayat tersimpan di browser ini. Detail pesanan juga dikirim ke email kamu setelah lunas.</small>
   </div></div>
   <script>
-  /* Layar pembuka: teks ZayyStore "ditambang" huruf demi huruf */
+  /* Layar pembuka: tampil sebentar lalu memudar (ketuk untuk lewati) */
   (() => {
     const intro = document.getElementById("intro");
     if (!intro) return;
-    const word = document.getElementById("introWord"), pick = document.getElementById("introPick");
-    const fill = document.getElementById("introFill"), pct = document.getElementById("introPct"), label = document.getElementById("introLabel");
-    const TEXT = "ZayyStore", HIT = 2, HIT_MS = 140;
-    const letters = [...TEXT].map(ch => { const s = document.createElement("span"); s.className = "ch"; s.textContent = ch; word.appendChild(s); return s; });
-    let done = false, loaded = document.readyState === "complete", finished = false;
-    window.addEventListener("load", () => { loaded = true; if (finished) leave(); });
-
-    function particles(el) {
-      const r = el.getBoundingClientRect(), host = intro.querySelector(".intro-center");
-      const h = host.getBoundingClientRect();
-      for (let i = 0; i < 7; i++) {
-        const p = document.createElement("i"); p.className = "chip";
-        p.style.cssText = `left:${r.left - h.left + r.width / 2}px;top:${r.top - h.top + r.height * .55}px;--dx:${(Math.random() - .5) * 90}px;--dy:${-30 - Math.random() * 60}px;--s:${4 + Math.random() * 5}px`;
-        host.appendChild(p); setTimeout(() => p.remove(), 700);
-      }
-    }
-    function leave() {
+    let done = false;
+    const leave = () => {
       if (done) return; done = true;
       intro.classList.add("out");
       document.body.classList.remove("no-scroll");
-      setTimeout(() => intro.remove(), 800);
-    }
-    document.getElementById("introSkip").addEventListener("click", leave);
-
-    function mine(i) {
-      if (done) return;
-      if (i >= letters.length) {
-        label.textContent = "Selesai!"; pct.textContent = "100%"; fill.style.width = "100%";
-        pick.classList.add("gone"); finished = true;
-        setTimeout(() => { if (loaded) leave(); else label.textContent = "Menyiapkan toko…"; }, 300);
-        return;
-      }
-      const el = letters[i], hc = word.getBoundingClientRect(), r = el.getBoundingClientRect();
-      pick.style.transform = `translate(${r.left - hc.left + r.width / 2}px,0)`;
-      let n = 0;
-      const swing = () => {
-        if (done) return;
-        pick.classList.remove("swing"); void pick.offsetWidth; pick.classList.add("swing");
-        el.classList.remove("hit"); void el.offsetWidth; el.classList.add("hit");
-        el.dataset.crack = ++n;
-        setTimeout(() => {
-          particles(el);
-          if (n < HIT) return swing();
-          el.classList.add("mined"); el.removeAttribute("data-crack");
-          const p = Math.round(((i + 1) / letters.length) * 100);
-          fill.style.width = p + "%"; pct.textContent = p + "%";
-          setTimeout(() => mine(i + 1), 60);
-        }, HIT_MS);
-      };
-      setTimeout(swing, i === 0 ? 150 : 0);
-    }
-    mine(0);
+      setTimeout(() => intro.remove(), 600);
+    };
+    intro.addEventListener("click", leave);
+    setTimeout(leave, 2000);
   })();
   </script>
   <nav class="zs-bnav" aria-label="Navigasi cepat">
