@@ -58,7 +58,7 @@
         + (q.discount ? `<div class="co-line disc"><span>Diskon ${esc(q.coupon.code)}</span><b>-${money(q.discount)}</b></div>` : "")
         + `<div class="co-line total"><span>Total</span><strong>${money(q.total)}</strong></div>`;
       $("#coEmail").value = $("#coEmail").value || LS.get("zs_email", "") || ((window.zsAuth && zsAuth.session()) || {}).email || "";
-      $("#coWa").value = $("#coWa").value || LS.get("zs_wa", "");
+      if (!$("#coWa").value) { $("#coWa").value = LS.get("zs_wa", ""); $("#coCc").value = "+" + LS.get("zs_cc", "62"); }
       $("#coSubmit").disabled = false;
       $("#checkoutForm").dataset.coupon = q.coupon ? q.coupon.code : "";
       setTimeout(() => ($("#coWa").value ? $("#coEmail") : $("#coWa")).focus(), 150);
@@ -70,10 +70,26 @@
 
   function showError(msg){ const el = $("#coError"); el.textContent = msg; el.hidden = false; }
 
+  // Kode negara (kiri). Mengetik +kode (atau 62) di kolom nomor memindahkannya ke kiri.
+  const CC = /^(1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|(?!2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])[235689]\d\d)/;
+  const ccDigits = () => $("#coCc").value.replace(/\D/g, "");
+  $("#coCc").addEventListener("input", e => {
+    e.target.value = "+" + e.target.value.replace(/\D/g, "").slice(0, 3);
+    $("#coWaBox").classList.remove("bad");
+  });
   $("#coWa").addEventListener("input", e => {
-    let d = e.target.value.replace(/\D/g, "");
-    if (d.startsWith("62") && d.length > 10) d = d.slice(2);
-    e.target.value = d.replace(/^0+/, "").slice(0, 13);
+    const raw = e.target.value.trim();
+    let d = raw.replace(/\D/g, "");
+    if (raw.startsWith("+")) {
+      const m = d.match(CC);
+      if (!m) { e.target.value = "+" + d.slice(0, 3); return; }   // kode belum lengkap
+      $("#coCc").value = "+" + m[0];
+      d = d.slice(m[0].length);
+    } else if (d.startsWith("62") && ["", "62"].includes(ccDigits())) {
+      $("#coCc").value = "+62";
+      d = d.slice(2);
+    }
+    e.target.value = d.replace(/^0+/, "").slice(0, 14);
     $("#coWaBox").classList.remove("bad");
   });
   $("#coEmail").addEventListener("input", () => $("#coEmailBox").classList.remove("bad"));
@@ -81,10 +97,10 @@
   $("#checkoutForm").addEventListener("submit", async e => {
     e.preventDefault();
     const email = $("#coEmail").value.trim();
-    const wa = "62" + $("#coWa").value.replace(/\D/g, "");
+    const cc = ccDigits(), num = $("#coWa").value.replace(/\D/g, ""), wa = "+" + cc + num;
     $("#coError").hidden = true;
     $$(".co-input").forEach(b => b.classList.remove("bad"));
-    if (!/^628\d{7,11}$/.test(wa)) { $("#coWaBox").classList.add("bad"); $("#coWa").focus(); return showError("Masukkan nomor WhatsApp yang valid, contoh: 812 3456 7890."); }
+    if (!cc || !(cc === "62" ? /^\+628\d{7,11}$/ : /^\+[1-9]\d{7,14}$/).test(wa)) { $("#coWaBox").classList.add("bad"); $("#coWa").focus(); return showError("Masukkan nomor WhatsApp yang valid, contoh: 812 3456 7890."); }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("#coEmailBox").classList.add("bad"); $("#coEmail").focus(); return showError("Masukkan email yang valid."); }
     if (!(window.zsAuth && zsAuth.session())) return showError("Kamu harus login dulu untuk membayar.");
 
@@ -93,7 +109,7 @@
       const items = JSON.parse(localStorage.getItem("zs_cart") || "[]").map(i => ({ id:i.id, qty:i.qty }));
       const o = await api("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json", ...(window.zsAuth ? zsAuth.headers() : {})},
         body: JSON.stringify({ items, email, wa, coupon: e.target.dataset.coupon || "" }) });
-      LS.set("zs_email", email); LS.set("zs_wa", wa.slice(2));
+      LS.set("zs_email", email); LS.set("zs_wa", num); LS.set("zs_cc", cc);
       upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" });
       document.dispatchEvent(new CustomEvent("zs:ordercreated"));
       startPay(o);

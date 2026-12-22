@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="nova3.css?v=20261113" />
   <link rel="stylesheet" href="nova4.css?v=20261113" />
   <link rel="stylesheet" href="final.css?v=20261113" />
-  <link rel="stylesheet" href="pview.css?v=20261221e" />
+  <link rel="stylesheet" href="pview.css?v=20261222" />
   <style id="zs-critical">
     /* Gaya penting dikunci di sini: tetap benar walau file CSS lain gagal termuat / masih versi lama di cache */
     .sv-header{color:#fff}
@@ -157,8 +157,8 @@
       <form id="checkoutForm" novalidate>
         <div class="co-field">
           <label for="coWa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>Nomor WhatsApp</label>
-          <div class="co-input" id="coWaBox"><span class="co-pre">+62</span><input id="coWa" name="wa" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="812 3456 7890" maxlength="14" required/></div>
-          <p class="co-hint">Untuk konfirmasi pesanan &amp; bantuan dari admin.</p>
+          <div class="co-input" id="coWaBox"><input id="coCc" class="co-pre co-cc" type="tel" value="+62" maxlength="4" aria-label="Kode negara" autocomplete="tel-country-code"/><input id="coWa" name="wa" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="812 3456 7890" maxlength="20" required/></div>
+          <p class="co-hint">Untuk konfirmasi pesanan. Nomor luar Indonesia? Ubah kode di kiri.</p>
         </div>
         <div class="co-field">
           <label for="coEmail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></svg>Gmail</label>
@@ -284,7 +284,7 @@
   </nav>
   <script src="script.js?v=20261221d"></script>
   <script src="auth.js?v=20261113"></script>
-  <script src="checkout.js?v=20261221c"></script>
+  <script src="checkout.js?v=20261222"></script>
   <script src="extras.js?v=20261113"></script>
   <script src="glow.js?v=20261113"></script>
   <script src="fx.js?v=20261113"></script>
