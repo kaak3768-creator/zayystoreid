@@ -1,16 +1,15 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Server lokal untuk uji coba TANPA internet/akun Kipay:  npm run dev   ->  http://localhost:3000
+ * Server lokal untuk uji coba TANPA internet/akun Midtrans:  npm run dev   ->  http://localhost:3000
  *  - menyajikan file statis + semua fungsi di /api (mirip Vercel)
- *  - menjalankan MOCK Kipay (sandbox) & MOCK Redis di port 4010
+ *  - menjalankan MOCK Midtrans (sandbox) & MOCK Redis di port 4010
  *    (QR mock hanya gambar contoh, tidak bisa discan — hanya untuk cek tampilan/alur)
- * Untuk uji dengan Kipay sungguhan: jalankan dengan `npm run dev:real` (butuh .env.local berisi KIPAY_API_KEY).
+ * Untuk uji dengan Midtrans sungguhan: jalankan dengan `npm run dev:real` (butuh .env.local berisi kunci sandbox Midtrans).
  */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const zlib = require('zlib');
 const crypto = require('crypto');
 
 const ROOT = path.join(__dirname, '..');
@@ -28,10 +27,11 @@ for (const f of ['.env.local', '.env']) {
 /* ------------------------------ MOCK ------------------------------ */
 function startMock() {
   const MOCK_PORT = 4010;
-  const WEBHOOK_SECRET = 'whsec_mocksecretmocksecretmocksecretmocksecretmock';
-  process.env.KIPAY_BASE_URL = `http://localhost:${MOCK_PORT}`;
-  process.env.KIPAY_API_KEY = process.env.KIPAY_API_KEY || 'apg_mock_key';
-  process.env.KIPAY_WEBHOOK_SECRET = WEBHOOK_SECRET;
+  process.env.MIDTRANS_BASE_URL = `http://localhost:${MOCK_PORT}`;
+  process.env.MIDTRANS_SERVER_KEY = 'mock-server-key';
+  process.env.MIDTRANS_CLIENT_KEY = 'mock-client-key';
+  process.env.MIDTRANS_SIGNATURE_KEY = 'mock-signature-key';
+  process.env.MIDTRANS_IS_PRODUCTION = 'false';
   if (!process.env.MOCK_NO_REDIS) process.env.UPSTASH_REDIS_REST_URL = process.env.UPSTASH_REDIS_REST_URL || `http://localhost:${MOCK_PORT}/redis`;
   process.env.UPSTASH_REDIS_REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || 'mock';
   process.env.ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'admin-token-for-local-testing';
@@ -41,46 +41,15 @@ function startMock() {
   const txs = new Map();
   const kv = new Map(); // string | array
   const exp = new Map();
-  const now = () => new Date().toISOString().slice(0, 19).replace('T', ' ');
-
-  // PNG 500x500 berisi pola mirip QR (hanya untuk tampilan)
-  function fakeQr() {
-    const N = 25, S = 20, W = N * S;
-    const rows = [];
-    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const finder = (x, y, cx, cy) => { const dx = Math.abs(x - cx), dy = Math.abs(y - cy), d = Math.max(dx, dy); return d <= 3 && (d === 3 || d <= 1 || false) ? d !== 2 : null; };
-    const cell = (x, y) => {
-      for (const [cx, cy] of [[3, 3], [N - 4, 3], [3, N - 4]]) {
-        const d = Math.max(Math.abs(x - cx), Math.abs(y - cy));
-        if (d <= 3) return d !== 2;
-        if (d === 4) return false;
-      }
-      return rnd() > 0.5;
-    };
-    const grid = Array.from({ length: N }, (_, y) => Array.from({ length: N }, (_, x) => cell(x, y)));
-    for (let y = 0; y < W; y++) {
-      const row = Buffer.alloc(1 + W * 3); row[0] = 0;
-      for (let x = 0; x < W; x++) { const v = grid[Math.floor(y / S)][Math.floor(x / S)] ? 20 : 255; row[1 + x * 3] = v; row[2 + x * 3] = v; row[3 + x * 3] = v; }
-      rows.push(row);
-    }
-    const crcT = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; crcT[n] = c >>> 0; }
-    const crc = (b) => { let c = 0xffffffff; for (const x of b) c = crcT[(c ^ x) & 255] ^ (c >>> 8); return (c ^ 0xffffffff) >>> 0; };
-    const chunk = (t, d) => { const l = Buffer.alloc(4); l.writeUInt32BE(d.length); const td = Buffer.concat([Buffer.from(t), d]); const c = Buffer.alloc(4); c.writeUInt32BE(crc(td)); return Buffer.concat([l, td, c]); };
-    const ihdr = Buffer.alloc(13); ihdr.writeUInt32BE(W, 0); ihdr.writeUInt32BE(W, 4); ihdr[8] = 8; ihdr[9] = 2;
-    return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(Buffer.concat(rows))), chunk('IEND', Buffer.alloc(0))]);
-  }
-  const QR = fakeQr();
-
   async function sendWebhook(tx) {
-    const hook = process.env.MOCK_WEBHOOK_URL || `http://localhost:${PORT}/api/webhook`;
-    const body = JSON.stringify({ event: 'transaction.paid', sent_at: new Date().toISOString(), transaction: { ...tx, net_amount: tx.amount - 100, fee_bearer: 'merchant' } });
-    const ts = String(Math.floor(Date.now() / 1000)), id = 'dlv_' + crypto.randomBytes(6).toString('hex');
-    const sig = 'sha256=' + crypto.createHmac('sha256', WEBHOOK_SECRET).update(`${ts}.${id}.${body}`).digest('hex');
+    const b = { ...tx, signature_key: crypto.createHash('sha512').update(`${tx.order_id}${tx.status_code}${tx.gross_amount}mock-signature-key`).digest('hex') };
     try {
-      const r = await fetch(hook, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Webhook-Event': 'transaction.paid', 'X-Webhook-Delivery': id, 'X-Webhook-Timestamp': ts, 'X-Webhook-Signature': sig }, body });
-      console.log('[mock-kipay] webhook ->', r.status);
-    } catch (e) { console.log('[mock-kipay] webhook gagal', e.message); }
+      const r = await fetch(`http://localhost:${PORT}/api/webhook`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+      console.log('[mock-midtrans] notifikasi ->', r.status);
+    } catch (e) { console.log('[mock-midtrans] notifikasi gagal', e.message); }
   }
+  // snap.js palsu: tombol OK = bayar berhasil
+  const SNAPJS = "window.snap={pay:(t,c)=>{if(!confirm('SIMULASI: bayar pesanan ini?'))return c.onClose&&c.onClose();fetch('http://localhost:4010/pay/'+t,{method:'POST'}).then(()=>c.onSuccess&&c.onSuccess({}))}};";
 
   http.createServer(async (req, res) => {
     const chunks = []; for await (const c of req) chunks.push(c);
@@ -108,31 +77,22 @@ function startMock() {
       }
     }
 
-    const m = u.pathname.match(/^\/api\/pay\/([^/]+)\/transactions(?:\/([^/]+))?(?:\/(qr\.png|simulate))?$/);
-    if (!m) return json(404, { error: 'not found' });
-    const [, key, id, action] = m;
-    if (key !== process.env.KIPAY_API_KEY) return json(401, { error: 'invalid key' });
-
-    if (req.method === 'POST' && !id) {
-      const b = JSON.parse(raw); const uc = 100 + Math.floor(Math.random() * 899);
-      const trx_id = 'SBX-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + crypto.randomBytes(3).toString('hex').toUpperCase();
-      const tx = { trx_id, mode: 'sandbox', requested_amount: b.amount, unique_code: uc, amount: b.amount + uc, fee_amount: Math.round(b.amount * .01), fee_bearer: 'merchant', status: 'pending', provider: null, note: b.note, qr_payload: '000201...', created_at: now(), expires_at: new Date(Date.now() + (Number(process.env.MOCK_TTL_MIN) || 15) * 60000).toISOString().slice(0, 19).replace('T', ' ') };
-      txs.set(trx_id, tx); return json(201, tx);
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    if (u.pathname === '/snap/snap.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(SNAPJS); }
+    if (req.method === 'POST' && u.pathname === '/snap/v1/transactions') {
+      const b = JSON.parse(raw).transaction_details; const token = crypto.randomBytes(8).toString('hex');
+      txs.set(token, b); return json(201, { token, redirect_url: `http://localhost:${PORT}/` });
     }
-    const tx = txs.get(id);
-    if (!tx) { res.writeHead(404, { 'Content-Type': 'text/plain' }); return res.end('not found'); }
-    if (req.method === 'GET' && action === 'qr.png') { res.writeHead(200, { 'Content-Type': 'image/png' }); return res.end(QR); }
-    if (req.method === 'POST' && action === 'simulate') {
-      tx.status = 'paid'; tx.provider = 'shopeepay'; tx.matched_at = now();
-      setTimeout(() => sendWebhook(tx), 300);
-      return json(200, { status: 'paid', matched_at: tx.matched_at });
+    let m = u.pathname.match(/^\/pay\/(\w+)$/);
+    if (m && txs.has(m[1])) {
+      const b = txs.get(m[1]);
+      const tx = { status_code: '200', order_id: b.order_id, gross_amount: b.gross_amount.toFixed(2), transaction_status: 'settlement', payment_type: 'qris' };
+      txs.set(b.order_id, tx); setTimeout(() => sendWebhook(tx), 100); return json(200, tx);
     }
-    if (req.method === 'GET') {
-      if (tx.status === 'pending' && Date.parse(tx.expires_at.replace(' ', 'T') + 'Z') < Date.now()) tx.status = 'expired';
-      return json(200, tx);
-    }
-    json(405, { error: 'method' });
-  }).listen(MOCK_PORT, () => console.log(`[mock] Kipay + Redis palsu aktif di :${MOCK_PORT}  (mode uji — bukan pembayaran sungguhan)`));
+    m = u.pathname.match(/^\/v2\/([^/]+)\/status$/);
+    if (m) return json(200, txs.get(m[1]) || { status_code: '404' });
+    json(404, { error: 'not found' });
+  }).listen(MOCK_PORT, () => console.log(`[mock] Midtrans + Redis palsu aktif di :${MOCK_PORT}  (mode uji — bukan pembayaran sungguhan)`));
 }
 
 if (MOCK) startMock();
@@ -161,4 +121,4 @@ http.createServer(async (req, res) => {
   if (!f.startsWith(ROOT) || blocked.test(p) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; return res.end('Not found'); }
   res.setHeader('Content-Type', TYPES[path.extname(f)] || 'application/octet-stream');
   fs.createReadStream(f).pipe(res);
-}).listen(PORT, () => console.log(`ZayyStore dev  ->  http://localhost:${PORT}${MOCK ? '   (mode MOCK)' : '   (Kipay sungguhan)'}`));
+}).listen(PORT, () => console.log(`ZayyStore dev  ->  http://localhost:${PORT}${MOCK ? '   (mode MOCK)' : '   (Midtrans sungguhan)'}`));
