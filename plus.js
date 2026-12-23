@@ -18,6 +18,14 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
+  /* 2. salin kode promo dari poster */
+  document.addEventListener("click", async (e) => {
+    if (!e.target.closest("#copyVoucher")) return;
+    const code = "WINTER2027";
+    try { await navigator.clipboard.writeText(code); } catch {}
+    say("Kode " + code + " — tempel di kolom kode promo di keranjang 🎉");
+  });
+
   /* 3. keranjang: badge membal + ikon bergetar saat bertambah */
   const cc = $("#cartCount");
   if (cc) {

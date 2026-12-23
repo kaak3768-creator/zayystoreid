@@ -45,7 +45,7 @@
   }
 
   /* ---------- langkah 1: data pembeli ---------- */
-  async function open() {
+  async function open({ coupon }) {
     if (window.zsAuth && !zsAuth.requireLogin()) return; // wajib login
     openModal(); show("details");
     $("#coError").hidden = true;
@@ -53,12 +53,14 @@
     $("#coSummary").innerHTML = '<div class="co-skel"></div>';
     try {
       const items = JSON.parse(localStorage.getItem("zs_cart") || "[]").map(i => ({ id:i.id, qty:i.qty }));
-      const q = await api("/api/quote", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ items }) });
+      const q = await api("/api/quote", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ items, coupon }) });
       $("#coSummary").innerHTML = q.lines.map(l => `<div class="co-line"><span>${esc(l.name)} <em>×${l.qty}</em></span><b>${money(l.total)}</b></div>`).join("")
+        + (q.discount ? `<div class="co-line disc"><span>Diskon ${esc(q.coupon.code)}</span><b>-${money(q.discount)}</b></div>` : "")
         + `<div class="co-line total"><span>Total</span><strong>${money(q.total)}</strong></div>`;
       $("#coEmail").value = $("#coEmail").value || LS.get("zs_email", "") || ((window.zsAuth && zsAuth.session()) || {}).email || "";
       if (!$("#coWa").value) { $("#coWa").value = LS.get("zs_wa", ""); $("#coCc").value = "+" + LS.get("zs_cc", "62"); }
       $("#coSubmit").disabled = false;
+      $("#checkoutForm").dataset.coupon = q.coupon ? q.coupon.code : "";
       setTimeout(() => ($("#coWa").value ? $("#coEmail") : $("#coWa")).focus(), 150);
     } catch (e) {
       $("#coSummary").innerHTML = "";
@@ -106,7 +108,7 @@
     try {
       const items = JSON.parse(localStorage.getItem("zs_cart") || "[]").map(i => ({ id:i.id, qty:i.qty }));
       const o = await api("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json", ...(window.zsAuth ? zsAuth.headers() : {})},
-        body: JSON.stringify({ items, email, wa }) });
+        body: JSON.stringify({ items, email, wa, coupon: e.target.dataset.coupon || "" }) });
       LS.set("zs_email", email); LS.set("zs_wa", num); LS.set("zs_cc", cc);
       upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" });
       document.dispatchEvent(new CustomEvent("zs:ordercreated"));

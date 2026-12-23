@@ -76,7 +76,7 @@ checkout.js      UI checkout/QR/pesanan       script.js        keranjang & UI to
 
 ## Fitur tambahan
 - **Paket bundling**: Admin Panel → form produk → centang "Paket bundling" (2–6 produk biasa). Kartu otomatis menampilkan isi paket, harga coret, dan "Hemat Rp …".
-- **Kode promo**: diatur di `lib/catalog.js` (bagian `COUPONS`). Saat ini tidak ada kode aktif, dan kolom kode promo di keranjang sudah dihapus.
+- **Kode promo**: diatur di `lib/catalog.js` (bagian `COUPONS`). Kode aktif: `WINTER2027` (diskon 10%, sampai 31 Januari 2027).
 - **Banner "baru saja membeli"**: menampilkan pembelian NYATA yang sudah lunas (nama disamarkan, mis. `bu***`), muncul tiap 1 menit bergantian. Pesanan sandbox tidak ditampilkan di toko sungguhan. Bila belum ada pembelian, banner tidak muncul.
 - Produk bawaan (Server 1GB/2GB/3GB + paket) dibuat otomatis SEKALI saat toko pertama dibuka; setelah itu bebas diubah/dihapus dari Admin Panel.
 
