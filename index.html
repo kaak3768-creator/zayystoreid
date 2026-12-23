@@ -135,17 +135,17 @@
       <div class="how-grid">
         <div class="how-card"><i>1</i><b>Pilih produk</b><small>Tambahkan ke keranjang, pakai kode promo kalau ada.</small></div>
         <div class="how-card"><i>2</i><b>Isi data</b><small>Login akun, lalu cukup isi Gmail tujuan pengiriman.</small></div>
-        <div class="how-card"><i>3</i><b>Scan QRIS</b><small>Bayar dari e-wallet atau m-banking apa pun.</small></div>
+        <div class="how-card"><i>3</i><b>Bayar</b><small>Pilih QRIS, e-wallet, atau transfer bank.</small></div>
         <div class="how-card"><i>4</i><b>Terima otomatis</b><small>Detail produk muncul langsung &amp; dikirim ke email.</small></div>
       </div>
     </section>
     <section class="sv-section" id="faq">
       <div class="sv-head"><span class="sv-pill">BUTUH BANTUAN?</span><h2>Pertanyaan umum</h2></div>
       <div class="zs-faq">
-        <details><summary>Bagaimana cara membeli?</summary><p>Login atau daftar akun dulu, pilih produk lalu tekan <b>Beli Sekarang</b>, buka keranjang dan tekan bayar. Isi Gmail tujuan pengiriman, scan QRIS, selesai.</p></details>
+        <details><summary>Bagaimana cara membeli?</summary><p>Login atau daftar akun dulu, pilih produk lalu tekan <b>Beli Sekarang</b>, buka keranjang dan tekan bayar. Isi Gmail tujuan pengiriman, pilih metode bayarIS, selesai.</p></details>
         <details><summary>Kenapa harus login dulu?</summary><p>Supaya pesananmu tercatat di akunmu dan mudah dilacak di menu <b>Cek Pesanan</b>. Daftarnya gratis dan cuma butuh email.</p></details>
         <details><summary>Apa arti PROSES INSTANT dan PEMBUATAN CEPAT?</summary><p><b>Proses Instant</b>: produk dikirim otomatis begitu pembayaran terkonfirmasi. <b>Pembuatan Cepat</b>: produk disiapkan admin secara manual setelah kamu membayar, detailnya dikirim ke Gmail-mu.</p></details>
-        <details><summary>Pembayaran apa yang tersedia?</summary><p>QRIS, jadi bisa dibayar dari e-wallet atau m-banking apa pun yang mendukung QRIS.</p></details>
+        <details><summary>Pembayaran apa yang tersedia?</summary><p>QRIS, e-wallet, dan transfer bank lewat Midtrans. Pilihan yang tersedia tampil saat kamu menekan bayar.</p></details>
         <details><summary>Pesanan belum masuk, harus bagaimana?</summary><p>Cek dulu di menu <b>Cek Pesanan</b> dan folder spam Gmail-mu. Kalau masih belum ada, chat admin lewat tombol WhatsApp di bawah dengan menyertakan ID pesanan.</p></details>
       </div>
     </section>
@@ -199,7 +199,7 @@
           <p class="co-hint">Produk &amp; bukti pesanan dikirim ke sini.</p>
         </div>
         <p class="form-error" id="coError" role="alert" hidden></p>
-        <button class="primary-btn full" id="coSubmit" type="submit"><span>Bayar dengan QRIS</span> <b>→</b></button>
+        <button class="primary-btn full" id="coSubmit" type="submit"><span>Lanjut bayar</span> <b>→</b></button>
         <ul class="co-trust">
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>Transaksi aman</li>
           <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>Bayar semua e-wallet</li>
@@ -210,20 +210,16 @@
     </section>
 
     <section id="stepPay" hidden>
-      <span class="section-kicker">SCAN & BAYAR</span><h2>Selesaikan <span>pembayaran</span></h2>
-      <div class="pay-grid">
-        <div class="qr-box"><div class="qr-frame"><img id="qrImg" alt="QRIS pembayaran" width="260" height="260"/><div class="qr-loading" id="qrLoading"><i></i></div></div>
-          <div class="qr-brand"><b>QRIS</b><small>Semua e-wallet & m-banking</small></div></div>
-        <div class="pay-info">
-          <div class="pay-amount"><small>Total yang harus dibayar</small><strong id="payAmount">Rp 0</strong><button type="button" class="copy-btn" id="copyAmount">Salin nominal</button></div>
-          <p class="pay-note">⚠ Bayar sesuai nominal <b>persis</b> (termasuk 3 digit terakhir) agar terdeteksi otomatis.</p>
-          <div class="pay-timer"><span>Berlaku</span><b id="payTimer">--:--</b></div>
-          <ul class="pay-steps"><li>Buka aplikasi e-wallet / m-banking</li><li>Pilih <b>Scan QR</b> lalu arahkan ke kode di samping</li><li>Konfirmasi — halaman ini otomatis berubah saat lunas</li></ul>
-          <div class="pay-status"><span class="spinner"></span><span id="payStatusText">Menunggu pembayaran…</span></div>
-          <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
-        </div>
+      <span class="section-kicker">PEMBAYARAN</span><h2>Selesaikan <span>pembayaran</span></h2>
+      <div class="pay-info">
+        <div class="pay-amount"><small>Total yang harus dibayar</small><strong id="payAmount">Rp 0</strong></div>
+        <button type="button" class="primary-btn full" id="payNow" style="margin:12px 0"><span>Bayar sekarang</span></button>
+        <div class="pay-timer"><span>Berlaku</span><b id="payTimer">--:--</b></div>
+        <ul class="pay-steps"><li>Tekan <b>Bayar sekarang</b></li><li>Pilih QRIS, e-wallet, atau transfer bank</li><li>Halaman ini otomatis berubah saat lunas</li></ul>
+        <div class="pay-status"><span class="spinner"></span><span id="payStatusText">Menunggu pembayaran…</span></div>
+        <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
       </div>
-      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox</span><button type="button" class="secondary-btn" id="simulateBtn">Simulasikan pembayaran berhasil</button></div>
+      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar di simulator</span><a class="secondary-btn" href="https://simulator.sandbox.midtrans.com/" target="_blank" rel="noopener">Buka simulator Midtrans</a></div>
       <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Pesanan Saya”</button>
     </section>
 
@@ -239,7 +235,7 @@
     <section id="stepEnd" hidden>
       <div class="done-icon warn" id="endIcon">⌛</div>
       <h2 id="endTitle">Waktu pembayaran <span>habis</span></h2>
-      <p class="done-sub" id="endSub">QR sudah tidak berlaku. Jangan bayar ke QR lama — buat pesanan baru.</p>
+      <p class="done-sub" id="endSub">Pesanan ini sudah tidak berlaku. Jangan bayar ke kode lama, buat pesanan baru.</p>
       <div class="done-actions"><button type="button" class="primary-btn" id="endRetry">Buat pesanan baru</button></div>
     </section>
   </div></div>
@@ -274,7 +270,7 @@
   </nav>
   <script src="script.js?v=20261223c"></script>
   <script src="auth.js?v=20261113"></script>
-  <script src="checkout.js?v=20261223c"></script>
+  <script src="checkout.js?v=midtrans1"></script>
   <script src="extras.js?v=20261223"></script>
   <script src="glow.js?v=20261113"></script>
   <script src="fx.js?v=20261113"></script>

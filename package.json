@@ -2,7 +2,7 @@
   "name": "zayystore",
   "version": "1.0.0",
   "private": true,
-  "description": "ZayyStore — toko digital Minecraft dengan pembayaran QRIS otomatis (Kipay) di Vercel",
+  "description": "ZayyStore — toko digital Minecraft dengan pembayaran QRIS otomatis (Midtrans) di Vercel",
   "engines": {
     "node": ">=20"
   },

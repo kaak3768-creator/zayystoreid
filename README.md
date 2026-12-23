@@ -1,38 +1,25 @@
-# ZayyStore — pembayaran & pembelian otomatis (QRIS via Kipay) di Vercel 
+# ZayyStore — pembayaran & pembelian otomatis (Midtrans Snap) di Vercel
 
-## Alur otomatis
-1. Pembeli pilih produk → keranjang → isi email
-2. Server membuat transaksi di Kipay → tampil **QRIS + nominal + hitung mundur**
-3. Pembeli bayar → Kipay kirim **webhook** → server verifikasi signature & cek ulang status ke Kipay
-4. Produk **otomatis dikirim**: tampil di layar, dikirim ke email, dan admin dapat notifikasi Discord
+## Alur
+Pembeli isi data → server membuat transaksi Snap → popup Midtrans → notifikasi ke `/api/webhook` → server cek signature & status → produk dikirim.
 
-Harga **selalu dihitung ulang di server** (`lib/catalog.js`), API key tidak pernah ke browser.
-
-## Setup (±10 menit)
-
-### 1. Deploy ke Vercel
-Upload folder ini ke GitHub → Vercel → *Add New Project* → pilih repo (Framework: **Other**, tanpa build command).
-
-### 2. Environment Variables (Vercel → Settings → Environment Variables)
+## Environment Variables (Vercel → Settings → Environment Variables, lalu Redeploy)
 | Nama | Isi |
 |---|---|
-| `KIPAY_API_KEY` | API key project Kipay (`apg_...`) |
-| `KIPAY_WEBHOOK_SECRET` | secret `whsec_...` (lihat langkah 3) |
-| `ORDER_SECRET` | teks acak panjang (`openssl rand -hex 32`) |
-| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | otomatis terisi bila kamu tambah **Storage → Upstash Redis** (gratis) |
-| `RESEND_API_KEY`, `MAIL_FROM` | opsional, email otomatis ke pembeli (resend.com) |
-| `DISCORD_WEBHOOK_URL` | opsional, notifikasi pesanan ke Discord |
-| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | login admin panel (wajib, tanpa ini login admin nonaktif) |
+| `MIDTRANS_SERVER_KEY` | Server Key sandbox |
+| `MIDTRANS_CLIENT_KEY` | Client Key sandbox |
+| `MIDTRANS_SIGNATURE_KEY` | Signature Secret Key |
+| `MIDTRANS_IS_PRODUCTION` | `false` (sandbox) / `true` (asli) |
+| `ORDER_SECRET` | teks acak panjang |
+| `UPSTASH_REDIS_REST_URL` / `_TOKEN` | dari Storage → Upstash Redis (wajib) |
+| `ADMIN_EMAIL`, `ADMIN_PASSWORD` | login admin |
+| `RESEND_API_KEY` / `GMAIL_USER`, `GMAIL_APP_PASSWORD`, `DISCORD_WEBHOOK_URL` | opsional |
 
-Setelah mengisi, **Redeploy**. Contoh lengkap ada di `.env.example`.
+## Notification URL
+Di dashboard Midtrans (Sandbox), isi Payment Notification URL: `https://DOMAINMU.vercel.app/api/webhook`
 
-### 3. Webhook di dashboard Kipay
-Dashboard Kipay → Projects → isi **Webhook URL**: `https://DOMAINMU.vercel.app/api/webhook`
-Secret `whsec_...` hanya tampil **sekali** → salin ke `KIPAY_WEBHOOK_SECRET`. Klik tes webhook (`webhook.test`) — harus sukses.
-
-### 4. Uji di Sandbox dulu
-Pakai API key **sandbox** Kipay. Di popup QR akan muncul tombol **"Simulasikan pembayaran berhasil"** (hanya muncul di sandbox).
-Setelah lancar, ganti `KIPAY_API_KEY` ke key production → tombol simulasi hilang otomatis.
+## Uji sandbox
+Di Vercel, mode sandbox hanya bisa checkout memakai akun admin. Bayar lewat https://simulator.sandbox.midtrans.com/
 
 ## Admin Panel
 1. Klik **Login** di toko, masuk dengan akun admin (dari env `ADMIN_EMAIL` & `ADMIN_PASSWORD`) → tombol **Admin Panel** muncul di samping tombol Keluar. Pakai password yang kuat.
@@ -53,26 +40,8 @@ File: `pview.js` + `pview.css` (hapus keduanya beserta barisnya di index.html bi
 ## Mode tanpa Redis
 Produk, akun & Admin Panel **tidak berfungsi** (etalase kosong). **Redis wajib.**
 
-## Uji lokal tanpa Kipay
-`npm run dev` → http://localhost:3000 (Kipay & Redis palsu; QR hanya contoh, tidak bisa discan).
-Uji dengan Kipay sungguhan: buat `.env.local` dari `.env.example`, lalu `npm run dev:real`.
-
-## Struktur
-```
-api/checkout.js  buat pesanan + transaksi     api/webhook.js   terima webhook Kipay (verifikasi HMAC)
-api/status.js    cek status + kirim produk    api/qr.js        proxy gambar QR (API key aman)
-api/quote.js     hitung harga/promo           api/simulate.js  simulasi bayar (sandbox saja)
-api/admin.js     API admin panel              api/auth.js      login/daftar/aktivitas
-api/products.js  etalase produk               api/img.js       foto produk
-lib/*            logika bersama               admin.html       halaman Admin Panel
-checkout.js      UI checkout/QR/pesanan       script.js        keranjang & UI toko
-```
-
-## Catatan keamanan
-- Status "lunas" hanya dipercaya dari API Kipay (server-to-server), tidak pernah dari browser.
-- Webhook ditolak bila signature salah / timestamp > 5 menit; pengiriman idempotent (tidak dobel).
-- Pembeli harus membayar **nominal persis** (ada kode unik 3 digit dari Kipay).
-- Jangan commit `.env` ke GitHub.
+## Uji lokal
+`npm run dev:real` (butuh `.env.local` berisi kunci sandbox).
 
 ## Fitur tambahan
 - **Paket bundling**: Admin Panel → form produk → centang "Paket bundling" (2–6 produk biasa). Kartu otomatis menampilkan isi paket, harga coret, dan "Hemat Rp …".
