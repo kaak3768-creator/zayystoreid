@@ -58,3 +58,5 @@ img,video{max-width:100%}
 @keyframes zsKilap{0%{background-position:100% 0;opacity:1}30%{background-position:0 0;opacity:1}31%,100%{background-position:0 0;opacity:0}}
 /* Partikel bergerak dimatikan */
 .sv-bits,.fx-bits,.zs-snow{display:none!important}
+/* Percikan yang mengikuti kursor dimatikan */
+.fx-spark{display:none!important}
