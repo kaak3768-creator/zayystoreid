@@ -56,3 +56,5 @@ img,video{max-width:100%}
 @media (max-width:700px){.zs-track-p>*{width:72vw}}
 @keyframes zsMarquee{to{transform:translateX(-50%)}}
 @keyframes zsKilap{0%{background-position:100% 0;opacity:1}30%{background-position:0 0;opacity:1}31%,100%{background-position:0 0;opacity:0}}
+/* Partikel bergerak dimatikan */
+.sv-bits,.fx-bits,.zs-snow{display:none!important}
