@@ -50,7 +50,7 @@ img,video{max-width:100%}
   .zs-sides .zs-side,.zs-sides .zs-snow{display:none}
 }
 .zs-sides .zs-posters{display:block;overflow:hidden;padding:6px 0 18px}
-.zs-track-p{display:flex;width:max-content;animation:zsMarquee 36s linear infinite}
+.zs-track-p{display:flex;width:max-content;animation:zsMarquee 45s linear infinite}
 .zs-track-p>*{flex:none;width:calc((100vw - 36px)/3);margin-right:12px;position:relative;display:block;padding:0;border:0;background:none;cursor:pointer}
 .zs-track-p>*:after{content:"";position:absolute;top:0;bottom:0;left:0;width:100%;pointer-events:none;border-radius:14px;background:linear-gradient(105deg,transparent 40%,#ffffff8c 50%,transparent 60%) no-repeat;background-size:300% 100%;background-position:100% 0;opacity:0;animation:zsKilap 4s ease-in-out infinite}
 @media (max-width:700px){.zs-track-p>*{width:72vw}}
