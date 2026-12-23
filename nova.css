@@ -91,7 +91,7 @@ html{scrollbar-color:#3db2ff #0b2447;scrollbar-width:thin}
 .sv-footer a{transition:color .2s,transform .2s;display:inline-block}
 .sv-footer a:hover{color:#8be0ff;transform:translateX(3px)}
 .how-card i{transition:transform .3s}.how-card:hover i{transform:rotate(-8deg) scale(1.12)}
-.collab-banner{max-width:none;padding:0 28px;margin-bottom:28px}
+.collab-banner{max-width:1280px;padding:0 28px;margin-bottom:28px}
 .collab-banner img{border-radius:18px;border:3px solid #ffffffd9;box-shadow:0 4px 0 #0b5ea8,0 9px 0 #084a86,0 13px 0 #063a6b,0 26px 40px #00000066}
 .collab-banner:after{left:28px;right:28px}
 @media(max-width:700px){.collab-banner{padding:0 12px;margin-bottom:20px}.collab-banner img{border-width:2px;border-radius:12px;box-shadow:0 3px 0 #0b5ea8,0 6px 0 #063a6b,0 14px 22px #00000059}.collab-banner:after{left:12px;right:12px}}
@@ -110,7 +110,7 @@ body:has(.modal-overlay.open) .zs-bnav,body:has(.modal-overlay.open) .zs-top,bod
 body:has(.dt-ov.open) .zs-bnav,body:has(.dt-ov.open) .zs-top{display:none!important}
 
 /* poster di bawah banner */
-.zs-posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:none;margin:0 auto 36px;padding:0 28px}
+.zs-posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1280px;margin:0 auto 36px;padding:0 28px}
 .zs-posters>*{display:block;padding:0;border:0;background:none;cursor:pointer;transition:transform .25s}
 .zs-posters img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 4px 0 #0b5ea8,0 8px 0 #063a6b,0 18px 26px #00000059}
 .zs-posters>*:hover{transform:translateY(-5px)}
