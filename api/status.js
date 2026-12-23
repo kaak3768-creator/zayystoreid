@@ -1,10 +1,10 @@
 'use strict';
-const { handler, send, query, requireMethod, verifyToken } = require('../lib/core');
+const { handler, send, query, requireMethod, verifyToken, midtransConfig } = require('../lib/core');
 const { loadTransaction, itemsOf } = require('../lib/orders');
 const { fulfill, manualContact } = require('../lib/fulfill');
 const store = require('../lib/store');
 
-// Cek status pembayaran (dipanggil browser tiap beberapa detik). Status diambil dari Kipay, bukan dari browser.
+// Cek status pembayaran (dipanggil browser tiap beberapa detik). Status diambil dari Midtrans, bukan dari browser.
 module.exports = handler(async (req, res) => {
   requireMethod(req, 'GET');
   const order = verifyToken(query(req).get('token'));
@@ -22,6 +22,10 @@ module.exports = handler(async (req, res) => {
     amount: Number(kp.amount) || order.T,
     expiresAt: order.x,
     createdAt: order.ts,
+    snapToken: order.k,
+    redirectUrl: order.u,
+    clientKey: midtransConfig().clientKey,
+    snapJs: midtransConfig().snapJs,
   };
 
   if (status === 'mismatch') {
