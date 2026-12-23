@@ -43,3 +43,11 @@ img,video{max-width:100%}
   .newsletter>.news-group,.newsletter>.news-group:nth-child(2){flex:1 1 100%;min-width:0}
   .newsletter .news-wa{margin-top:18px}
 }
+
+/* Layout desktop: banner lebar + 3 poster, sisanya digeser ke samping */
+@media (min-width:701px){
+  .zs-sides .collab-banner,.zs-sides .zs-posters{max-width:none;width:calc(100% - 12px)}
+  .zs-sides .zs-posters{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 0 18px;scrollbar-width:thin;scrollbar-color:#fff #ffffff33}
+  .zs-sides .zs-posters>*{flex:0 0 calc((100% - 24px)/3);scroll-snap-align:start}
+  .zs-sides .zs-side,.zs-sides .zs-snow{display:none}
+}
