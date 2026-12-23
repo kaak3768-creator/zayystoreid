@@ -1,4 +1,4 @@
-/* ZayyStore — checkout QRIS (Kipay): form data → QR → polling status → pengiriman otomatis */
+/* ZayyStore — checkout Midtrans Snap: form data → popup bayar → polling status → pengiriman otomatis */
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -18,7 +18,8 @@
 
   const modal = $("#checkoutModal");
   const steps = { details:$("#stepDetails"), pay:$("#stepPay"), done:$("#stepDone"), end:$("#stepEnd") };
-  let active = null;          // {token, orderId, amount, expiresAt, mode}
+  let active = null;          // {token, orderId, amount, expiresAt, mode, snapToken, ...}
+  let snapLoading = null;
   let pollTimer = null, tickTimer = null, polling = false;
 
   /* ---------- tampilan ---------- */
@@ -118,26 +119,47 @@
     } finally { btn.disabled = false; btn.classList.remove("loading"); }
   });
 
-  /* ---------- langkah 2: scan QR ---------- */
+  /* ---------- langkah 2: bayar lewat Midtrans ---------- */
+  function loadSnap(src, clientKey) {
+    if (window.snap) return Promise.resolve();
+    return snapLoading ||= new Promise((ok, no) => {
+      const s = document.createElement("script");
+      s.src = src; s.setAttribute("data-client-key", clientKey);
+      s.onload = () => ok();
+      s.onerror = () => { s.remove(); snapLoading = null; no(new Error("snap.js gagal dimuat")); };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function paySnap() {
+    if (!active) return;
+    const { snapToken, snapJs, clientKey, redirectUrl } = active;
+    try {
+      await loadSnap(snapJs, clientKey);
+      window.snap.pay(snapToken, {
+        onSuccess: () => poll(),
+        onPending: () => poll(),
+        onError: () => toast("Pembayaran gagal. Coba metode lain."),
+        onClose: () => poll(),
+      });
+    } catch {
+      if (redirectUrl) location.href = redirectUrl; else toast("Halaman pembayaran gagal dibuka.");
+    }
+  }
+
   function startPay(o) {
     stopTimers();
-    active = { token:o.token, orderId:o.orderId, amount:o.amount, expiresAt:o.expiresAt, mode:o.mode };
+    active = { token:o.token, orderId:o.orderId, amount:o.amount, expiresAt:o.expiresAt, mode:o.mode,
+      snapToken:o.snapToken, redirectUrl:o.redirectUrl, clientKey:o.clientKey, snapJs:o.snapJs };
     show("pay");
     $("#payAmount").textContent = money(o.amount);
     $("#payOrderId").textContent = o.orderId;
     $("#payStatusText").textContent = "Menunggu pembayaran…";
-    $("#sandboxBox").hidden = o.mode !== "sandbox" || !(window.zsAuth && zsAuth.isAdmin()); // simulasi hanya untuk admin
-    const img = $("#qrImg"), ld = $("#qrLoading");
-    ld.hidden = false; ld.classList.remove("err"); ld.innerHTML = "<i></i>";
-    img.classList.remove("ready");
-    img.onload = () => { ld.hidden = true; img.classList.add("ready"); };
-    img.onerror = () => { ld.classList.add("err"); ld.innerHTML = "<span>QR gagal dimuat</span><button type='button' id='qrRetry'>Muat ulang</button>"; };
-    img.src = `/api/qr?token=${encodeURIComponent(o.token)}&t=${Date.now()}`;
+    $("#sandboxBox").hidden = o.mode !== "sandbox" || !(window.zsAuth && zsAuth.isAdmin()); // info uji coba hanya untuk admin
     tick(); tickTimer = setInterval(tick, 1000);
     pollTimer = setInterval(poll, 3000); poll();
+    paySnap();
   }
-
-  $("#qrLoading").addEventListener("click", e => { if (e.target.id === "qrRetry" && active) startPay({ ...active }); });
 
   function tick() {
     if (!active) return;
@@ -163,12 +185,7 @@
     } finally { polling = false; }
   }
 
-  $("#copyAmount").addEventListener("click", () => copy(String(active.amount), "Nominal disalin"));
-  $("#simulateBtn").addEventListener("click", async e => {
-    const b = e.currentTarget; b.disabled = true;
-    try { await api("/api/simulate", { method:"POST", headers:{"Content-Type":"application/json", ...(window.zsAuth ? zsAuth.headers() : {})}, body:JSON.stringify({ token:active.token }) }); poll(); }
-    catch (err) { toast(err.message); } finally { b.disabled = false; }
-  });
+  $("#payNow").addEventListener("click", paySnap);
   $("#payClose").addEventListener("click", closeModal);
 
   /* ---------- langkah 3: selesai ---------- */
@@ -198,7 +215,7 @@
     show("end");
     $("#endIcon").className = "done-icon warn"; $("#endIcon").textContent = "⌛";
     $("#endTitle").innerHTML = "Waktu pembayaran <span>habis</span>";
-    $("#endSub").textContent = "QR sudah tidak berlaku. Jangan bayar ke QR lama — buat pesanan baru.";
+    $("#endSub").textContent = "Pesanan ini sudah tidak berlaku. Jangan bayar ke kode lama, buat pesanan baru.";
     $("#endRetry").textContent = "Buat pesanan baru";
     $("#endRetry").onclick = () => { closeModal(); document.getElementById("cartOpen").click(); };
   }
@@ -222,7 +239,7 @@
       const s = await api(`/api/status?token=${encodeURIComponent(token)}`);
       if (s.status === "paid") return finish(s);
       if (s.status === "expired") { active = { orderId:s.orderId }; return expire(s); }
-      startPay({ token, orderId:s.orderId, amount:s.amount, expiresAt:s.expiresAt, mode:s.mode });
+      startPay({ ...s, token });
     } catch (e) {
       show("end"); $("#endIcon").className = "done-icon bad"; $("#endIcon").textContent = "!";
       $("#endTitle").innerHTML = "Pesanan <span>tidak ditemukan</span>"; $("#endSub").textContent = e.message;
