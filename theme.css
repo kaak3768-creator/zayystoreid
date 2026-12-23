@@ -90,4 +90,4 @@ body{font-family:Poppins,Inter,system-ui,sans-serif;background:radial-gradient(1
 /* banner collab */
 .collab-banner{max-width:1400px;margin:20px auto 0;padding:0 14px}
 .collab-banner img{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 8px 24px rgba(23,101,245,.2)}
-@media(max-width:700px){.collab-banner{padding:0 10px;margin-top:12px}.collab-banner img{height:190px;object-fit:cover;object-position:center;border-radius:12px}}
+@media(max-width:700px){.collab-banner{padding:0 10px;margin-top:12px}.collab-banner img{height:auto;border-radius:12px}}

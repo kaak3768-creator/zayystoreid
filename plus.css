@@ -8,13 +8,6 @@
 .zs-top.show{opacity:1;transform:none;pointer-events:auto}
 .zs-top i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0b2447;color:#fff;font:800 20px Poppins,sans-serif;font-style:normal;transition:transform .2s}
 .zs-top:hover i{transform:translateY(-3px)}
-/* salin voucher */
-.collab-banner .copy-voucher{position:absolute;right:calc(14px + 18px);bottom:16px;z-index:3;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:7px;
-  background:#fff;color:#0b2447;font:700 12.5px Poppins,sans-serif;padding:9px 15px;border-radius:30px;box-shadow:0 5px 0 #b8c8e6,0 10px 20px #0004;transition:transform .2s,box-shadow .2s}
-.collab-banner .copy-voucher b{color:#6a1fd0;letter-spacing:.5px}
-.collab-banner .copy-voucher:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b8c8e6,0 14px 24px #0004}
-.collab-banner .copy-voucher.ok{background:#22c55e;color:#fff;box-shadow:0 5px 0 #15803d}.collab-banner .copy-voucher.ok b{color:#fff}
-@media(max-width:700px){.collab-banner .copy-voucher{right:18px;bottom:10px;font-size:10.5px;padding:7px 11px}}
 /* keranjang bump */
 #cartCount.bump{animation:cartBump .5s cubic-bezier(.3,1.8,.5,1)}
 @keyframes cartBump{0%{transform:scale(1)}40%{transform:scale(1.7) rotate(-12deg)}100%{transform:scale(1)}}

@@ -66,12 +66,4 @@
   const title = document.title;
   document.addEventListener("visibilitychange", () => { document.title = document.hidden ? "🎮 Balik lagi ya! — ZayyStore" : title; });
 
-  /* 6. pengingat voucher sekali per sesi saat kursor keluar dari atas halaman (desktop) */
-  if (matchMedia("(pointer:fine)").matches) {
-    document.addEventListener("mouseout", (e) => {
-      if (e.relatedTarget || e.clientY > 0) return;
-      try { if (sessionStorage.getItem("zs_exit")) return; sessionStorage.setItem("zs_exit", "1"); } catch { return; }
-      say("🎟️ Jangan lupa! Pakai kode ZAYYXZELLMC untuk diskon 15%");
-    });
-  }
 })();

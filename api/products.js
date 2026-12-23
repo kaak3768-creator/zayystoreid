@@ -1,6 +1,6 @@
 'use strict';
 const { handler, send, requireMethod, query } = require('../lib/core');
-const { getProducts, promoInfo, CATEGORIES } = require('../lib/catalog');
+const { getProducts, CATEGORIES } = require('../lib/catalog');
 const store = require('../lib/store');
 
 // Samarkan identitas pembeli: "budi_123" -> "bu***"
@@ -42,5 +42,5 @@ module.exports = handler(async (req, res) => {
       ...(parts.length > 1 ? { bundle: parts.map((x) => x.name), worth } : {}),
     };
   });
-  send(res, 200, { products, promo: promoInfo(), categories: CATEGORIES });
+  send(res, 200, { products, categories: CATEGORIES });
 });

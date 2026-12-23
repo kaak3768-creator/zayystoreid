@@ -76,14 +76,14 @@ checkout.js      UI checkout/QR/pesanan       script.js        keranjang & UI to
 
 ## Fitur tambahan
 - **Paket bundling**: Admin Panel → form produk → centang "Paket bundling" (2–6 produk biasa). Kartu otomatis menampilkan isi paket, harga coret, dan "Hemat Rp …".
-- **Kode promo**: diatur di `lib/catalog.js` (bagian `COUPONS`). Saat ini hanya `ZAYYXZELLMC` (diskon 15%, tanpa batas waktu). Tambahkan `until: Date.parse("2026-12-31T23:59:59+07:00")` bila ingin ada batas akhir.
+- **Kode promo**: diatur di `lib/catalog.js` (bagian `COUPONS`). Saat ini tidak ada kode aktif, dan kolom kode promo di keranjang sudah dihapus.
 - **Banner "baru saja membeli"**: menampilkan pembelian NYATA yang sudah lunas (nama disamarkan, mis. `bu***`), muncul tiap 1 menit bergantian. Pesanan sandbox tidak ditampilkan di toko sungguhan. Bila belum ada pembelian, banner tidak muncul.
 - Produk bawaan (Server 1GB/2GB/3GB + paket) dibuat otomatis SEKALI saat toko pertama dibuka; setelah itu bebas diubah/dihapus dari Admin Panel.
 
 ## Fitur tambahan terbaru (plus.js / plus.css, fx.js / fx.css)
-Pencarian langsung (tekan `/`), favorit ♥, tombol ke atas + progress scroll, tombol salin kode voucher, animasi keranjang, konfeti saat bayar sukses, efek kilau & partikel, tag OG untuk preview link. Hapus `plus.*` / `fx.*` beserta barisnya di index.html bila tidak ingin dipakai.
+Pencarian langsung (tekan `/`), favorit ♥, tombol ke atas + progress scroll, animasi keranjang, konfeti saat bayar sukses, efek kilau & partikel, tag OG untuk preview link. Hapus `plus.*` / `fx.*` beserta barisnya di index.html bila tidak ingin dipakai.
 Putaran ke-3 (more.js / more.css): running text promo, FAQ, urutkan produk, animasi terbang ke keranjang.
-Putaran ke-4 (boost.js / boost.css): navigasi bawah HP, bagikan produk (?p=id), skeleton loading, efek suara opsional, judul tab, pengingat voucher.
+Putaran ke-4 (boost.js / boost.css): navigasi bawah HP, bagikan produk (?p=id), skeleton loading, efek suara opsional, judul tab.
 Putaran ke-5 (nova.js / nova.css): teks hero mengetik otomatis, section "Kenapa ZayyStore", animasi muncul saat scroll, sorotan cahaya mengikuti kursor di kartu produk, "Terakhir kamu lihat" (tersimpan di browser), filter harga (<25rb / 25–50rb / >50rb) di samping urutkan, rekomendasi "Mungkin kamu suka" di keranjang, dan perbaikan HP: navigasi bawah tidak lagi menutupi tombol bayar. Hapus `nova.*` beserta barisnya di index.html (dan blok `<section id="kenapa">` + `<p class="nova-type">`) bila tidak ingin dipakai.
 Putaran ke-6 (nova2.js / nova2.css): kartu "Belanja jadi gampang" berwarna-warni (6 warna gradasi, ikon melayang, nomor besar, kilau saat disentuh), tombol mode malam/siang 🌙☀️ di header (tersimpan di browser), pita ajakan "Siap upgrade Minecraft-mu?", label "Hampir habis — sisa N" bila stok ≤ 5, efek pixel ala Minecraft saat klik tombol, dan parallax halus di hero. Hapus `nova2.*` beserta barisnya di index.html (dan blok bertanda `nova2`, tombol `#novaTheme`) bila tidak ingin dipakai.
 Putaran ke-7 (nova3.js / nova3.css): sapaan sesuai jam + titik hijau "order otomatis aktif" di hero, penunjuk gulir, header mengecil saat di-scroll, kartu produk muncul bergantian, langkah "Cara belanja" menyala bergantian, kolom cari di FAQ, dan gelombang sebelum footer. Strip statistik (jumlah produk/kategori) sudah dihapus sesuai permintaan. Hapus `nova3.*` beserta barisnya di index.html (+ `#novaHello`, `.nova-scroll`, `.nova-wave`) bila tidak ingin dipakai.

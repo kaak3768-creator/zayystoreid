@@ -11,35 +11,27 @@ const store = {
 /* ===================== KERANJANG ===================== */
 // item: {id, name, price, qty}  — harga di sini hanya untuk tampilan; server menghitung ulang saat checkout.
 let cart = store.get("zs_cart", []).filter(i => i && i.id && i.qty > 0);
-let coupon = store.get("zs_coupon", "");
-let quote = null; // hasil perhitungan server (diskon dsb.)
+let quote = null; // hasil perhitungan server
 
 const subtotalLocal = () => cart.reduce((s,i)=>s+i.price*i.qty,0);
-const saveCart = () => { store.set("zs_cart", cart); store.set("zs_coupon", coupon); };
+const saveCart = () => { store.set("zs_cart", cart); };
 
-async function refreshQuote(showErrors=false){
+async function refreshQuote(){
   quote = null;
   if (!cart.length) return renderTotals();
   try{
-    const r = await fetch("/api/quote", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:cart.map(i=>({id:i.id,qty:i.qty})), coupon})});
+    const r = await fetch("/api/quote", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({items:cart.map(i=>({id:i.id,qty:i.qty}))})});
     const j = await r.json();
     if (!r.ok) throw new Error(j.error || "Gagal menghitung");
     quote = j;
-  }catch(e){
-    if (coupon){ coupon=""; saveCart(); if(showErrors) toast(e.message); }
-  }
+  }catch(e){ /* pakai hitungan lokal */ }
   renderTotals();
 }
 
 function renderTotals(){
   const sub = quote ? quote.subtotal : subtotalLocal();
-  const disc = quote ? quote.discount : 0;
   $("#cartSubtotal").textContent = money(sub);
-  $("#cartTotal").textContent = money(sub - disc);
-  const row = $("#discountRow");
-  row.hidden = !(quote && quote.coupon && disc > 0);
-  if (!row.hidden){ $("#couponLabel").textContent = `(${quote.coupon.code})`; $("#cartDiscount").textContent = "-" + money(disc); }
-  $("#couponInput").value = quote && quote.coupon ? quote.coupon.code : "";
+  $("#cartTotal").textContent = money(sub);
   $("#checkoutBtn").disabled = !cart.length;
 }
 
@@ -77,16 +69,6 @@ document.addEventListener("click",e=>{
   const c=$("#cartOpen"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
 });
 
-$("#couponForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const code = $("#couponInput").value.trim().toUpperCase();
-  if(!code) return;
-  if(!cart.length) return toast("Tambahkan produk dulu sebelum memakai kode promo.");
-  coupon = code; await refreshQuote(true);
-  if (quote && quote.coupon) { saveCart(); toast(`Kode ${quote.coupon.code} dipakai — hemat ${money(quote.discount)} 🎉`); }
-});
-$("#couponRemove").addEventListener("click", () => { coupon=""; saveCart(); refreshQuote(); });
-
 const openCart  = () => $("#cartOverlay").classList.add("open");
 const closeCart = () => $("#cartOverlay").classList.remove("open");
 $("#cartOpen").addEventListener("click", openCart);
@@ -97,7 +79,7 @@ $("#checkoutBtn").addEventListener("click", () => {
   if(!cart.length) return toast("Keranjang kamu masih kosong.");
   if(window.zsAuth && !zsAuth.session()){ closeCart(); zsAuth.requireLogin(openCart); return; }
   closeCart();
-  window.ZSCheckout.open({ cart: cart.map(i=>({...i})), coupon, quote });
+  window.ZSCheckout.open({ cart: cart.map(i=>({...i})), quote });
 });
 
 /* ===================== FILTER, CARI, UI LAMA ===================== */
@@ -187,5 +169,5 @@ if (cart.length) refreshQuote();
 
 window.toast = toast;
 // Setelah pesanan dibuat, keranjang dikosongkan (pesanan tersimpan di "Pesanan Saya").
-document.addEventListener("zs:ordercreated", () => { cart = []; coupon = ""; quote = null; saveCart(); renderCart(); });
+document.addEventListener("zs:ordercreated", () => { cart = []; quote = null; saveCart(); renderCart(); });
 /* Halaman detail produk (foto di kiri, deskripsi di kanan) ada di pview.js */

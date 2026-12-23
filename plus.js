@@ -18,17 +18,6 @@
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
   top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
 
-  /* 2. salin kode voucher */
-  document.addEventListener("click", async (e) => {
-    const b = e.target.closest("#copyVoucher"); if (!b) return;
-    const code = "ZAYYXZELLMC";
-    try { await navigator.clipboard.writeText(code); }
-    catch { const t = document.createElement("textarea"); t.value = code; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); } catch {} t.remove(); }
-    const old = b.innerHTML; b.classList.add("ok"); b.innerHTML = "✓ Kode tersalin!";
-    say("Kode " + code + " tersalin — tempel di kolom kode promo saat bayar 🎉");
-    setTimeout(() => { b.classList.remove("ok"); b.innerHTML = old; }, 1800);
-  });
-
   /* 3. keranjang: badge membal + ikon bergetar saat bertambah */
   const cc = $("#cartCount");
   if (cc) {

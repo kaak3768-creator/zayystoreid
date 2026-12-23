@@ -1,5 +1,5 @@
 /* ZayyStore — hitung mundur promo + banner "baru saja membeli".
-   - Waktu berakhir promo datang dari SERVER (/api/products -> promo.end); (sekarang tidak dipakai: kode ZAYYXZELLMC tanpa batas waktu).
+   - Waktu berakhir promo datang dari SERVER (/api/products -> promo.end).
    - Banner hanya menampilkan pembelian NYATA yang sudah lunas (nama disamarkan, mis. "bu***"). Bila belum ada pembelian, banner tidak muncul. */
 (() => {
   const $ = (s) => document.querySelector(s);
