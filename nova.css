@@ -110,7 +110,7 @@ body:has(.modal-overlay.open) .zs-bnav,body:has(.modal-overlay.open) .zs-top,bod
 body:has(.dt-ov.open) .zs-bnav,body:has(.dt-ov.open) .zs-top{display:none!important}
 
 /* poster di bawah banner */
-.zs-posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1400px;margin:0 auto 36px;padding:0 28px}
+.zs-posters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:none;margin:0 auto 36px;padding:0 28px}
 .zs-posters>*{display:block;padding:0;border:0;background:none;cursor:pointer;transition:transform .25s}
 .zs-posters img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 4px 0 #0b5ea8,0 8px 0 #063a6b,0 18px 26px #00000059}
 .zs-posters>*:hover{transform:translateY(-5px)}
