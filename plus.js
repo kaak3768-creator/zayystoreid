@@ -23,7 +23,7 @@
     if (!e.target.closest("#copyVoucher")) return;
     const code = "WINTER2027";
     try { await navigator.clipboard.writeText(code); } catch {}
-    say("Kode " + code + " — tempel di kolom kode promo di keranjang 🎉");
+    say("Kode " + code + " — masukkan di kolom Kode Voucher saat checkout 🎉");
   });
 
   /* 3. keranjang: badge membal + ikon bergetar saat bertambah */

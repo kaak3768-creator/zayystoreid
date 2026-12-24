@@ -1,6 +1,6 @@
 'use strict';
 const { handler, send, requireMethod, query } = require('../lib/core');
-const { getProducts, CATEGORIES } = require('../lib/catalog');
+const { getProducts, CATEGORIES, ADDONS } = require('../lib/catalog');
 const store = require('../lib/store');
 
 // Samarkan identitas pembeli: "budi_123" -> "bu***"
@@ -35,7 +35,7 @@ module.exports = handler(async (req, res) => {
     // harga coret: harga asli dari Admin Panel; untuk paket tanpa harga asli, pakai total harga isi paket
     const was = p.orig && p.orig > p.price ? p.orig : (parts.length > 1 && worth > p.price ? worth : 0);
     return {
-      id: p.id, name: p.name, price: p.price, desc: p.desc || '', ...(p.cat ? { cat: p.cat } : {}), ...(p.featured ? { featured: true } : {}), ...(p.type === 'auto' ? { auto: true } : {}), ...(p.stock != null ? { stock: p.stock } : {}), ...(p.detail ? { detail: p.detail } : {}),
+      id: p.id, name: p.name, price: p.price, desc: p.desc || '', ...(p.cat ? { cat: p.cat } : {}), ...(p.featured ? { featured: true } : {}), ...(p.type === 'auto' ? { auto: true } : {}), ...(p.stock != null ? { stock: p.stock } : {}), ...(p.detail ? { detail: p.detail } : {}), features: p.features || [], addons: (p.addons || []).filter((k) => ADDONS[k]).map((k) => ({ id: k, ...ADDONS[k] })),
       img: p.img ? `/api/img?id=${p.id}&v=${p.img}` : null,
       ...(Array.isArray(p.gallery) && p.gallery.length ? { gallery: p.gallery.map((t) => `/api/img?id=${p.id}&g=${t}`) } : {}),
       ...(was ? { was } : {}),

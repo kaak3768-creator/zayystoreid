@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light"><meta name="robots" content="noindex"><title>Checkout — ZayyStore</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=20261113"><link rel="stylesheet" href="theme.css?v=20261223"><link rel="stylesheet" href="sv-theme.css?v=20261222">
+<link rel="stylesheet" href="beli.css?v=1"></head>
+<body class="co-page">
+<header class="bl-top"><a href="index.html" class="bl-back">← Kembali</a><b>ZAYYSTORE</b><span><button type="button" id="adminBtn" hidden>Admin</button><button type="button" id="loginBtn">Login</button></span></header>
+<main class="bl-wrap">
+  <p class="bl-msg" id="blMsg">Memuat produk…</p>
+  <section class="bl-card bl-prod" id="blProd" hidden>
+    <div class="bl-cover"><img id="blCover" alt=""><span id="blBadge" hidden></span></div>
+    <div class="bl-thumbs" id="blThumbs" hidden></div>
+    <h1 id="blName"></h1>
+    <div class="bl-price"><div id="blWasRow" hidden><s id="blWas"></s><em id="blPct"></em></div><strong id="blPrice"></strong></div>
+    <div class="bl-desc"><h3>Deskripsi:</h3><div id="blDesc"></div></div>
+    <div class="bl-feat" id="blFeatBox" hidden><h3>Fitur &amp; Benefit:</h3><ul id="blFeat"></ul></div>
+  </section>
+  <form class="bl-form" id="blForm" hidden novalidate>
+    <section class="bl-card"><header><h2>Lengkapi Data Anda</h2><p>Pastikan data benar sebelum melanjutkan pembayaran.</p></header>
+      <div class="bl-fields">
+        <label class="bl-f">Nama Penerima<input id="fName" maxlength="60" autocomplete="name" placeholder="Nama penerima"><small>Nama penerima wajib diisi</small></label>
+        <label class="bl-f">Email<input id="fEmail" type="email" autocomplete="email" placeholder="nama@gmail.com"><small>Email yang valid wajib diisi</small></label>
+        <label class="bl-f full">Nomor Whatsapp Aktif<input id="fWa" type="tel" autocomplete="tel" placeholder="0812 3456 7890" maxlength="20"><small>Nomor Whatsapp aktif wajib diisi</small></label>
+        <div class="bl-f full">Kode Voucher (bila ada)<div class="bl-vc"><input id="fCode" maxlength="20" placeholder="Masukkan kode voucher" aria-label="Kode voucher"><button type="button" id="fApply">Gunakan</button></div><p id="fCodeMsg"></p></div>
+      </div>
+    </section>
+    <section class="bl-card" id="blAddBox" hidden><header><h2>Tambahan <i>Opsional</i></h2><p>Centang bila ingin ditambahkan.</p></header><div id="blAdds"></div></section>
+    <section class="bl-card"><header><h2>Konfirmasi &amp; Pembayaran</h2><p>Periksa pesananmu, lalu bayar.</p></header>
+      <div class="bl-sum"><h3>Ringkasan Pesanan</h3><div id="blSum"></div></div>
+      <div class="bl-pay"><h3>Metode Pembayaran</h3><div class="bl-qris"><b>QRIS</b><span>Scan pakai m-banking / e-wallet apa pun</span><i>✓</i></div></div>
+      <p class="bl-err" id="blErr" role="alert" hidden></p>
+      <button class="bl-btn" id="blPay">Bayar</button>
+      <p class="bl-terms">Dengan membayar, kamu menyetujui <a href="syarat.html" target="_blank" rel="noopener">Syarat &amp; Ketentuan</a>.</p>
+    </section>
+  </form>
+</main>
+<div class="toast" id="toast"></div>
+  <div class="modal-overlay" id="loginModal"><div class="modal"><button class="close-btn modal-close" id="loginClose">×</button><div class="modal-logo">Z</div><span class="section-kicker" id="authKicker">WELCOME BACK</span><h2 id="authTitle">Masuk ke <span>ZayyStore</span></h2><p>Akun membantu kamu mengelola pesanan.</p><form id="loginForm"><div id="authNameWrap" hidden><label>Nama</label><input id="authName" maxlength="40" placeholder="Nama kamu"/></div><label>Email</label><input id="authEmail" type="email" placeholder="nama@gmail.com" required/><label>Password</label><input id="authPass" type="password" placeholder="Masukkan password" required minlength="6"/><small class="auth-err" id="authErr" hidden></small><button class="primary-btn full" id="authSubmit">Masuk <span>→</span></button></form><small class="demo-note"><span id="authAsk">Belum punya akun?</span> <button type="button" class="link-btn" id="authSwitch">Daftar</button></small></div></div>
+  <div class="modal-overlay" id="checkoutModal" aria-hidden="true"><div class="modal checkout-modal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+    <button class="close-btn modal-close" id="checkoutClose" aria-label="Tutup">×</button>
+    <ol class="co-steps" id="coSteps"><li class="on" data-s="1"><i>1</i>Data</li><li data-s="2"><i>2</i>Bayar</li><li data-s="3"><i>3</i>Selesai</li></ol>
+
+    <section id="stepPay" hidden>
+      <span class="section-kicker">PEMBAYARAN</span><h2>Selesaikan <span>pembayaran</span></h2>
+      <div class="pay-info">
+        <div class="pay-amount"><small>Total yang harus dibayar</small><strong id="payAmount">Rp 0</strong></div>
+        <button type="button" class="primary-btn full" id="payNow" style="margin:12px 0"><span>Bayar sekarang</span></button>
+        <div class="pay-timer"><span>Berlaku</span><b id="payTimer">--:--</b></div>
+        <ul class="pay-steps"><li>Tekan <b>Bayar sekarang</b></li><li>Scan QRIS dengan m-banking atau e-wallet</li><li>Halaman ini otomatis berubah saat lunas</li></ul>
+        <div class="pay-status"><span class="spinner"></span><span id="payStatusText">Menunggu pembayaran…</span></div>
+        <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
+      </div>
+      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar di simulator</span><a class="secondary-btn" href="https://simulator.sandbox.midtrans.com/" target="_blank" rel="noopener">Buka simulator Midtrans</a></div>
+      <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Pesanan Saya”</button>
+    </section>
+
+    <section id="stepDone" hidden>
+      <div class="done-icon" id="doneIcon">✓</div>
+      <h2 id="doneTitle">Pembayaran <span>berhasil!</span></h2>
+      <p class="done-sub" id="doneSub"></p>
+      <div id="deliveryList" class="delivery-list"></div>
+      <div id="contactBox" class="contact-box" hidden></div>
+      <div class="done-actions"><button type="button" class="primary-btn" id="doneAgain">Belanja lagi</button></div>
+    </section>
+
+    <section id="stepEnd" hidden>
+      <div class="done-icon warn" id="endIcon">⌛</div>
+      <h2 id="endTitle">Waktu pembayaran <span>habis</span></h2>
+      <p class="done-sub" id="endSub">Pesanan ini sudah tidak berlaku. Jangan bayar ke kode lama, buat pesanan baru.</p>
+      <div class="done-actions"><button type="button" class="primary-btn" id="endRetry">Buat pesanan baru</button></div>
+    </section>
+  </div></div>
+
+  <div class="modal-overlay" id="ordersModal" aria-hidden="true"><div class="modal orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordTitle">
+    <button class="close-btn modal-close" id="ordersClose" aria-label="Tutup">×</button>
+    <span class="section-kicker">RIWAYAT DI PERANGKAT INI</span><h2 id="ordTitle">Pesanan <span>saya</span></h2>
+    <div id="ordersList" class="orders-list"></div>
+    <small class="demo-note">Riwayat tersimpan di browser ini. Detail pesanan juga dikirim ke email kamu setelah lunas.</small>
+  </div></div>
+<script src="auth.js?v=20261113"></script>
+<script src="checkout.js?v=20261224"></script>
+<script src="beli.js?v=1"></script>
+</body></html>

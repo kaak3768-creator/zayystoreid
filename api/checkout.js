@@ -1,7 +1,7 @@
 'use strict';
 const crypto = require('crypto');
 const { handler, send, readJson, requireMethod, HttpError, midtrans, midtransConfig, isProduction, signToken, getSession } = require('../lib/core');
-const { priceCart, getProducts } = require('../lib/catalog');
+const { priceCart, getProducts, pickAddons } = require('../lib/catalog');
 const store = require('../lib/store');
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
@@ -35,8 +35,14 @@ module.exports = handler(async (req, res) => {
   }
   if (!WA_RE.test(wa)) throw new HttpError(400, 'Nomor WhatsApp tidak valid.');
 
-  const cart = priceCart(body.items, body.coupon, await getProducts(), true); // true = cek stok
+  const name = String(body.name || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 60);
+  if (name.length < 2) throw new HttpError(400, 'Nama penerima wajib diisi.');
 
+  const products = await getProducts();
+  const id = String(body.id || '');
+  const cart = priceCart([{ id, qty: 1 }], body.coupon, products, true); // true = cek stok
+  const addons = pickAddons(products[id], body.addons);
+  const total = cart.total + addons.reduce((s, x) => s + x.price, 0);   // kode promo hanya memotong harga produk
 
   const orderId = newOrderId();
   const cfg = midtransConfig();
@@ -45,8 +51,9 @@ module.exports = handler(async (req, res) => {
   const expiresAt = now + minutes * 60_000;
   const startTime = new Date(now + 7 * 3600_000).toISOString().slice(0, 19).replace('T', ' ') + ' +0700';
   const snap = await midtrans('POST', cfg.snapUrl, {
-    transaction_details: { order_id: orderId, gross_amount: cart.total },
-    customer_details: { email, phone: '+' + wa },
+    transaction_details: { order_id: orderId, gross_amount: total },
+    enabled_payments: ['other_qris'] /* hanya QRIS */,
+    customer_details: { first_name: name, email, phone: '+' + wa },
     expiry: { start_time: startTime, unit: 'minutes', duration: minutes },
     page_expiry: { unit: 'minutes', duration: minutes },
   });
@@ -61,12 +68,14 @@ module.exports = handler(async (req, res) => {
     u: snap.redirect_url,
     e: email,
     w: wa,
+    n: name,
+    ad: addons.length ? addons.map((x) => [x.id, x.name, x.price]) : undefined,
     a: session.e, // email akun yang login (kosong = tamu)
     i: cart.lines.map((l) => [l.id, l.qty, l.name]),
     c: cart.coupon ? cart.coupon.code : undefined,
     s: cart.subtotal,
     d: cart.discount,
-    T: cart.total,
+    T: total,
     m: mode,
     ts: now,
     x: expiresAt,
@@ -81,8 +90,8 @@ module.exports = handler(async (req, res) => {
     token: signToken(order),
     orderId,
     mode,
-    total: cart.total,
-    amount: cart.total,
+    total,
+    amount: total,
     expiresAt,
     snapToken: snap.token,
     redirectUrl: snap.redirect_url,

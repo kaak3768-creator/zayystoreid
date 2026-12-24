@@ -32,7 +32,7 @@ img,video{max-width:100%}
   .sv-actions .icon-btn,.sv-actions .cart-btn,.sv-burger,#novaTheme{width:36px;min-width:36px;height:36px;padding:0;font-size:16px;border-radius:11px}
   .sv-actions .login-btn{height:36px;padding:0 11px;font-size:13px}
   .sv-nav{top:66px}
-  .zs-bnav{bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+  .zs-bnav{grid-template-columns:repeat(3,1fr)!important;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
   body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:349px){.sv-brand b{display:none}}

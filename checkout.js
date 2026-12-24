@@ -17,7 +17,7 @@
   };
 
   const modal = $("#checkoutModal");
-  const steps = { details:$("#stepDetails"), pay:$("#stepPay"), done:$("#stepDone"), end:$("#stepEnd") };
+  const steps = { pay:$("#stepPay"), done:$("#stepDone"), end:$("#stepEnd") };
   let active = null;          // {token, orderId, amount, expiresAt, mode, snapToken, ...}
   let snapLoading = null;
   let pollTimer = null, tickTimer = null, polling = false;
@@ -25,7 +25,7 @@
   /* ---------- tampilan ---------- */
   function show(name){
     Object.entries(steps).forEach(([k,el]) => el.hidden = k !== name);
-    const n = name === "details" ? 1 : name === "pay" ? 2 : 3;
+    const n = name === "pay" ? 2 : 3;
     $$("#coSteps li").forEach(li => { const s=+li.dataset.s; li.classList.toggle("on", s===n); li.classList.toggle("ok", s<n); });
     $("#coSteps").hidden = name === "end";
     modal.scrollTop = 0;
@@ -44,80 +44,6 @@
     list.unshift({ ...(orders().find(x => x.orderId === o.orderId) || {}), ...o });
     LS.set("zs_orders", list.slice(0, 25));
   }
-
-  /* ---------- langkah 1: data pembeli ---------- */
-  async function open({ coupon }) {
-    if (window.zsAuth && !zsAuth.requireLogin()) return; // wajib login
-    openModal(); show("details");
-    $("#coError").hidden = true;
-    $("#coSubmit").disabled = true;
-    $("#coSummary").innerHTML = '<div class="co-skel"></div>';
-    try {
-      const items = JSON.parse(localStorage.getItem("zs_cart") || "[]").map(i => ({ id:i.id, qty:i.qty }));
-      const q = await api("/api/quote", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ items, coupon }) });
-      $("#coSummary").innerHTML = q.lines.map(l => `<div class="co-line"><span>${esc(l.name)} <em>×${l.qty}</em></span><b>${money(l.total)}</b></div>`).join("")
-        + (q.discount ? `<div class="co-line disc"><span>Diskon ${esc(q.coupon.code)}</span><b>-${money(q.discount)}</b></div>` : "")
-        + `<div class="co-line total"><span>Total</span><strong>${money(q.total)}</strong></div>`;
-      $("#coEmail").value = $("#coEmail").value || LS.get("zs_email", "") || ((window.zsAuth && zsAuth.session()) || {}).email || "";
-      if (!$("#coWa").value) { $("#coWa").value = LS.get("zs_wa", ""); $("#coCc").value = "+" + LS.get("zs_cc", "62"); }
-      $("#coSubmit").disabled = false;
-      $("#checkoutForm").dataset.coupon = q.coupon ? q.coupon.code : "";
-      setTimeout(() => ($("#coWa").value ? $("#coEmail") : $("#coWa")).focus(), 150);
-    } catch (e) {
-      $("#coSummary").innerHTML = "";
-      showError(e.message);
-    }
-  }
-
-  function showError(msg){ const el = $("#coError"); el.textContent = msg; el.hidden = false; }
-
-  // Kode negara (kiri). Mengetik +kode (atau 62) di kolom nomor memindahkannya ke kiri.
-  const CC = /^(1|7|2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58]|(?!2[07]|3[0-469]|4[013-9]|5[1-8]|6[0-6]|8[1246]|9[0-58])[235689]\d\d)/;
-  const ccDigits = () => $("#coCc").value.replace(/\D/g, "");
-  $("#coCc").addEventListener("input", e => {
-    e.target.value = "+" + e.target.value.replace(/\D/g, "").slice(0, 3);
-    $("#coWaBox").classList.remove("bad");
-  });
-  $("#coWa").addEventListener("input", e => {
-    const raw = e.target.value.trim();
-    let d = raw.replace(/\D/g, "");
-    if (raw.startsWith("+")) {
-      const m = d.match(CC);
-      if (!m) { e.target.value = "+" + d.slice(0, 3); return; }   // kode belum lengkap
-      $("#coCc").value = "+" + m[0];
-      d = d.slice(m[0].length);
-    } else if (d.startsWith("62") && ["", "62"].includes(ccDigits())) {
-      $("#coCc").value = "+62";
-      d = d.slice(2);
-    }
-    e.target.value = d.replace(/^0+/, "").slice(0, 14);
-    $("#coWaBox").classList.remove("bad");
-  });
-  $("#coEmail").addEventListener("input", () => $("#coEmailBox").classList.remove("bad"));
-
-  $("#checkoutForm").addEventListener("submit", async e => {
-    e.preventDefault();
-    const email = $("#coEmail").value.trim();
-    const cc = ccDigits(), num = $("#coWa").value.replace(/\D/g, ""), wa = "+" + cc + num;
-    $("#coError").hidden = true;
-    $$(".co-input").forEach(b => b.classList.remove("bad"));
-    if (!cc || !(cc === "62" ? /^\+628\d{7,11}$/ : /^\+[1-9]\d{7,14}$/).test(wa)) { $("#coWaBox").classList.add("bad"); $("#coWa").focus(); return showError("Masukkan nomor WhatsApp yang valid, contoh: 812 3456 7890."); }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { $("#coEmailBox").classList.add("bad"); $("#coEmail").focus(); return showError("Masukkan email yang valid."); }
-    if (!(window.zsAuth && zsAuth.session())) return showError("Kamu harus login dulu untuk membayar.");
-
-    const btn = $("#coSubmit"); btn.disabled = true; btn.classList.add("loading");
-    try {
-      const items = JSON.parse(localStorage.getItem("zs_cart") || "[]").map(i => ({ id:i.id, qty:i.qty }));
-      const o = await api("/api/checkout", { method:"POST", headers:{"Content-Type":"application/json", ...(window.zsAuth ? zsAuth.headers() : {})},
-        body: JSON.stringify({ items, email, wa, coupon: e.target.dataset.coupon || "" }) });
-      LS.set("zs_email", email); LS.set("zs_wa", num); LS.set("zs_cc", cc);
-      upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" });
-      document.dispatchEvent(new CustomEvent("zs:ordercreated"));
-      startPay(o);
-    } catch (err) {
-      showError(err.message);
-    } finally { btn.disabled = false; btn.classList.remove("loading"); }
-  });
 
   /* ---------- langkah 2: bayar lewat Midtrans ---------- */
   function loadSnap(src, clientKey) {
@@ -217,7 +143,7 @@
     $("#endTitle").innerHTML = "Waktu pembayaran <span>habis</span>";
     $("#endSub").textContent = "Pesanan ini sudah tidak berlaku. Jangan bayar ke kode lama, buat pesanan baru.";
     $("#endRetry").textContent = "Buat pesanan baru";
-    $("#endRetry").onclick = () => { closeModal(); document.getElementById("cartOpen").click(); };
+    $("#endRetry").onclick = () => { closeModal(); if (!document.body.classList.contains("co-page")) location.hash = "#produk"; };
   }
 
   function fail(d) {
@@ -229,7 +155,7 @@
     $("#endRetry").onclick = closeModal;
   }
 
-  $("#doneAgain").addEventListener("click", () => { closeModal(); document.getElementById("produk").scrollIntoView({ behavior:"smooth" }); });
+  $("#doneAgain").addEventListener("click", () => { closeModal(); const p = document.getElementById("produk"); if (p) p.scrollIntoView({ behavior:"smooth" }); else location.href = "index.html#produk"; });
   $("#deliveryList").addEventListener("click", e => { const b = e.target.closest("[data-copy]"); if (b) copy(b.dataset.copy, "Disalin ✓"); });
 
   /* ---------- buka pesanan lama ---------- */
@@ -265,8 +191,8 @@
     });
   }
   const closeOrders = () => { ordersModal.classList.remove("open"); document.body.classList.remove("no-scroll"); };
-  $("#ordersOpen").addEventListener("click", openOrders);
-  $("#footerOrders").addEventListener("click", e => { e.preventDefault(); openOrders(); });
+  $("#ordersOpen")?.addEventListener("click", openOrders);
+  $("#footerOrders")?.addEventListener("click", e => { e.preventDefault(); openOrders(); });
   $("#ordersClose").addEventListener("click", closeOrders);
   ordersModal.addEventListener("click", e => { if (e.target === ordersModal) closeOrders(); });
   $("#ordersList").addEventListener("click", e => {
@@ -300,5 +226,5 @@
   // tab lain/ponsel dibuka kembali setelah bayar di aplikasi bank -> segera cek status
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active && modal.classList.contains("open") && !steps.pay.hidden) poll(); });
 
-  window.ZSCheckout = { open, openOrder };
+  window.ZSCheckout = { start: o => { openModal(); upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); startPay(o); }, openOrder };
 })();

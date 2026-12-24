@@ -63,7 +63,7 @@
 
   /* 5. pintasan keyboard: C keranjang, N mode malam, ? bantuan */
   const kb = document.createElement("div"); kb.className = "nova-kb";
-  kb.innerHTML = '<div role="dialog" aria-label="Pintasan keyboard"><h3>⌨️ Pintasan keyboard</h3><p>Cari produk <kbd>/</kbd></p><p>Buka keranjang <kbd>C</kbd></p><p>Mode malam / siang <kbd>N</kbd></p><p>Tampilkan bantuan ini <kbd>?</kbd></p><p>Tutup jendela <kbd>Esc</kbd></p><small>Klik di mana saja untuk menutup</small></div>';
+  kb.innerHTML = '<div role="dialog" aria-label="Pintasan keyboard"><h3>⌨️ Pintasan keyboard</h3><p>Cari produk <kbd>/</kbd></p><p>Mode malam / siang <kbd>N</kbd></p><p>Tampilkan bantuan ini <kbd>?</kbd></p><p>Tutup jendela <kbd>Esc</kbd></p><small>Klik di mana saja untuk menutup</small></div>';
   document.body.appendChild(kb);
   kb.addEventListener("click", () => kb.classList.remove("open"));
   document.addEventListener("keydown", (e) => {

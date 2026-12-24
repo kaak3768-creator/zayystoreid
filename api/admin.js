@@ -11,7 +11,7 @@
 const crypto = require('crypto');
 const { handler, send, readJson, query, HttpError, requireAdmin, hashPw } = require('../lib/core');
 const store = require('../lib/store');
-const { getProducts, CAT_IDS } = require('../lib/catalog');
+const { getProducts, CAT_IDS, ADDONS } = require('../lib/catalog');
 
 const IMG_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
 const MAX_IMG_CHARS = 900_000;            // batas ukuran 1 foto (data URL)
@@ -54,7 +54,7 @@ module.exports = handler(async (req, res) => {
       const now = Date.now();
       const orders = (await loadOrders()).map(({ o, d, s }) => ({
         orderId: o.o, trx: o.t, email: o.e, wa: o.w || null, account: o.a || null,
-        items: o.i.map(([, q, n]) => `${n} ×${q}`), total: o.T, ts: o.ts, mode: o.m,
+        items: [...o.i.map(([, q, n]) => `${n} ×${q}`), ...(o.ad || []).map((x) => `+ ${x[1]}`)], name: o.n || null, total: o.T, ts: o.ts, mode: o.m,
         status: d ? 'paid' : o.x < now ? 'failed' : 'pending',
         manual: !!(d && (d.deliveries || []).some((x) => x.manual)), shipped: !!s,
       }));
@@ -116,6 +116,8 @@ module.exports = handler(async (req, res) => {
         }
       }
       Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 4000), type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
+      p.features = String(b.features || '').split('\n').map((x) => x.replace(/^\s*[-•*✓✔]\s*/, '').trim().slice(0, 120)).filter(Boolean).slice(0, 15);
+      p.addons = Object.keys(ADDONS).filter((k) => Array.isArray(b.addons) && b.addons.includes(k));
       // Harga asli (sebelum diskon) — opsional. Harga jual tetap "price"; kosong = tanpa diskon.
       const orig = (b.orig === '' || b.orig === null || b.orig === undefined) ? null : Number(b.orig);
       if (orig !== null) {

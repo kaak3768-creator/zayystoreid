@@ -1,0 +1,40 @@
+/* Halaman checkout */
+html body.co-page{margin:0;min-height:100vh;background:linear-gradient(180deg,#0a63c9,#0b2447 70%) fixed!important;font-family:Poppins,system-ui,sans-serif;color:#142744}
+.co-page [hidden]{display:none!important}
+.bl-top{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:0 auto;padding:14px 16px;color:#fff}
+.bl-top a,.bl-top button{font:600 13px Poppins,sans-serif;color:#fff;background:#ffffff26;border:0;border-radius:10px;padding:8px 13px;text-decoration:none;cursor:pointer;margin-left:6px}
+.bl-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px;align-items:start;max-width:1040px;margin:0 auto;padding:0 16px 48px}
+.bl-msg{grid-column:1/-1;color:#fff;text-align:center;padding:60px 0}.bl-msg a{color:#ffd23f}
+.bl-card{background:#fff;border-radius:18px;box-shadow:0 10px 30px #0003;overflow:hidden}
+.bl-prod{padding:16px}
+.bl-cover{position:relative;aspect-ratio:1;border-radius:14px;overflow:hidden;background:#dcecff}.bl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.bl-cover.empty img{display:none}.bl-cover.empty::after{content:"ZAYYSTORE";position:absolute;inset:0;display:grid;place-items:center;font-weight:800;color:#0a63c9}
+.bl-cover span{position:absolute;top:10px;right:10px;background:#ef4444;color:#fff;font-weight:800;font-size:13px;border-radius:20px;padding:4px 11px}
+.bl-thumbs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}.bl-thumbs button{flex:0 0 60px;height:60px;padding:0;border:2px solid #dbe6f5;border-radius:10px;overflow:hidden;background:none;cursor:pointer}.bl-thumbs button.on{border-color:#0a63c9}.bl-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.bl-prod h1{font:800 20px/1.35 Poppins,sans-serif;margin:14px 0 6px;color:#142744}
+.bl-price s{color:#8a99b2;font-size:13px}.bl-price em{font-style:normal;background:#fee2e2;color:#dc2626;font-weight:800;font-size:11px;border-radius:20px;padding:2px 8px;margin-left:8px}
+.bl-price strong{display:block;font-size:26px;color:#0a63c9}
+.bl-desc{background:#e8f3ff;border:1px solid #cfe4ff;border-radius:12px;padding:12px 14px;margin-top:14px;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.bl-prod h3,.bl-sum h3,.bl-pay h3{font:700 14px Poppins,sans-serif;margin:0 0 8px;color:#142744}
+.bl-desc p{margin:0 0 6px}.bl-desc h4{margin:8px 0 4px;font-size:13px}.bl-desc p.li{padding-left:14px;text-indent:-12px}.bl-desc p.li::before{content:"• "}
+.bl-feat{margin-top:14px}.bl-feat ul{list-style:none;margin:0;padding:0;font-size:13px}.bl-feat li{position:relative;padding:4px 0 4px 26px}.bl-feat li::before{content:"✓";position:absolute;left:0;top:5px;width:17px;height:17px;border-radius:50%;background:#16a34a;color:#fff;font:700 11px/17px sans-serif;text-align:center}
+.bl-form{display:grid;gap:16px;min-width:0}
+.bl-card>header{background:linear-gradient(100deg,#0a63c9,#1d8cf0);color:#fff;padding:13px 18px;position:static}.bl-card>header h2{font:700 16px Poppins,sans-serif;margin:0;color:#fff}.bl-card>header p{margin:2px 0 0;font-size:11.5px;opacity:.85}.bl-card>header i{font-style:normal;font-size:10px;background:#ffffff33;border-radius:20px;padding:2px 9px;vertical-align:middle}
+.bl-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px 18px 18px}
+.bl-f{display:block;font-size:12px;font-weight:600;min-width:0}.bl-f.full{grid-column:1/-1}
+.co-page .bl-f input{box-sizing:border-box;width:100%;margin:5px 0 0;padding:11px 12px;border:1.5px solid #d5e1f1;border-radius:10px;font:400 14px Poppins,sans-serif;background:#f8fbff;color:#142744}
+.bl-f small{display:none;color:#dc2626;font-weight:500;margin-top:3px}.bl-f.bad small{display:block}.co-page .bl-f.bad input{border-color:#f87171;background:#fef0f0}
+.bl-vc{display:flex;gap:8px;align-items:stretch}.bl-vc input{flex:1;text-transform:uppercase}.bl-vc button{margin-top:5px;border:0;border-radius:10px;background:#0a63c9;color:#fff;font:700 13px Poppins,sans-serif;padding:0 16px;cursor:pointer}
+#fCodeMsg{margin:4px 0 0;font-weight:500}#fCodeMsg.ok{color:#15803d}#fCodeMsg.bad{color:#dc2626}
+#blAdds{display:grid;gap:10px;padding:14px 18px 18px}
+.bl-add{display:flex;gap:12px;align-items:flex-start;border:1.5px solid #d5e1f1;border-radius:14px;padding:12px;cursor:pointer}.bl-add:has(input:checked){border-color:#0a63c9;background:#eef6ff}
+.co-page .bl-add input{width:19px;height:19px;margin:12px 0 0;accent-color:#0a63c9;flex:none;appearance:auto}
+.bl-add .ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}.bl-add .ic svg{width:28px;height:28px}
+.bl-add .tx{min-width:0}.bl-add b{display:block;font-size:13.5px}.bl-add small{display:block;color:#64748b;font-size:11.5px;line-height:1.5;margin:2px 0 6px}.bl-add em{font-style:normal;font-weight:700;font-size:11.5px;color:#fff;background:#0a63c9;border-radius:20px;padding:3px 10px}
+.bl-sum,.bl-pay{padding:16px 18px 0}
+.bl-sum .row{display:flex;justify-content:space-between;gap:14px;font-size:13px;padding:5px 0;color:#52647f}.bl-sum .row b{color:#142744;text-align:right}.bl-sum .disc b{color:#15803d}.bl-sum .tot{border-top:1.5px dashed #cbd9ee;margin-top:6px;padding-top:10px;font-weight:700}.bl-sum .tot b{font-size:19px;color:#0a63c9}
+.bl-qris{display:flex;align-items:center;gap:12px;border:2px solid #0a63c9;background:#eef6ff;border-radius:12px;padding:12px}.bl-qris b{font:800 15px Poppins,sans-serif;background:#fff;border:1px solid #cfe0f7;border-radius:8px;padding:4px 10px}.bl-qris span{flex:1;font-size:12px;color:#52647f}.bl-qris i{font-style:normal;color:#0a63c9;font-weight:800}
+.bl-err{margin:12px 18px 0;color:#dc2626;font-size:13px;font-weight:600}
+.bl-btn{display:block;width:calc(100% - 36px);margin:16px 18px 8px;border:0;border-radius:12px;padding:14px;background:linear-gradient(#ff9a3c,#ff6a00);color:#fff;font:800 16px Poppins,sans-serif;box-shadow:0 4px 0 #c24e00;cursor:pointer}.bl-btn:disabled{opacity:.6;cursor:default}
+.bl-terms{font-size:11px;color:#7b8aa3;text-align:center;margin:8px 18px 16px}.bl-terms a{text-decoration:underline;color:inherit}
+@media(max-width:780px){.bl-wrap{grid-template-columns:1fr}.bl-fields{grid-template-columns:1fr}}

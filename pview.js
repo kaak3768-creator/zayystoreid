@@ -64,7 +64,7 @@
         </div>
         <div class="pv-buy">
           <div class="pv-price"><s id="pvWas"></s><strong id="pvPrice"></strong><em id="pvSave"></em></div>
-          <div class="pv-actions"><button type="button" class="pv-share" id="pvShare" aria-label="Bagikan produk">🔗</button><button type="button" class="pv-cta" id="pvBuy">🛒 Tambah ke keranjang</button></div>
+          <div class="pv-actions"><button type="button" class="pv-share" id="pvShare" aria-label="Bagikan produk">🔗</button><button type="button" class="pv-cta" id="pvBuy">Beli Sekarang</button></div>
         </div>
       </div>
     </div>`;
@@ -126,7 +126,7 @@
     g("pvPrice").textContent = money(p.price);
     g("pvSave").textContent = save ? `Hemat ${money(save)}` : "";
     buy.disabled = p.stock === 0;
-    buy.textContent = p.stock === 0 ? "Stok habis" : "🛒 Tambah ke keranjang";
+    buy.textContent = p.stock === 0 ? "Stok habis" : "Beli Sekarang";
 
     stage.classList.toggle("is-empty", !imgs.length);
     stage.classList.toggle("is-single", imgs.length < 2);
@@ -203,7 +203,6 @@
     if (e.key === "Escape") { e.preventDefault(); close(); }
     else if (e.key === "ArrowLeft" && imgs.length > 1) { e.preventDefault(); show(idx - 1); }
     else if (e.key === "ArrowRight" && imgs.length > 1) { e.preventDefault(); show(idx + 1); }
-    else if ((e.key === "c" || e.key === "C") && !e.ctrlKey && !e.metaKey && !e.altKey) close();    // pintasan "C" = buka keranjang (diurus nova4.js)
     else if (e.key === "Tab") {
       const f = [...box.querySelectorAll('button:not([disabled]):not([tabindex="-1"]),a[href]')].filter((x) => x.offsetParent !== null);
       if (!f.length) return;
