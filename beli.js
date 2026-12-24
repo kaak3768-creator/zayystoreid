@@ -63,7 +63,7 @@
       $("#blAddBox").hidden = false;
       $("#blAdds").innerHTML = p.addons.map((a) => {
         const [bg, svg] = ICONS[a.id] || ICONS.proteksi;
-        return `<label class="bl-add"><input type="checkbox" value="${esc(a.id)}"><span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></span><span class="tx"><b>${esc(a.name)}</b><small>${esc(a.desc)}</small><em>+${money(a.price)}</em></span></label>`;
+        return `<label class="bl-add"><input type="checkbox" value="${esc(a.id)}"><span class="ic" style="background:${bg}"><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg></span><span class="tx"><b>${esc(a.name)}</b><small>${esc(a.desc)}</small></span><em>+${money(a.price)}</em></label>`;
       }).join("");
       $("#blAdds").addEventListener("change", paint);
     }
