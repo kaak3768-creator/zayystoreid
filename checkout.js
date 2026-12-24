@@ -34,6 +34,7 @@
   function closeModal(){
     stopTimers(); modal.classList.remove("open"); modal.setAttribute("aria-hidden","true");
     document.body.classList.remove("no-scroll");
+    document.dispatchEvent(new CustomEvent("zs:payclosed"));
   }
   function stopTimers(){ clearInterval(pollTimer); clearInterval(tickTimer); pollTimer = tickTimer = null; }
 
@@ -173,34 +174,6 @@
     }
   }
 
-  /* ---------- modal "Pesanan Saya" ---------- */
-  const ordersModal = $("#ordersModal");
-  const BADGE = { paid:["Lunas","ok"], pending:["Menunggu bayar","wait"], expired:["Kedaluwarsa","off"] };
-  function renderOrders() {
-    const list = orders();
-    $("#ordersList").innerHTML = list.length ? list.map(o => {
-      const [label, cls] = BADGE[o.status] || BADGE.pending;
-      return `<div class="order-row"><div><b>${esc(o.orderId)}</b><small>${new Date(o.ts || Date.now()).toLocaleString("id-ID", { dateStyle:"medium", timeStyle:"short" })} • ${money(o.total || 0)}</small></div><span class="badge ${cls}">${label}</span><button type="button" data-order="${esc(o.orderId)}">${o.status === "paid" ? "Detail" : o.status === "expired" ? "Lihat" : "Bayar"}</button></div>`;
-    }).join("") : '<div class="empty-cart">🧾<b>Belum ada pesanan</b><small>Pesanan yang kamu buat di perangkat ini muncul di sini.</small></div>';
-  }
-  function openOrders() {
-    renderOrders(); ordersModal.classList.add("open"); document.body.classList.add("no-scroll");
-    // segarkan status pesanan yang masih menunggu
-    orders().filter(o => o.status === "pending").slice(0, 5).forEach(async o => {
-      try { const s = await api(`/api/status?token=${encodeURIComponent(o.token)}`); upsertOrder({ orderId:o.orderId, status:s.status === "processing" ? "paid" : s.status }); renderOrders(); } catch {}
-    });
-  }
-  const closeOrders = () => { ordersModal.classList.remove("open"); document.body.classList.remove("no-scroll"); };
-  $("#ordersOpen")?.addEventListener("click", openOrders);
-  $("#footerOrders")?.addEventListener("click", e => { e.preventDefault(); openOrders(); });
-  $("#ordersClose").addEventListener("click", closeOrders);
-  ordersModal.addEventListener("click", e => { if (e.target === ordersModal) closeOrders(); });
-  $("#ordersList").addEventListener("click", e => {
-    const b = e.target.closest("[data-order]"); if (!b) return;
-    const o = orders().find(x => x.orderId === b.dataset.order); if (!o) return;
-    closeOrders(); openOrder(o.token);
-  });
-
   /* ---------- util ---------- */
   async function copy(text, msg) {
     try { await navigator.clipboard.writeText(text); } catch {
@@ -222,7 +195,7 @@
 
   $("#checkoutClose").addEventListener("click", closeModal);
   modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (modal.classList.contains("open")) closeModal(); closeOrders(); } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { if (modal.classList.contains("open")) closeModal(); } });
   // tab lain/ponsel dibuka kembali setelah bayar di aplikasi bank -> segera cek status
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active && modal.classList.contains("open") && !steps.pay.hidden) poll(); });
 

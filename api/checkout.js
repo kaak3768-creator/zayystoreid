@@ -82,7 +82,8 @@ module.exports = handler(async (req, res) => {
   };
 
   if (store.enabled()) {
-    await store.setJson(`zs:order:${order.t}`, order, 30 * 86400);
+    await store.setJson(`zs:order:${order.t}`, order, 365 * 86400);
+    await store.lpush(`zs:uorders:${order.a}`, order.t); // daftar "Cek Pesanan" milik akun
     await store.lpush('zs:orders', order.t); // riwayat untuk Admin Panel
   }
 

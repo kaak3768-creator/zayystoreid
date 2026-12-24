@@ -90,8 +90,8 @@
   </div>
   <header class="sv-header">
     <a class="sv-brand" href="#home"><span class="brand-mark">Z</span><b>ZAYYSTORE</b></a>
-    <nav id="nav" class="sv-nav"><a class="active" href="#home">Beranda</a><a href="#" onclick="document.getElementById('ordersOpen').click();return false">Cek Pesanan</a><a href="#cara">Bantuan</a></nav>
-    <div class="sv-actions"><a class="dc-btn" href="https://discord.gg/4TC5ugasU" target="_blank" rel="noopener"><span aria-hidden="true">🎮</span><span>Gabung Discord</span></a><button class="icon-btn" id="novaTheme" aria-label="Mode malam" title="Mode malam">🌙</button><button class="icon-btn" id="searchToggle" aria-label="Cari">⌕</button><button class="orders-btn" id="ordersOpen" aria-label="Pesanan saya">Pesanan</button><button class="login-btn" id="loginBtn">Login</button><button class="login-btn" id="adminBtn" hidden>Admin Panel</button><button class="sv-burger" id="mobileMenu" aria-label="Buka menu">☰</button></div>
+    <nav id="nav" class="sv-nav"><a class="active" href="#home">Beranda</a><a href="cek.html">Cek Pesanan</a><a href="#cara">Bantuan</a></nav>
+    <div class="sv-actions"><a class="dc-btn" href="https://discord.gg/4TC5ugasU" target="_blank" rel="noopener"><span aria-hidden="true">🎮</span><span>Gabung Discord</span></a><button class="icon-btn" id="novaTheme" aria-label="Mode malam" title="Mode malam">🌙</button><button class="icon-btn" id="searchToggle" aria-label="Cari">⌕</button><button class="login-btn" id="loginBtn">Login</button><button class="login-btn" id="adminBtn" hidden>Admin Panel</button><button class="sv-burger" id="mobileMenu" aria-label="Buka menu">☰</button></div>
   </header>
   <main>
     <section class="sv-hero" id="home">
@@ -161,7 +161,7 @@
   <footer class="sv-footer"><div class="sv-foot-grid">
     <div><a class="sv-brand" href="#home"><span class="brand-mark">Z</span><b>ZAYYSTORE</b></a><p>Toko Minecraft digital: akun, skin, server, plugin, dan mod dengan pembayaran QRIS otomatis.</p></div>
     <div id="footCats"><h4>Kategori</h4><a href="#produk">Semua Produk</a></div>
-    <div><h4>Support</h4><a href="#cara">Cara Pembelian</a><a href="/syarat.html">Syarat &amp; Ketentuan</a><a href="#" id="footerOrders">Cek Pesanan</a><a href="https://wa.me/6282267785229" target="_blank" rel="noopener">WhatsApp Admin</a></div>
+    <div><h4>Support</h4><a href="#cara">Cara Pembelian</a><a href="/syarat.html">Syarat &amp; Ketentuan</a><a href="cek.html">Cek Pesanan</a><a href="https://wa.me/6282267785229" target="_blank" rel="noopener">WhatsApp Admin</a></div>
     <div><h4>Pembayaran</h4><div class="payment-pills"><span>QRIS</span><span>GoPay</span><span>OVO</span><span>DANA</span><span>ShopeePay</span><span>m-Banking</span></div></div>
   </div><div class="sv-foot-bottom">© 2026 ZayyStore. Semua hak dilindungi.</div></footer>
   <a class="wa-float" href="https://wa.me/6282267785229" target="_blank" rel="noopener">💬 Tanya Admin</a>
@@ -183,7 +183,7 @@
         <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
       </div>
       <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar di simulator</span><a class="secondary-btn" href="https://simulator.sandbox.midtrans.com/" target="_blank" rel="noopener">Buka simulator Midtrans</a></div>
-      <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Pesanan Saya”</button>
+      <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Cek Pesanan”</button>
     </section>
 
     <section id="stepDone" hidden>
@@ -203,12 +203,6 @@
     </section>
   </div></div>
 
-  <div class="modal-overlay" id="ordersModal" aria-hidden="true"><div class="modal orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordTitle">
-    <button class="close-btn modal-close" id="ordersClose" aria-label="Tutup">×</button>
-    <span class="section-kicker">RIWAYAT DI PERANGKAT INI</span><h2 id="ordTitle">Pesanan <span>saya</span></h2>
-    <div id="ordersList" class="orders-list"></div>
-    <small class="demo-note">Riwayat tersimpan di browser ini. Detail pesanan juga dikirim ke email kamu setelah lunas.</small>
-  </div></div>
   <script>
   /* Layar pembuka: tampil sebentar lalu memudar (ketuk untuk lewati) */
   (() => {
@@ -232,7 +226,7 @@
   </nav>
   <script src="script.js?v=20261224"></script>
   <script src="auth.js?v=20261113"></script>
-  <script src="checkout.js?v=20261224"></script>
+  <script src="checkout.js?v=20261224b"></script>
   <script src="extras.js?v=20261223"></script>
   <script src="glow.js?v=20261113"></script>
   <script src="fx.js?v=20261113"></script>

@@ -4,9 +4,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css?v=20261113"><link rel="stylesheet" href="theme.css?v=20261223"><link rel="stylesheet" href="sv-theme.css?v=20261222">
-<link rel="stylesheet" href="beli.css?v=1"></head>
+<link rel="stylesheet" href="beli.css?v=2"></head>
 <body class="co-page">
-<header class="bl-top"><a href="index.html" class="bl-back">← Kembali</a><b>ZAYYSTORE</b><span><button type="button" id="adminBtn" hidden>Admin</button><button type="button" id="loginBtn">Login</button></span></header>
+<header class="bl-top"><a href="index.html" class="bl-back">← Kembali</a><b>ZAYYSTORE</b><span><a href="cek.html">Cek Pesanan</a><button type="button" id="adminBtn" hidden>Admin</button><button type="button" id="loginBtn">Login</button></span></header>
 <main class="bl-wrap">
   <p class="bl-msg" id="blMsg">Memuat produk…</p>
   <section class="bl-card bl-prod" id="blProd" hidden>
@@ -53,7 +53,7 @@
         <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
       </div>
       <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar di simulator</span><a class="secondary-btn" href="https://simulator.sandbox.midtrans.com/" target="_blank" rel="noopener">Buka simulator Midtrans</a></div>
-      <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Pesanan Saya”</button>
+      <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Cek Pesanan”</button>
     </section>
 
     <section id="stepDone" hidden>
@@ -73,13 +73,7 @@
     </section>
   </div></div>
 
-  <div class="modal-overlay" id="ordersModal" aria-hidden="true"><div class="modal orders-modal" role="dialog" aria-modal="true" aria-labelledby="ordTitle">
-    <button class="close-btn modal-close" id="ordersClose" aria-label="Tutup">×</button>
-    <span class="section-kicker">RIWAYAT DI PERANGKAT INI</span><h2 id="ordTitle">Pesanan <span>saya</span></h2>
-    <div id="ordersList" class="orders-list"></div>
-    <small class="demo-note">Riwayat tersimpan di browser ini. Detail pesanan juga dikirim ke email kamu setelah lunas.</small>
-  </div></div>
 <script src="auth.js?v=20261113"></script>
-<script src="checkout.js?v=20261224"></script>
+<script src="checkout.js?v=20261224b"></script>
 <script src="beli.js?v=1"></script>
 </body></html>
