@@ -86,6 +86,10 @@
     }
     paint();
   });
+  $("#fCode").addEventListener("input", () => {
+    if (!coupon || $("#fCode").value.trim().toUpperCase() === coupon) return;
+    coupon = ""; discount = 0; $("#fCodeMsg").textContent = ""; paint();
+  });
   $("#fCode").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); $("#fApply").click(); } });
   $("#blForm").addEventListener("input", (e) => { const f = e.target.closest(".bl-f"); if (f) f.classList.remove("bad"); });
 
