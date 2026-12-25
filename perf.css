@@ -28,3 +28,8 @@ html body{background-attachment:scroll!important}
 #catTabs.sv-tabs .filter.active{background:#05699c;color:#fff;box-shadow:0 3px 0 #034a70}
 #catTabs.sv-tabs .filter.active:after{display:block;content:"";position:absolute;left:14px;right:14px;top:auto;bottom:7px;width:auto;height:3px;border-radius:3px;background:#4cc3ff;box-shadow:none}
 @media(max-width:700px){#catTabs.sv-tabs .filter{width:98px;height:84px;flex:0 0 auto;font-size:12px}}
+/* tanpa favorit & salin link; kartu sejajar tanpa celah kosong */
+.fav-btn,.fav-bar,.share-btn{display:none!important}
+.sv-card .sv-body .sv-inc{display:none!important}
+.sv-section .sv-card .sv-body{flex:1 1 auto!important;display:flex;flex-direction:column}
+.sv-section .sv-card .sv-body .zs-meta{margin-top:auto!important}
