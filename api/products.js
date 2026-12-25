@@ -39,7 +39,7 @@ module.exports = handler(async (req, res) => {
       img: p.img ? `/api/img?id=${p.id}&v=${p.img}` : null,
       ...(Array.isArray(p.gallery) && p.gallery.length ? { gallery: p.gallery.map((t) => `/api/img?id=${p.id}&g=${t}`) } : {}),
       ...(was ? { was } : {}),
-      ...(parts.length > 1 ? { bundle: parts.map((x) => x.name), worth } : {}),
+      ...(parts.length > 1 ? { bundle: parts.map((x) => x.name), bundleCats: parts.map((x) => x.cat || null), worth } : {}),
     };
   });
   send(res, 200, { products, categories: CATEGORIES });

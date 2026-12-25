@@ -33,3 +33,6 @@ html body{background-attachment:scroll!important}
 .sv-card .sv-body .sv-inc{display:none!important}
 .sv-section .sv-card .sv-body{flex:1 1 auto!important;display:flex;flex-direction:column}
 .sv-section .sv-card .sv-body .zs-meta{margin-top:auto!important}
+/* label kategori paket: berdampingan */
+.sv-section .sv-card .sv-body .sv-cats{display:flex;flex-wrap:wrap;gap:6px}
+.sv-section .sv-card .sv-body .sv-cats .sv-cat{width:auto!important;flex:0 0 auto;align-self:flex-start;margin:0}
