@@ -51,3 +51,4 @@ html body{background-attachment:scroll!important}
 .zs-feed small{font-size:16px!important}
 .zs-feed button{font-size:24px!important;right:12px!important;top:10px!important}
 @media(max-width:700px){.zs-feed{font-size:15.5px!important;padding:16px 42px 16px 16px!important}.zs-feed .ic{width:50px!important;height:50px!important}}
+.zs-top{display:none!important}

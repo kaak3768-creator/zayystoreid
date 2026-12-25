@@ -39,12 +39,12 @@
   async function load() {
     try { const r = await fetch("/api/products?feed=1"); const j = await r.json(); feed = Array.isArray(j.feed) ? j.feed : []; } catch { /* abaikan */ }
   }
-  function show() {
+  function show(real) {
     if (document.hidden) return;
     // bergantian: kartu voucher, lalu pembelian nyata (bila ada)
     const promo = Date.now() < Date.parse("2027-01-31T23:59:59+07:00");
-    const n = idx++, f = feed.length && (!promo || n % 2) ? feed[(promo ? n >> 1 : n) % feed.length] : null;
-    if (!f && !promo) return;
+    const f = real && feed.length ? feed[idx++ % feed.length] : null;
+    if (!f && (real || !promo)) return;
     const bag = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span>';
     box.innerHTML = bag + (f
       ? `<div><b>${esc(f.who)}</b> baru saja membeli<br><strong>${esc(f.item)}</strong><small>${ago(f.ts)}</small></div>`
@@ -55,6 +55,10 @@
     box.querySelector("button").onclick = () => { clearTimeout(hideT); hide(); };
   }
   const intro = $("#intro");
-  const go = async () => { await load(); show(); setInterval(async () => { await load(); show(); }, 60000); };
+  const go = () => {
+    show(); setInterval(() => show(), 60000); // voucher tiap 1 menit
+    const buy = async () => { await load(); show(true); };
+    setTimeout(() => { buy(); setInterval(buy, 60000); }, 30000); // pembelian asli, di sela-selanya
+  };
   setTimeout(go, 6000);
 })();
