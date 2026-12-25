@@ -52,3 +52,8 @@ html body{background-attachment:scroll!important}
 .zs-feed button{font-size:18px!important;right:9px!important;top:6px!important}
 @media(max-width:700px){.zs-feed{font-size:12px!important;padding:10px 32px 10px 10px!important}.zs-feed .ic{width:34px!important;height:34px!important}}
 .zs-top{display:none!important}
+
+/* isi kartu produk putih terang, harga gelap */
+html:not(.nova-night) .sv-section .sv-card.product-card{background:#f0f8ff}
+html:not(.nova-night) .sv-section .sv-card.product-card .sv-body{background:#f0f8ff;background-image:none;opacity:1;filter:none}
+html:not(.nova-night) .sv-section .sv-card.product-card .sv-price strong,html:not(.nova-night) .sv-section .sv-card.product-card .sv-now strong{background:none;color:#101828;-webkit-text-fill-color:#101828}
