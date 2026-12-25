@@ -57,3 +57,6 @@ html body{background-attachment:scroll!important}
 html:not(.nova-night) .sv-section .sv-card.product-card{background:#f0f8ff}
 html:not(.nova-night) .sv-section .sv-card.product-card .sv-body{background:#f0f8ff;background-image:none;opacity:1;filter:none}
 html:not(.nova-night) .sv-section .sv-card.product-card .sv-price strong,html:not(.nova-night) .sv-section .sv-card.product-card .sv-now strong{background:none;color:#101828;-webkit-text-fill-color:#101828}
+
+/* garis tepi putih kartu produk */
+.sv-section .sv-card.product-card{border:2px solid #fff!important;box-sizing:border-box}
