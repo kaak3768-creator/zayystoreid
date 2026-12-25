@@ -18,6 +18,7 @@ html body{background-attachment:scroll!important}
   #produk .product-grid,#terlaris .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
   .sv-section .sv-img{aspect-ratio:1/1}
   .sv-section .sv-card .sv-body h3{font-size:16px}
+  .sv-section .sv-card .sv-body{min-height:281px}
 }
 /* tab kategori: kotak putih polos, ikon garis */
 #catTabs.sv-tabs .filter{width:124px;height:96px;border:0;border-radius:12px;background:#fff;color:#0a73a8;font-weight:600;box-shadow:none;transform:none;gap:8px}
