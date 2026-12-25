@@ -60,3 +60,6 @@ html:not(.nova-night) .sv-section .sv-card.product-card .sv-price strong,html:no
 
 /* garis tepi putih kartu produk */
 .sv-section:not(.sv-hot) .sv-card.product-card:not(:has(.sv-hot-tag,.sv-bundle)){border:2px solid #fff!important;box-sizing:border-box}
+
+/* tanda jumlah foto di kartu disembunyikan */
+.sv-img .pv-photos{display:none!important}
