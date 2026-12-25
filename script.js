@@ -32,7 +32,7 @@ document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("#loginModal
 
 /* ===================== KATEGORI (tab ala toko) ===================== */
 const catInfo = id => { for(const c of (window.ZS_CATS||[])){ if(c.id===id) return {c,name:c.name,top:c.id}; for(const s of (c.subs||[])) if(s.id===id) return {c,name:s.name,top:c.id}; } return null; };
-const catChip = id => { const i=id&&catInfo(id); return i?`<span class="sv-cat cat-${esc(i.top)}">${i.c.icon} ${esc(i.name)}</span>`:""; };
+const catChip = id => { const i=id&&catInfo(id); return i?`<span class="sv-cat cat-${esc(i.top)}">${tabIcon(i.c)} ${esc(i.name)}</span>`:""; };
 const bundleChips = p => {
   const ids=[...new Set((p.bundleCats||[]).filter(Boolean))].sort((a,b)=>(b==="premium")-(a==="premium"));
   return ids.length ? `<div class="sv-cats">${ids.map(catChip).join("")}</div>` : catChip(p.cat);
