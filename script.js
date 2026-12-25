@@ -53,9 +53,19 @@ function pickCat(id,sub){
   } else { st.hidden=true; st.innerHTML=""; }
   applyCat();
 }
+const TAB_ICONS={
+  all:'<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>',
+  skins:'<rect x="9" y="3" width="6" height="6"/><path d="M6 9h12v7h-3v5H9v-5H6z"/>',
+  premium:'<path d="M7 4h10l4 5-9 11L3 9zM3 9h18M9 9l3 11 3-11M7 4l2 5 3-5 3 5 2-5"/>',
+  server:'<rect x="4" y="3" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><rect x="4" y="17" width="16" height="4" rx="1"/><path d="M7 5.500h.01M7 12.500h.01M7 19h.01"/>',
+  plugin:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
+  mod:'<path d="M9 5a2 2 0 0 1 4 0h5v5a2 2 0 0 1 0 4v6h-5a2 2 0 0 0-4 0H4v-6a2 2 0 0 0 0-4V5z"/>',
+  setup:'<path d="M14 7a4 4 0 0 1 6-3l-3 3 1 2 2 1 1-1a4 4 0 0 1-6 4l-8 8-3-3 8-8a4 4 0 0 1 2-3z"/>'
+};
+const tabIcon=c=>TAB_ICONS[c.id]?`<svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[c.id]}</svg>`:c.icon;
 function buildTabs(){
   const cats=window.ZS_CATS||[], box=$("#catTabs"); if(!box||!cats.length) return;
-  box.innerHTML=[{id:"all",name:"Semua",icon:"▦"},...cats].map(c=>`<button type="button" role="tab" class="filter sv-tab${c.id===curCat?" active":""}" data-cat="${esc(c.id)}"><i>${c.icon}</i>${esc(c.name)}</button>`).join("");
+  box.innerHTML=[{id:"all",name:"Semua",icon:"▦"},...cats].map(c=>`<button type="button" role="tab" class="filter sv-tab${c.id===curCat?" active":""}" data-cat="${esc(c.id)}"><i>${tabIcon(c)}</i>${esc(c.name)}</button>`).join("");
   const fc=$("#footCats"); if(fc) fc.innerHTML='<h4>Kategori</h4><a href="#produk" data-cat="all">Semua Produk</a>'+cats.map(c=>`<a href="#produk" data-cat="${esc(c.id)}">${esc(c.name)}</a>`).join("");
   if(!$("#catEmpty")) $("#productGrid").insertAdjacentHTML("afterend",'<div class="empty-cart" id="catEmpty" hidden style="padding:40px 0">📦<b>Belum ada produk di kategori ini</b><small>Coba kategori lain atau cek lagi nanti.</small></div>');
   pickCat(curCat,curSub);

@@ -19,3 +19,12 @@ html body{background-attachment:scroll!important}
   .sv-section .sv-img{aspect-ratio:1/1}
   .sv-section .sv-card .sv-body h3{font-size:18px}
 }
+/* tab kategori: kotak putih polos, ikon garis */
+#catTabs.sv-tabs .filter{width:124px;height:96px;border:0;border-radius:12px;background:#fff;color:#0a73a8;font-weight:600;box-shadow:none;transform:none;gap:8px}
+#catTabs.sv-tabs .filter i{width:30px;height:30px;background:none;box-shadow:none;transform:none;animation:none!important;display:grid;place-items:center}
+#catTabs.sv-tabs .filter svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+#catTabs.sv-tabs .filter:before{display:none}
+#catTabs.sv-tabs .filter:hover{transform:translateY(-2px)}
+#catTabs.sv-tabs .filter.active{background:#05699c;color:#fff;box-shadow:0 3px 0 #034a70}
+#catTabs.sv-tabs .filter.active:after{display:block;content:"";position:absolute;left:14px;right:14px;top:auto;bottom:7px;width:auto;height:3px;border-radius:3px;background:#4cc3ff;box-shadow:none}
+@media(max-width:700px){#catTabs.sv-tabs .filter{width:98px;height:84px;flex:0 0 auto;font-size:12px}}
