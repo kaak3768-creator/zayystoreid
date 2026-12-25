@@ -40,9 +40,16 @@
     try { const r = await fetch("/api/products?feed=1"); const j = await r.json(); feed = Array.isArray(j.feed) ? j.feed : []; } catch { /* abaikan */ }
   }
   function show() {
-    if (!feed.length || document.hidden) return;
-    const f = feed[idx++ % feed.length];
-    box.innerHTML = `<span class="ic">🛒</span><div><b>${esc(f.who)}</b> baru saja membeli<br><strong>${esc(f.item)}</strong><small>${ago(f.ts)}</small></div><button type="button" aria-label="Tutup">×</button>`;
+    if (document.hidden) return;
+    // bergantian: kartu voucher, lalu pembelian nyata (bila ada)
+    const promo = Date.now() < Date.parse("2027-01-31T23:59:59+07:00");
+    const n = idx++, f = feed.length && (!promo || n % 2) ? feed[(promo ? n >> 1 : n) % feed.length] : null;
+    if (!f && !promo) return;
+    const bag = '<span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM9 10V6a3 3 0 0 1 6 0v4"/></svg></span>';
+    box.innerHTML = bag + (f
+      ? `<div><b>${esc(f.who)}</b> baru saja membeli<br><strong>${esc(f.item)}</strong><small>${ago(f.ts)}</small></div>`
+      : '<div>Pakai kode voucher <b>WINTER2027</b><br><strong>Diskon 10%</strong> sampai 31 Januari 2027<small>Ketuk untuk salin kode</small></div>') + '<button type="button" aria-label="Tutup">×</button>';
+    box.onclick = f ? null : (e) => { if (e.target.closest("button")) return; navigator.clipboard?.writeText("WINTER2027").then(() => { const t = box.querySelector("small"); if (t) t.textContent = "Kode disalin ✓"; }); };
     box.hidden = false; requestAnimationFrame(() => box.classList.add("show"));
     clearTimeout(hideT); hideT = setTimeout(hide, 7000);
     box.querySelector("button").onclick = () => { clearTimeout(hideT); hide(); };
