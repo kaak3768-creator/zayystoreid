@@ -34,8 +34,8 @@
     $("#blSum").innerHTML = row("Produk", esc(p.name)) + row("Harga", money(p.price)) + row("Stok", p.stock == null ? "Tersedia" : p.stock)
       + (discount ? row(`Voucher ${esc(coupon)}`, "-" + money(discount), "disc") : "")
       + picked().map((a) => row(esc(a.name), "+" + money(a.price))).join("") + row("Total", money(total()), "tot");
-    $("#blPay").textContent = p.stock === 0 ? "Stok Habis" : "Bayar " + money(total());
-    $("#blPay").disabled = p.stock === 0;
+    $("#blPay").textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok Habis" : "Bayar " + money(total());
+    $("#blPay").disabled = p.soon || p.stock === 0;
   }
 
   function render() {

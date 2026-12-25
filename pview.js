@@ -125,8 +125,8 @@
     g("pvWas").textContent = save ? money(was) : "";
     g("pvPrice").textContent = money(p.price);
     g("pvSave").textContent = save ? `Hemat ${money(save)}` : "";
-    buy.disabled = p.stock === 0;
-    buy.textContent = p.stock === 0 ? "Stok habis" : "Beli Sekarang";
+    buy.disabled = p.stock === 0 || !!p.soon;
+    buy.textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok habis" : "Beli Sekarang";
 
     stage.classList.toggle("is-empty", !imgs.length);
     stage.classList.toggle("is-single", imgs.length < 2);

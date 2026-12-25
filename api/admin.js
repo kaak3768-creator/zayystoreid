@@ -117,6 +117,7 @@ module.exports = handler(async (req, res) => {
       }
       Object.assign(p, { name, price, desc: String(b.desc || '').trim().slice(0, 600), delivery: String(b.delivery || '').trim().slice(0, 400), detail: String(b.detail || '').trim().slice(0, 4000), type: b.type === 'auto' ? 'auto' : 'manual', autoText: String(b.autoText || '').trim().slice(0, 2000) });
       p.features = String(b.features || '').split('\n').map((x) => x.replace(/^\s*[-•*✓✔]\s*/, '').trim().slice(0, 120)).filter(Boolean).slice(0, 15);
+      p.soon = b.soon === true;
       p.addons = Object.keys(ADDONS).filter((k) => Array.isArray(b.addons) && b.addons.includes(k));
       // Harga asli (sebelum diskon) — opsional. Harga jual tetap "price"; kosong = tanpa diskon.
       const orig = (b.orig === '' || b.orig === null || b.orig === undefined) ? null : Number(b.orig);
