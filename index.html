@@ -90,7 +90,7 @@
       <g mask="url(#mAll)"><rect class="sweep" x="-160" y="-30" width="80" height="260" fill="url(#gS)" opacity=".6"/></g>
     </svg>
   </div>
-  <script>if (document.referrer.startsWith(location.origin + "/")) { document.getElementById("intro").remove(); document.body.classList.remove("no-scroll"); } // intro hanya saat buka web</script>
+  <script>if (document.referrer.startsWith(location.origin + "/") && performance.getEntriesByType("navigation")[0]?.type !== "reload") { document.getElementById("intro").remove(); document.body.classList.remove("no-scroll"); } // intro hanya saat buka web</script>
   <header class="sv-header">
     <a class="sv-brand" href="#home"><span class="brand-mark">Z</span><b>ZAYYSTORE</b></a>
     <nav id="nav" class="sv-nav"><a class="active" href="#home">Beranda</a><a href="cek.html">Cek Pesanan</a><a href="#cara">Bantuan</a></nav>
