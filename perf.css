@@ -45,7 +45,7 @@ html body{background-attachment:scroll!important}
 .zs-feed .ic{background:#d9f7e6!important}
 .zs-feed .ic svg{width:21px;height:21px;fill:none;stroke:#0e9a58;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .zs-feed b,.zs-feed strong{color:#101a33!important}
-.zs-feed{max-width:min(420px,calc(100vw - 24px))!important;padding:17px 44px 17px 17px!important;gap:15px!important;border-radius:19px!important;font-size:16.5px!important}
+.zs-feed{max-width:min(460px,calc(100vw - 24px))!important;padding:17px 44px 17px 17px!important;gap:15px!important;border-radius:19px!important;font-size:18px!important}
 .zs-feed .ic{width:53px!important;height:53px!important;border-radius:15px!important}
 .zs-feed .ic svg{width:28px;height:28px}
 .zs-feed small{font-size:13px!important}
