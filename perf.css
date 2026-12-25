@@ -10,3 +10,5 @@ html body{background-attachment:scroll!important}
 .sv-card.product-card:hover,.sv-card.product-card.touch,.sv-card.product-card:active{transform:scale(1.05)!important;z-index:6;box-shadow:0 14px 28px #00000038}
 .sv-card.product-card:hover .sv-img img{transform:none}
 .nova-recent{display:none!important}
+#kategori{display:none!important}
+#intro.intro{background:linear-gradient(#139bee,#0768b6);transition-duration:.3s}
