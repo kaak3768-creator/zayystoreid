@@ -218,7 +218,8 @@
       setTimeout(() => intro.remove(), 350);
     };
     intro.addEventListener("click", leave);
-    setTimeout(leave, 2800);
+    const pindah = document.referrer.startsWith(location.origin + "/"); // datang dari halaman lain di web ini
+    setTimeout(leave, pindah ? 800 : 2800);
   })();
   </script>
   <nav class="zs-bnav" aria-label="Navigasi cepat">
