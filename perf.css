@@ -59,4 +59,4 @@ html:not(.nova-night) .sv-section .sv-card.product-card .sv-body{background:#f0f
 html:not(.nova-night) .sv-section .sv-card.product-card .sv-price strong,html:not(.nova-night) .sv-section .sv-card.product-card .sv-now strong{background:none;color:#101828;-webkit-text-fill-color:#101828}
 
 /* garis tepi putih kartu produk */
-.sv-section .sv-card.product-card{border:2px solid #fff!important;box-sizing:border-box}
+.sv-section:not(.sv-hot) .sv-card.product-card:not(:has(.sv-hot-tag,.sv-bundle)){border:2px solid #fff!important;box-sizing:border-box}
