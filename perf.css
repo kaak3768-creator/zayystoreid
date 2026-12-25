@@ -1,0 +1,11 @@
+/* Ringankan efek supaya scroll mulus. Dimuat paling akhir. */
+html:not(.nova-night) body{background:radial-gradient(1100px 520px at 50% -140px,#5cc4ff 0%,transparent 70%),linear-gradient(#139bee,#0b86d6 900px,#0768b6 2200px)!important}
+html body{background-attachment:scroll!important}
+*,*:before,*:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* animasi hiasan cukup sekali; loading & teks berjalan tetap jalan */
+*:not(.spinner,.zs-track,.zs-track-p,.zs-skel,.co-skel,.qr-loading i,#coSubmit b),*:not(.zs-skel):before,*:after{animation-iteration-count:1!important}
+.sv-bits,.zs-snow{display:none!important}
+/* kilau kartu produk: tipis, tanpa miring 3D */
+.sv-card.product-card:after{opacity:0;background:linear-gradient(105deg,transparent 35%,#ffffff40 50%,transparent 65%)}
+.sv-card.product-card:hover{transform:translateY(-4px)!important;box-shadow:0 10px 20px #0000002e}
+.sv-card.product-card:hover .sv-img img{transform:none}
