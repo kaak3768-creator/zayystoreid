@@ -82,9 +82,11 @@ module.exports = handler(async (req, res) => {
   };
 
   if (store.enabled()) {
-    await store.setJson(`zs:order:${order.t}`, order, 365 * 86400);
-    await store.lpush(`zs:uorders:${order.a}`, order.t); // daftar "Cek Pesanan" milik akun
-    await store.lpush('zs:orders', order.t); // riwayat untuk Admin Panel
+    await Promise.all([ // ditulis bersamaan biar QR cepat muncul
+      store.setJson(`zs:order:${order.t}`, order, 365 * 86400),
+      store.lpush(`zs:uorders:${order.a}`, order.t), // daftar "Cek Pesanan" milik akun
+      store.lpush('zs:orders', order.t), // riwayat untuk Admin Panel
+    ]);
   }
 
   send(res, 200, {
