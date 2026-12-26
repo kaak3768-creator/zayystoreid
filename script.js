@@ -81,7 +81,7 @@ document.addEventListener("click",e=>{
 });
 
 /* ===================== PRODUK (dikelola admin) ===================== */
-const DEMO={categories:[{id:"skins",name:"Skins",icon:"🧍"},{id:"premium",name:"Minecraft Premium",icon:"💎"},{id:"server",name:"Server Premium",icon:"🖥️"},{id:"plugin",name:"Plugin Server",icon:"🔌"},{id:"mod",name:"Mod Premium",icon:"🧩",subs:[{id:"mod-bedrock",name:"Mod Minecraft Bedrock"},{id:"mod-java",name:"Mod Minecraft Java"}]},{id:"minecoins",name:"Minecoins",icon:"🪙"}],
+const DEMO={categories:[{id:"premium",name:"Minecraft Premium",icon:"💎"},{id:"skins",name:"Skins",icon:"🧍"},{id:"mod",name:"Mod Premium",icon:"🧩",subs:[{id:"mod-bedrock",name:"Mod Minecraft Bedrock"},{id:"mod-java",name:"Mod Minecraft Java"}]},{id:"server",name:"Server Premium",icon:"🖥️"},{id:"minecoins",name:"Minecoins",icon:"🪙"},{id:"plugin",name:"Plugin Server",icon:"🔌"}],
   products:[["Custom Skin Minecraft",30000,"skins",1],["Bundle Akun Java + Skin",199000,"premium",1],["Server Minecraft 2GB",25000,"server",1],["Plugin EssentialsX Pro",25000,"plugin"],["Mod Dragon (Bedrock)",40000,"mod-bedrock",1],["Mod Tech (Java)",45000,"mod-java"],["320 Minecoins",30000,"minecoins"]].map(([name,price,cat,featured],i)=>({id:"demo"+i,name,price,cat,featured:!!featured,desc:"Contoh tampilan — data asli muncul saat web berjalan di server.",img:null}))};
 async function loadProducts(demo){
   const zsRb=n=>n>=1000?String(Number((n/1000).toFixed(1))).replace(".",",")+"rb":money(n);
