@@ -115,7 +115,8 @@
   (async () => {
     try {
       const id = new URLSearchParams(location.search).get("id");
-      p = (await api("/api/products")).products.find((x) => x.id === id);
+      const data = await api("/api/products"); ZSCheckout.preload(data.pay); // siapkan QRIS lebih awal
+      p = data.products.find((x) => x.id === id);
       if (!p) { $("#blMsg").innerHTML = 'Produk tidak ditemukan. <a href="index.html#produk">Lihat produk lain</a>'; return; }
       render();
     } catch { $("#blMsg").textContent = "Produk gagal dimuat. Muat ulang halaman."; }

@@ -58,11 +58,14 @@
     });
   }
 
+  let paying = false; // cegah popup dibuka dua kali
   async function paySnap() {
-    if (!active) return;
-    const { snapToken, snapJs, clientKey, redirectUrl } = active;
+    if (!active || paying) return;
+    paying = true;
+    const { snapToken, snapJs, clientKey } = active;
     try {
       await loadSnap(snapJs, clientKey);
+      try { window.snap.hide(); } catch {} // tutup sisa popup sebelumnya
       window.snap.pay(snapToken, {
         onSuccess: () => poll(),
         onPending: () => poll(),
@@ -70,8 +73,8 @@
         onClose: () => poll(),
       });
     } catch {
-      if (redirectUrl) location.href = redirectUrl; else toast("Halaman pembayaran gagal dibuka.");
-    }
+      toast("QRIS belum bisa dibuka. Tekan Bayar lagi.");
+    } finally { paying = false; }
   }
 
   function startPay(o) {
@@ -199,5 +202,5 @@
   // tab lain/ponsel dibuka kembali setelah bayar di aplikasi bank -> segera cek status
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active && modal.classList.contains("open") && !steps.pay.hidden) poll(); });
 
-  window.ZSCheckout = { start: o => { openModal(); upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); startPay(o); }, openOrder };
+  window.ZSCheckout = { preload: c => { if (c) loadSnap(c.snapJs, c.clientKey).catch(() => {}); }, start: o => { openModal(); upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); startPay(o); }, openOrder };
 })();

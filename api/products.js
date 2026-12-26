@@ -1,5 +1,5 @@
 'use strict';
-const { handler, send, requireMethod, query } = require('../lib/core');
+const { handler, send, requireMethod, query, midtransConfig } = require('../lib/core');
 const { getProducts, CATEGORIES, ADDONS } = require('../lib/catalog');
 const store = require('../lib/store');
 
@@ -42,5 +42,6 @@ module.exports = handler(async (req, res) => {
       ...(parts.length > 1 ? { bundle: parts.map((x) => x.name), bundleCats: parts.map((x) => x.cat || null), worth } : {}),
     };
   });
-  send(res, 200, { products, categories: CATEGORIES });
+  let pay; try { const c = midtransConfig(); pay = { snapJs: c.snapJs, clientKey: c.clientKey }; } catch {} // client key memang publik
+  send(res, 200, { products, categories: CATEGORIES, ...(pay ? { pay } : {}) });
 });
