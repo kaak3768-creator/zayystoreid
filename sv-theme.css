@@ -104,7 +104,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .sv-body p{color:var(--mute)}
 .sv-cat{box-shadow:0 2px 0 #0000001a}
 .sv-cat.cat-skins{background:#f2a900}.sv-cat.cat-premium{background:#17b86a}.sv-cat.cat-server{background:#7c5cff}
-.sv-cat.cat-plugin{background:#2f7df0}.sv-cat.cat-mod{background:#e0407a}.sv-cat.cat-setup{background:#f07a16}
+.sv-cat.cat-plugin{background:#2f7df0}.sv-cat.cat-mod{background:#e0407a}.sv-cat.cat-minecoins{background:#f07a16}
 .sv-price{margin-top:12px}
 .sv-price strong{color:var(--ink);margin-bottom:10px}
 .sv-price s{display:inline-block;color:#8a97ad;font-size:14px;margin-right:8px}

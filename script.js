@@ -64,7 +64,7 @@ const TAB_ICONS={
   server:'<rect x="4" y="3" width="16" height="5" rx="1"/><rect x="4" y="10" width="16" height="5" rx="1"/><rect x="4" y="17" width="16" height="4" rx="1"/><path d="M7 5.500h.01M7 12.500h.01M7 19h.01"/>',
   plugin:'<path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/>',
   mod:'<path d="M9 5a2 2 0 0 1 4 0h5v5a2 2 0 0 1 0 4v6h-5a2 2 0 0 0-4 0H4v-6a2 2 0 0 0 0-4V5z"/>',
-  setup:'<path d="M14 7a4 4 0 0 1 6-3l-3 3 1 2 2 1 1-1a4 4 0 0 1-6 4l-8 8-3-3 8-8a4 4 0 0 1 2-3z"/>'
+  minecoins:'<circle cx="12" cy="12" r="9"/><path d="M8 16V8l4 4 4-4v8"/>'
 };
 const tabIcon=c=>TAB_ICONS[c.id]?`<svg viewBox="0 0 24 24" aria-hidden="true">${TAB_ICONS[c.id]}</svg>`:c.icon;
 function buildTabs(){
@@ -81,8 +81,8 @@ document.addEventListener("click",e=>{
 });
 
 /* ===================== PRODUK (dikelola admin) ===================== */
-const DEMO={categories:[{id:"skins",name:"Skins",icon:"🧍"},{id:"premium",name:"Minecraft Premium",icon:"💎"},{id:"server",name:"Server Premium",icon:"🖥️"},{id:"plugin",name:"Plugin Server",icon:"🔌"},{id:"mod",name:"Mod Premium",icon:"🧩",subs:[{id:"mod-bedrock",name:"Mod Minecraft Bedrock"},{id:"mod-java",name:"Mod Minecraft Java"}]},{id:"setup",name:"Jasa Setup Server",icon:"🛠️"}],
-  products:[["Custom Skin Minecraft",30000,"skins",1],["Bundle Akun Java + Skin",199000,"premium",1],["Server Minecraft 2GB",25000,"server",1],["Plugin EssentialsX Pro",25000,"plugin"],["Mod Dragon (Bedrock)",40000,"mod-bedrock",1],["Mod Tech (Java)",45000,"mod-java"],["Jasa Setup Server",50000,"setup"]].map(([name,price,cat,featured],i)=>({id:"demo"+i,name,price,cat,featured:!!featured,desc:"Contoh tampilan — data asli muncul saat web berjalan di server.",img:null}))};
+const DEMO={categories:[{id:"skins",name:"Skins",icon:"🧍"},{id:"premium",name:"Minecraft Premium",icon:"💎"},{id:"server",name:"Server Premium",icon:"🖥️"},{id:"plugin",name:"Plugin Server",icon:"🔌"},{id:"mod",name:"Mod Premium",icon:"🧩",subs:[{id:"mod-bedrock",name:"Mod Minecraft Bedrock"},{id:"mod-java",name:"Mod Minecraft Java"}]},{id:"minecoins",name:"Minecoins",icon:"🪙"}],
+  products:[["Custom Skin Minecraft",30000,"skins",1],["Bundle Akun Java + Skin",199000,"premium",1],["Server Minecraft 2GB",25000,"server",1],["Plugin EssentialsX Pro",25000,"plugin"],["Mod Dragon (Bedrock)",40000,"mod-bedrock",1],["Mod Tech (Java)",45000,"mod-java"],["320 Minecoins",30000,"minecoins"]].map(([name,price,cat,featured],i)=>({id:"demo"+i,name,price,cat,featured:!!featured,desc:"Contoh tampilan — data asli muncul saat web berjalan di server.",img:null}))};
 async function loadProducts(demo){
   const zsRb=n=>n>=1000?String(Number((n/1000).toFixed(1))).replace(".",",")+"rb":money(n);
   const card=(p,hot)=>{

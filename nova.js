@@ -19,7 +19,7 @@
   /* 1. teks mengetik di hero */
   const typeEl = $("#novaType");
   if (typeEl) {
-    const words = ["Akun Minecraft", "Skin custom", "Server premium", "Plugin & Mod", "Jasa setup server"];
+    const words = ["Akun Minecraft", "Skin custom", "Server premium", "Plugin & Mod", "Minecoins"];
     if (reduce) typeEl.textContent = words[0];
     else {
       let w = 0, i = 0, del = false;
