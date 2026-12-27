@@ -52,10 +52,15 @@
     show("pay");
     $("#payAmount").textContent = money(o.amount);
     $("#payOrderId").textContent = o.orderId;
+    const code = Math.max(0, o.amount - (o.total || o.amount));
+    $("#payItem").textContent = (o.items || []).map(i => `${i.name} ×${i.qty}`).join(", ") || "Pesanan";
+    $("#paySub").textContent = money(o.total || o.amount);
+    $("#payCode").textContent = "+ " + money(code);
+    $("#payCodeRow").hidden = !code;
     $("#payStatusText").textContent = "Menunggu pembayaran…";
     const qr = `/api/status?qr=1&token=${encodeURIComponent(o.token)}`;
     $("#payQr").src = qr; $("#payNow").href = qr;
-    $(".pay-steps").innerHTML = "<li>Scan QRIS di atas (atau simpan gambarnya lalu unggah di m-banking / e-wallet)</li><li>Bayar <b>persis sesuai nominal</b>, termasuk angka unik di belakang</li><li>Halaman ini otomatis berubah saat lunas</li>";
+    $(".pay-steps").innerHTML = "<li>Buka m-banking atau e-wallet, pilih <b>Scan QRIS</b></li><li>Scan kode, atau unggah gambar QR yang disimpan</li><li>Bayar <b>persis sesuai total</b>, halaman ini otomatis berubah</li>";
     $("#sandboxBox").hidden = o.mode !== "sandbox" || !(window.zsAuth && zsAuth.isAdmin()); // info uji coba hanya untuk admin
     tick(); tickTimer = setInterval(tick, 1000);
     pollTimer = setInterval(poll, 4000); poll();
@@ -86,6 +91,7 @@
     } finally { polling = false; }
   }
 
+  $("#payCopy").addEventListener("click", () => active && copy(String(active.amount), "Nominal disalin ✓"));
   $("#simPay").addEventListener("click", async () => {
     if (!active) return;
     try { await api(`/api/status?token=${encodeURIComponent(active.token)}`, { method:"POST", headers: zsAuth.headers() }); poll(); }

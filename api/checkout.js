@@ -87,6 +87,7 @@ module.exports = handler(async (req, res) => {
     mode,
     total,
     amount: order.P,
+    items: cart.lines.map((l) => ({ name: l.name, qty: l.qty })),
     expiresAt,
   });
 });
