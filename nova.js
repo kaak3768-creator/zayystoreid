@@ -19,7 +19,7 @@
   /* 1. teks mengetik di hero */
   const typeEl = $("#novaType");
   if (typeEl) {
-    const words = ["Akun Minecraft", "Skin custom", "Server premium", "Plugin & Mod", "Minecoins"];
+    const words = localStorage.getItem("zs_lang") === "en" ? ["Minecraft Accounts", "Custom Skins", "Premium Servers", "Plugins & Mods", "Minecoins"] : ["Akun Minecraft", "Skin custom", "Server premium", "Plugin & Mod", "Minecoins"];
     if (reduce) typeEl.textContent = words[0];
     else {
       let w = 0, i = 0, del = false;
