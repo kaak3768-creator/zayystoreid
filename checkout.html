@@ -34,7 +34,7 @@
     <section class="bl-card" id="blAddBox" hidden><header><h2>Tambahan <i>Opsional</i></h2><p>Centang bila ingin ditambahkan.</p></header><div id="blAdds"></div></section>
     <section class="bl-card"><header><h2>Konfirmasi &amp; Pembayaran</h2><p>Periksa pesananmu, lalu bayar.</p></header>
       <div class="bl-sum"><h3>Ringkasan Pesanan</h3><div id="blSum"></div></div>
-      <div class="bl-pay"><h3>Metode Pembayaran</h3><label class="bl-qris"><input type="radio" name="pay" value="qris" checked><b>QRIS</b><span>Scan pakai m-banking / e-wallet apa pun</span><i>✓</i></label><label class="bl-qris"><input type="radio" name="pay" value="store"><b>Gerai</b><span>Indomaret / Alfamart, bayar tunai pakai kode</span><i>✓</i></label></div>
+      <div class="bl-pay"><h3>Metode Pembayaran</h3><details class="bl-group" open><summary>QRIS</summary><label class="bl-qris"><input type="radio" name="pay" value="qris" checked><b>QRIS</b><span><strong>QRIS</strong>Scan pakai m-banking / e-wallet apa pun</span><i>✓</i></label></details><details class="bl-group" open><summary>Gerai</summary><label class="bl-qris"><input type="radio" name="pay" value="indomaret"><b><img src="img/indomaret.png" alt=""></b><span><strong>Indomaret</strong>Bayar tunai di kasir pakai kode</span><i>✓</i></label><label class="bl-qris"><input type="radio" name="pay" value="alfamart"><b><img src="img/alfamart.png" alt=""></b><span><strong>Alfamart</strong>Bayar tunai di kasir pakai kode</span><i>✓</i></label></details></div>
       <p class="bl-err" id="blErr" role="alert" hidden></p>
       <button class="bl-btn" id="blPay">Bayar</button>
       <p class="bl-terms">Dengan membayar, kamu menyetujui <a href="syarat.html" target="_blank" rel="noopener">Syarat &amp; Ketentuan</a>.</p>

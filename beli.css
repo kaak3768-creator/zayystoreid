@@ -63,3 +63,12 @@ body.co-page{isolation:isolate}
 @media(min-width:1240px){.co-vid{display:block;position:fixed;left:0;top:0;width:calc((100% - 1040px) / 2);height:100%;object-fit:cover;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 40%,#000000d9 55%,#00000099 70%,#00000040 85%,transparent);mask-image:linear-gradient(90deg,#000 40%,#000000d9 55%,#00000099 70%,#00000040 85%,transparent)}}
 html body.co-page{background:#0285c4!important}
 label.bl-qris{cursor:pointer;margin-bottom:8px;position:relative}label.bl-qris input{position:absolute;opacity:0}label.bl-qris b{min-width:54px;text-align:center}label.bl-qris:not(:has(input:checked)){border-color:#cfe0f7;background:#fff}label.bl-qris:not(:has(input:checked)) i{visibility:hidden}label.bl-qris:has(input:focus-visible){outline:2px solid #0a63c9;outline-offset:2px}
+/* kategori metode pembayaran */
+.bl-group{border:1px solid #dbe5f3;border-radius:14px;margin-bottom:10px;overflow:hidden}
+.bl-group summary{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#f8fafc;font:600 14px Poppins,sans-serif;color:#142744;cursor:pointer;list-style:none}
+.bl-group summary::-webkit-details-marker{display:none}
+.bl-group summary:after{content:"v";font-size:12px;width:22px;height:22px;border:1px solid #cbd5e1;border-radius:50%;display:grid;place-items:center}
+.bl-group[open] summary:after{transform:rotate(180deg)}
+.bl-group label.bl-qris{margin:10px}
+.bl-group label.bl-qris b img{display:block;width:44px;height:22px;object-fit:contain;margin:0 auto}
+.bl-group label.bl-qris span strong{display:block;font-size:14px;font-weight:600;color:#142744}

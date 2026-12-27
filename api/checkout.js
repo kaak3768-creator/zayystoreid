@@ -48,13 +48,14 @@ module.exports = handler(async (req, res) => {
   const cfg = midtransConfig();
   const now = Date.now();
   // Kode gerai dibayar tunai di kasir, jadi masa berlakunya 24 jam; QRIS 30 menit.
-  const gerai = body.pay === 'store';
+  const toko = ['indomaret', 'alfamart'].includes(body.pay) ? [body.pay] : body.pay === 'store' ? ['indomaret', 'alfamart'] : null;
+  const gerai = Boolean(toko);
   const minutes = gerai ? 24 * 60 : 30;
   const expiresAt = now + minutes * 60_000;
   const startTime = new Date(now + 7 * 3600_000).toISOString().slice(0, 19).replace('T', ' ') + ' +0700';
   const snap = await midtrans('POST', cfg.snapUrl, {
     transaction_details: { order_id: orderId, gross_amount: total },
-    enabled_payments: gerai ? ['indomaret', 'alfamart'] : ['other_qris'],
+    enabled_payments: toko || ['other_qris'],
     customer_details: { first_name: name, email, phone: '+' + wa },
     expiry: { start_time: startTime, unit: 'minutes', duration: minutes },
     page_expiry: { unit: 'minutes', duration: minutes },
