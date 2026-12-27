@@ -4,10 +4,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="icon" href="img/logo-64.png?v=5" type="image/png"><link rel="apple-touch-icon" href="img/logo-192.png?v=5">
 <link rel="stylesheet" href="style.css?v=20261113"><link rel="stylesheet" href="theme.css?v=20261224"><link rel="stylesheet" href="sv-theme.css?v=20261224">
-<link rel="stylesheet" href="beli.css?v=12"><link rel="preconnect" href="https://app.sandbox.midtrans.com">
-<link rel="preconnect" href="https://app.midtrans.com">
-<link rel="preconnect" href="https://api.sandbox.midtrans.com">
-</head>
+<link rel="stylesheet" href="beli.css?v=12"></head>
 <body class="co-page">
 <video class="co-vid" muted loop autoplay playsinline aria-hidden="true"></video>
 <script>if (matchMedia("(min-width:1240px)").matches) document.querySelector(".co-vid").src = "video/checkout-bg.mp4";</script>
@@ -34,7 +31,7 @@
     <section class="bl-card" id="blAddBox" hidden><header><h2>Tambahan <i>Opsional</i></h2><p>Centang bila ingin ditambahkan.</p></header><div id="blAdds"></div></section>
     <section class="bl-card"><header><h2>Konfirmasi &amp; Pembayaran</h2><p>Periksa pesananmu, lalu bayar.</p></header>
       <div class="bl-sum"><h3>Ringkasan Pesanan</h3><div id="blSum"></div></div>
-      <div class="bl-pay"><h3>Metode Pembayaran</h3><details class="bl-group" open><summary>QRIS</summary><label class="bl-qris"><input type="radio" name="pay" value="qris" checked><b>QRIS</b><span><strong>QRIS</strong>Scan pakai m-banking / e-wallet apa pun</span><i>✓</i></label></details><details class="bl-group" open><summary>Gerai</summary><label class="bl-qris"><input type="radio" name="pay" value="indomaret"><b><img src="img/indomaret.png" alt=""></b><span><strong>Indomaret</strong>Bayar tunai di kasir pakai kode</span><i>✓</i></label><label class="bl-qris"><input type="radio" name="pay" value="alfamart"><b><img src="img/alfamart.png" alt=""></b><span><strong>Alfamart</strong>Bayar tunai di kasir pakai kode</span><i>✓</i></label></details></div>
+      <div class="bl-pay"><h3>Metode Pembayaran</h3><details class="bl-group" open><summary>QRIS</summary><label class="bl-qris"><input type="radio" name="pay" value="qris" checked><b>QRIS</b><span><strong>QRIS</strong>Scan pakai m-banking / e-wallet apa pun</span><i>✓</i></label></details></div>
       <p class="bl-err" id="blErr" role="alert" hidden></p>
       <button class="bl-btn" id="blPay">Bayar</button>
       <p class="bl-terms">Dengan membayar, kamu menyetujui <a href="syarat.html" target="_blank" rel="noopener">Syarat &amp; Ketentuan</a>.</p>
@@ -51,13 +48,13 @@
       <span class="section-kicker">PEMBAYARAN</span><h2>Selesaikan <span>pembayaran</span></h2>
       <div class="pay-info">
         <div class="pay-amount"><small>Total yang harus dibayar</small><strong id="payAmount">Rp 0</strong></div>
-        <button type="button" class="primary-btn full" id="payNow" style="margin:12px 0"><span>Bayar sekarang</span></button>
+        <img id="payQr" alt="Kode QRIS" style="display:block;width:100%;max-width:280px;margin:14px auto;border-radius:12px;background:#fff"><a class="primary-btn full" id="payNow" download="qris-zayystore.png" style="margin:0 0 12px;text-decoration:none"><span>Simpan gambar QR</span></a>
         <div class="pay-timer"><span>Berlaku</span><b id="payTimer">--:--</b></div>
-        <ul class="pay-steps"><li>Tekan <b>Bayar sekarang</b></li><li>Scan QRIS dengan m-banking atau e-wallet</li><li>Halaman ini otomatis berubah saat lunas</li></ul>
+        <ul class="pay-steps"></ul>
         <div class="pay-status"><span class="spinner"></span><span id="payStatusText">Menunggu pembayaran…</span></div>
         <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
       </div>
-      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar di simulator</span><a class="secondary-btn" href="https://simulator.sandbox.midtrans.com/" target="_blank" rel="noopener">Buka simulator Midtrans</a></div>
+      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar tanpa uang asli</span><button type="button" class="secondary-btn" id="simPay">Simulasikan bayar</button></div>
       <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Cek Pesanan”</button>
     </section>
 
@@ -79,6 +76,6 @@
   </div></div>
 
 <script src="auth.js?v=20261113"></script>
-<script src="checkout.js?v=20261227"></script>
-<script src="beli.js?v=6"></script>
+<script src="checkout.js?v=20261228"></script>
+<script src="beli.js?v=7"></script>
 </body></html>

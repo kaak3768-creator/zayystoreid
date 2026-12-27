@@ -1,4 +1,4 @@
-/* ZayyStore — checkout Midtrans Snap: form data → popup bayar → polling status → pengiriman otomatis */
+/* ZayyStore — checkout QRIS KiPay: form data → tampilkan QR → polling status → pengiriman otomatis */
 (() => {
   const $ = (s, r=document) => r.querySelector(s);
   const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -18,8 +18,7 @@
 
   const modal = $("#checkoutModal");
   const steps = { pay:$("#stepPay"), done:$("#stepDone"), end:$("#stepEnd") };
-  let active = null;          // {token, orderId, amount, expiresAt, mode, snapToken, ...}
-  let snapLoading = null;
+  let active = null;          // {token, orderId, amount, expiresAt, mode, mode}
   let pollTimer = null, tickTimer = null, polling = false;
 
   /* ---------- tampilan ---------- */
@@ -46,52 +45,20 @@
     LS.set("zs_orders", list.slice(0, 25));
   }
 
-  /* ---------- langkah 2: bayar lewat Midtrans ---------- */
-  function loadSnap(src, clientKey) {
-    if (window.snap) return Promise.resolve();
-    return snapLoading ||= new Promise((ok, no) => {
-      const s = document.createElement("script");
-      s.src = src; s.setAttribute("data-client-key", clientKey);
-      s.onload = () => ok();
-      s.onerror = () => { s.remove(); snapLoading = null; no(new Error("snap.js gagal dimuat")); };
-      document.head.appendChild(s);
-    });
-  }
-
-  let paying = false; // cegah popup dibuka dua kali
-  async function paySnap() {
-    if (!active || paying) return;
-    paying = true;
-    const { snapToken, snapJs, clientKey } = active;
-    try {
-      await loadSnap(snapJs, clientKey);
-      try { window.snap.hide(); } catch {} // tutup sisa popup sebelumnya
-      window.snap.pay(snapToken, {
-        onSuccess: () => poll(),
-        onPending: () => poll(),
-        onError: () => toast("Pembayaran gagal. Coba metode lain."),
-        onClose: () => poll(),
-      });
-    } catch {
-      toast("Pembayaran belum bisa dibuka. Tekan Bayar lagi.");
-    } finally { paying = false; }
-  }
-
+  /* ---------- langkah 2: bayar lewat QRIS ---------- */
   function startPay(o) {
     stopTimers();
-    active = { token:o.token, orderId:o.orderId, amount:o.amount, expiresAt:o.expiresAt, mode:o.mode,
-      snapToken:o.snapToken, payMethod:o.payMethod, redirectUrl:o.redirectUrl, clientKey:o.clientKey, snapJs:o.snapJs };
+    active = { token:o.token, orderId:o.orderId, amount:o.amount, expiresAt:o.expiresAt, mode:o.mode };
     show("pay");
     $("#payAmount").textContent = money(o.amount);
     $("#payOrderId").textContent = o.orderId;
     $("#payStatusText").textContent = "Menunggu pembayaran…";
-    $(".pay-steps").innerHTML = o.payMethod === "store"
-      ? "<li>Tekan <b>Bayar sekarang</b>, pilih Indomaret atau Alfamart</li><li>Tunjukkan kode bayar ke kasir</li><li>Pesanan diproses otomatis setelah lunas</li>"
-      : "<li>Tekan <b>Bayar sekarang</b></li><li>Scan QRIS dengan m-banking atau e-wallet</li><li>Halaman ini otomatis berubah saat lunas</li>";
+    const qr = `/api/status?qr=1&token=${encodeURIComponent(o.token)}`;
+    $("#payQr").src = qr; $("#payNow").href = qr;
+    $(".pay-steps").innerHTML = "<li>Scan QRIS di atas (atau simpan gambarnya lalu unggah di m-banking / e-wallet)</li><li>Bayar <b>persis sesuai nominal</b>, termasuk angka unik di belakang</li><li>Halaman ini otomatis berubah saat lunas</li>";
     $("#sandboxBox").hidden = o.mode !== "sandbox" || !(window.zsAuth && zsAuth.isAdmin()); // info uji coba hanya untuk admin
     tick(); tickTimer = setInterval(tick, 1000);
-    pollTimer = setInterval(poll, 3000); poll();
-    paySnap();
+    pollTimer = setInterval(poll, 4000); poll();
   }
 
   function tick() {
@@ -119,7 +86,11 @@
     } finally { polling = false; }
   }
 
-  $("#payNow").addEventListener("click", paySnap);
+  $("#simPay").addEventListener("click", async () => {
+    if (!active) return;
+    try { await api(`/api/status?token=${encodeURIComponent(active.token)}`, { method:"POST", headers: zsAuth.headers() }); poll(); }
+    catch (e) { toast(e.message); }
+  });
   $("#payClose").addEventListener("click", closeModal);
 
   /* ---------- langkah 3: selesai ---------- */
@@ -206,5 +177,5 @@
   // tab lain/ponsel dibuka kembali setelah bayar di aplikasi bank -> segera cek status
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active && modal.classList.contains("open") && !steps.pay.hidden) poll(); });
 
-  window.ZSCheckout = { preload: c => { if (c) loadSnap(c.snapJs, c.clientKey).catch(() => {}); }, start: o => { openModal(); upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); startPay(o); }, openOrder };
+  window.ZSCheckout = { start: o => { openModal(); upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); startPay(o); }, openOrder };
 })();

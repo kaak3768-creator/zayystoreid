@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Server lokal untuk uji coba TANPA internet/akun Midtrans:  npm run dev   ->  http://localhost:3000
+ * Server lokal untuk uji coba TANPA internet/akun KiPay:  npm run dev   ->  http://localhost:3000
  *  - menyajikan file statis + semua fungsi di /api (mirip Vercel)
- *  - menjalankan MOCK Midtrans (sandbox) & MOCK Redis di port 4010
+ *  - menjalankan MOCK KiPay (sandbox) & MOCK Redis di port 4010
  *    (QR mock hanya gambar contoh, tidak bisa discan — hanya untuk cek tampilan/alur)
- * Untuk uji dengan Midtrans sungguhan: jalankan dengan `npm run dev:real` (butuh .env.local berisi kunci sandbox Midtrans).
+ * Untuk uji dengan KiPay sungguhan: jalankan dengan `npm run dev:real` (butuh .env.local berisi kunci sandbox KiPay).
  */
 const http = require('http');
 const fs = require('fs');
@@ -27,11 +27,9 @@ for (const f of ['.env.local', '.env']) {
 /* ------------------------------ MOCK ------------------------------ */
 function startMock() {
   const MOCK_PORT = 4010;
-  process.env.MIDTRANS_BASE_URL = `http://localhost:${MOCK_PORT}`;
-  process.env.MIDTRANS_SERVER_KEY = 'mock-server-key';
-  process.env.MIDTRANS_CLIENT_KEY = 'mock-client-key';
-  process.env.MIDTRANS_SIGNATURE_KEY = 'mock-signature-key';
-  process.env.MIDTRANS_IS_PRODUCTION = 'false';
+  process.env.KIPAY_BASE_URL = `http://localhost:${MOCK_PORT}`;
+  process.env.KIPAY_API_KEY = 'mock-key';
+  process.env.KIPAY_WEBHOOK_SECRET = 'mock-secret';
   if (!process.env.MOCK_NO_REDIS) process.env.UPSTASH_REDIS_REST_URL = process.env.UPSTASH_REDIS_REST_URL || `http://localhost:${MOCK_PORT}/redis`;
   process.env.UPSTASH_REDIS_REST_TOKEN = process.env.UPSTASH_REDIS_REST_TOKEN || 'mock';
   process.env.ADMIN_TOKEN = process.env.ADMIN_TOKEN || 'admin-token-for-local-testing';
@@ -42,14 +40,16 @@ function startMock() {
   const kv = new Map(); // string | array
   const exp = new Map();
   async function sendWebhook(tx) {
-    const b = { ...tx, signature_key: crypto.createHash('sha512').update(`${tx.order_id}${tx.status_code}${tx.gross_amount}mock-signature-key`).digest('hex') };
+    const body = JSON.stringify({ event: 'transaction.paid', transaction: tx });
+    const ts = String(Math.floor(Date.now() / 1000)), id = crypto.randomUUID();
+    const sig = 'sha256=' + crypto.createHmac('sha256', 'mock-secret').update(`${ts}.${id}.${body}`).digest('hex');
     try {
-      const r = await fetch(`http://localhost:${PORT}/api/webhook`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
-      console.log('[mock-midtrans] notifikasi ->', r.status);
-    } catch (e) { console.log('[mock-midtrans] notifikasi gagal', e.message); }
+      const r = await fetch(`http://localhost:${PORT}/api/webhook`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Webhook-Timestamp': ts, 'X-Webhook-Delivery': id, 'X-Webhook-Signature': sig }, body });
+      console.log('[mock-kipay] webhook ->', r.status);
+    } catch (e) { console.log('[mock-kipay] webhook gagal', e.message); }
   }
-  // snap.js palsu: tombol OK = bayar berhasil
-  const SNAPJS = "window.snap={pay:(t,c)=>{if(!confirm('SIMULASI: bayar pesanan ini?'))return c.onClose&&c.onClose();fetch('http://localhost:4010/pay/'+t,{method:'POST'}).then(()=>c.onSuccess&&c.onSuccess({}))}};";
+  // QR contoh (PNG kosong), tidak bisa discan
+  const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
 
   http.createServer(async (req, res) => {
     const chunks = []; for await (const c of req) chunks.push(c);
@@ -77,22 +77,21 @@ function startMock() {
       }
     }
 
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    if (u.pathname === '/snap/snap.js') { res.writeHead(200, { 'Content-Type': 'text/javascript' }); return res.end(SNAPJS); }
-    if (req.method === 'POST' && u.pathname === '/snap/v1/transactions') {
-      const b = JSON.parse(raw).transaction_details; const token = crypto.randomBytes(8).toString('hex');
-      txs.set(token, b); return json(201, { token, redirect_url: `http://localhost:${PORT}/` });
+    let m = u.pathname.match(/^\/api\/pay\/mock-key\/transactions(?:\/([\w-]+))?(\/simulate|\/qr\.png)?$/);
+    if (m && req.method === 'POST' && !m[1]) {
+      const b = JSON.parse(raw); const trx = 'SBX-' + crypto.randomBytes(4).toString('hex').toUpperCase();
+      const exp = new Date(Date.now() + 86400e3 + 7 * 3600e3).toISOString().slice(0, 19).replace('T', ' ');
+      const tx = { trx_id: trx, mode: 'sandbox', requested_amount: b.amount, unique_code: 215, amount: b.amount + 215, status: 'pending', expires_at: exp };
+      txs.set(trx, tx); return json(201, tx);
     }
-    let m = u.pathname.match(/^\/pay\/(\w+)$/);
     if (m && txs.has(m[1])) {
-      const b = txs.get(m[1]);
-      const tx = { status_code: '200', order_id: b.order_id, gross_amount: b.gross_amount.toFixed(2), transaction_status: 'settlement', payment_type: 'qris' };
-      txs.set(b.order_id, tx); setTimeout(() => sendWebhook(tx), 100); return json(200, tx);
+      const tx = txs.get(m[1]);
+      if (m[2] === '/qr.png') { res.writeHead(200, { 'Content-Type': 'image/png' }); return res.end(PNG); }
+      if (m[2] === '/simulate') { tx.status = 'paid'; setTimeout(() => sendWebhook(tx), 100); }
+      return json(200, tx);
     }
-    m = u.pathname.match(/^\/v2\/([^/]+)\/status$/);
-    if (m) return json(200, txs.get(m[1]) || { status_code: '404' });
     json(404, { error: 'not found' });
-  }).listen(MOCK_PORT, () => console.log(`[mock] Midtrans + Redis palsu aktif di :${MOCK_PORT}  (mode uji — bukan pembayaran sungguhan)`));
+  }).listen(MOCK_PORT, () => console.log(`[mock] KiPay + Redis palsu aktif di :${MOCK_PORT}  (mode uji — bukan pembayaran sungguhan)`));
 }
 
 if (MOCK) startMock();
@@ -121,4 +120,4 @@ http.createServer(async (req, res) => {
   if (!f.startsWith(ROOT) || blocked.test(p) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.statusCode = 404; return res.end('Not found'); }
   res.setHeader('Content-Type', TYPES[path.extname(f)] || 'application/octet-stream');
   fs.createReadStream(f).pipe(res);
-}).listen(PORT, () => console.log(`ZayyStore dev  ->  http://localhost:${PORT}${MOCK ? '   (mode MOCK)' : '   (Midtrans sungguhan)'}`));
+}).listen(PORT, () => console.log(`ZayyStore dev  ->  http://localhost:${PORT}${MOCK ? '   (mode MOCK)' : '   (KiPay sungguhan)'}`));

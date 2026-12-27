@@ -28,13 +28,13 @@
       <span class="section-kicker">PEMBAYARAN</span><h2>Selesaikan <span>pembayaran</span></h2>
       <div class="pay-info">
         <div class="pay-amount"><small>Total yang harus dibayar</small><strong id="payAmount">Rp 0</strong></div>
-        <button type="button" class="primary-btn full" id="payNow" style="margin:12px 0"><span>Bayar sekarang</span></button>
+        <img id="payQr" alt="Kode QRIS" style="display:block;width:100%;max-width:280px;margin:14px auto;border-radius:12px;background:#fff"><a class="primary-btn full" id="payNow" download="qris-zayystore.png" style="margin:0 0 12px;text-decoration:none"><span>Simpan gambar QR</span></a>
         <div class="pay-timer"><span>Berlaku</span><b id="payTimer">--:--</b></div>
-        <ul class="pay-steps"><li>Tekan <b>Bayar sekarang</b></li><li>Scan QRIS dengan m-banking atau e-wallet</li><li>Halaman ini otomatis berubah saat lunas</li></ul>
+        <ul class="pay-steps"></ul>
         <div class="pay-status"><span class="spinner"></span><span id="payStatusText">Menunggu pembayaran…</span></div>
         <div class="pay-meta"><span>ID Pesanan</span><b id="payOrderId">-</b></div>
       </div>
-      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar di simulator</span><a class="secondary-btn" href="https://simulator.sandbox.midtrans.com/" target="_blank" rel="noopener">Buka simulator Midtrans</a></div>
+      <div class="sandbox-box" id="sandboxBox" hidden><span>🧪 Mode sandbox, uji bayar tanpa uang asli</span><button type="button" class="secondary-btn" id="simPay">Simulasikan bayar</button></div>
       <button type="button" class="link-btn" id="payClose">Tutup — pesanan tetap tersimpan di “Cek Pesanan”</button>
     </section>
 
@@ -56,6 +56,6 @@
   </div></div>
 
 <script src="auth.js?v=20261113"></script>
-<script src="checkout.js?v=20261227"></script>
+<script src="checkout.js?v=20261228"></script>
 <script src="cek.js?v=2"></script>
 </body></html>

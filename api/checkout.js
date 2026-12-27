@@ -1,6 +1,6 @@
 'use strict';
 const crypto = require('crypto');
-const { handler, send, readJson, requireMethod, HttpError, midtrans, midtransConfig, isProduction, signToken, getSession } = require('../lib/core');
+const { handler, send, readJson, requireMethod, HttpError, kipay, kipayTime, signToken, getSession } = require('../lib/core');
 const { priceCart, getProducts, pickAddons } = require('../lib/catalog');
 const store = require('../lib/store');
 
@@ -12,15 +12,13 @@ function newOrderId() {
   return 'ZS-' + Date.now().toString(36).toUpperCase().slice(-6) + crypto.randomBytes(2).toString('hex').toUpperCase();
 }
 
-// Buat pesanan + transaksi Snap di Midtrans.
+// Buat pesanan + transaksi QRIS di KiPay.
 module.exports = handler(async (req, res) => {
   requireMethod(req, 'POST');
   const body = await readJson(req);
 
   const session = getSession(req);
   if (!session) throw new HttpError(401, 'Kamu harus login dulu. Daftar akun / masuk di website, lalu coba bayar lagi.');
-  // Sandbox = pembayaran palsu. Di web asli hanya admin yang boleh, supaya produk tidak bisa diambil gratis.
-  if (!isProduction() && process.env.VERCEL && session.r !== 'admin') throw new HttpError(403, 'Pembayaran sedang dalam tahap uji coba. Coba lagi nanti.');
 
   const email = String(body.email || '').trim().toLowerCase();
   if (!EMAIL_RE.test(email)) throw new HttpError(400, 'Email tidak valid.');
@@ -45,30 +43,20 @@ module.exports = handler(async (req, res) => {
   const total = cart.total + addons.reduce((s, x) => s + x.price, 0);   // kode promo hanya memotong harga produk
 
   const orderId = newOrderId();
-  const cfg = midtransConfig();
   const now = Date.now();
-  // Kode gerai dibayar tunai di kasir, jadi masa berlakunya 24 jam; QRIS 30 menit.
-  const toko = ['indomaret', 'alfamart'].includes(body.pay) ? [body.pay] : body.pay === 'store' ? ['indomaret', 'alfamart'] : null;
-  const gerai = Boolean(toko);
-  const minutes = gerai ? 24 * 60 : 30;
-  const expiresAt = now + minutes * 60_000;
-  const startTime = new Date(now + 7 * 3600_000).toISOString().slice(0, 19).replace('T', ' ') + ' +0700';
-  const snap = await midtrans('POST', cfg.snapUrl, {
-    transaction_details: { order_id: orderId, gross_amount: total },
-    enabled_payments: toko || ['other_qris'],
-    customer_details: { first_name: name, email, phone: '+' + wa },
-    expiry: { start_time: startTime, unit: 'minutes', duration: minutes },
-    page_expiry: { unit: 'minutes', duration: minutes },
-  });
-  if (!snap.token) throw new HttpError(502, 'Respons payment gateway tidak lengkap.');
-  const mode = isProduction() ? 'live' : 'sandbox';
+  const tx = await kipay('POST', '', { amount: total, note: orderId });
+  if (!tx.trx_id || !tx.amount) throw new HttpError(502, 'Respons payment gateway tidak lengkap.');
+  const mode = tx.mode === 'sandbox' ? 'sandbox' : 'live';
+  // Sandbox = pembayaran palsu. Di web asli hanya admin yang boleh, supaya produk tidak bisa diambil gratis.
+  if (mode === 'sandbox' && process.env.VERCEL && session.r !== 'admin') throw new HttpError(403, 'Pembayaran sedang dalam tahap uji coba. Coba lagi nanti.');
+  const expiresAt = kipayTime(tx.expires_at) || now + 30 * 60_000;
 
   const order = {
     v: 1,
     o: orderId,
     t: orderId,
-    k: snap.token,
-    u: snap.redirect_url,
+    r: tx.trx_id,
+    P: Number(tx.amount), // nominal yang harus dibayar (termasuk kode unik)
     e: email,
     w: wa,
     n: name,
@@ -82,7 +70,6 @@ module.exports = handler(async (req, res) => {
     m: mode,
     ts: now,
     x: expiresAt,
-    p: gerai ? 'store' : undefined,
   };
 
   if (store.enabled()) {
@@ -90,6 +77,7 @@ module.exports = handler(async (req, res) => {
       store.setJson(`zs:order:${order.t}`, order, 365 * 86400),
       store.lpush(`zs:uorders:${order.a}`, order.t), // daftar "Cek Pesanan" milik akun
       store.lpush('zs:orders', order.t), // riwayat untuk Admin Panel
+      store.setJson(`zs:trx:${order.r}`, order.t, 365 * 86400), // untuk webhook
     ]);
   }
 
@@ -98,12 +86,7 @@ module.exports = handler(async (req, res) => {
     orderId,
     mode,
     total,
-    amount: total,
+    amount: order.P,
     expiresAt,
-    payMethod: order.p || 'qris',
-    snapToken: snap.token,
-    redirectUrl: snap.redirect_url,
-    clientKey: cfg.clientKey,
-    snapJs: cfg.snapJs,
   });
 });
