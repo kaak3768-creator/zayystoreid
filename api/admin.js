@@ -5,6 +5,7 @@
  *  POST {action:"save-product", id?, name, price, desc (singkat, di kartu), detail (deskripsi lengkap, di halaman produk), delivery, cat (id kategori, wajib), featured?: bool, bundle?: [idProduk,...], image? (foto sampul), removeImage?: bool}
  *  POST {action:"add-gallery", id, image}            -> tambah 1 foto galeri (maks 8), balasan: {token, gallery}
  *  POST {action:"set-gallery", id, order:[token,..]} -> atur urutan galeri; foto yang tidak ada di daftar dihapus
+ *  POST {action:"set-order", order:[id,..]}            -> atur urutan produk di toko
  *  POST {action:"delete-product", id}
  *  POST {action:"reset-password", email, password}
  */
@@ -177,6 +178,15 @@ module.exports = handler(async (req, res) => {
       if (!/^[A-Za-z0-9_.:-]{4,80}$/.test(t) || !(await store.getJson(`zs:order:${t}`))) throw new HttpError(404, 'Pesanan tidak ditemukan.');
       if (b.shipped === false) await store.del(`zs:ship:${t}`);
       else await store.setJson(`zs:ship:${t}`, { at: Date.now() }, 0);
+      return send(res, 200, { ok: true });
+    }
+
+    if (b.action === 'set-order') {                         // urutan tampil produk di toko
+      const list = (await store.getJson('zs:products')) || [];
+      const pos = new Map((Array.isArray(b.order) ? b.order : []).map((id, i) => [String(id), i]));
+      const at = (p) => (pos.has(p.id) ? pos.get(p.id) : Infinity);   // produk yang tidak disebut tetap di akhir
+      list.sort((x, y) => (at(x) === at(y) ? 0 : at(x) - at(y)));
+      await store.setJson('zs:products', list, 0);
       return send(res, 200, { ok: true });
     }
 
