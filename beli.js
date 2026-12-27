@@ -104,7 +104,7 @@
     if (window.zsAuth && !zsAuth.requireLogin(submit)) return;
     const btn = $("#blPay"); btn.disabled = true; btn.textContent = "Memproses…";
     try {
-      const o = await api("/api/checkout", { id: p.id, addons: picked().map((a) => a.id), name, email, wa, coupon }, zsAuth.headers());
+      const o = await api("/api/checkout", { id: p.id, addons: picked().map((a) => a.id), name, email, wa, coupon, pay: $('input[name="pay"]:checked').value }, zsAuth.headers());
       store.set("zs_name", name); store.set("zs_email", email); store.set("zs_wa62", wa);
       ZSCheckout.start(o);
     } catch (e) { $("#blErr").textContent = e.message; $("#blErr").hidden = false; }

@@ -21,6 +21,7 @@ module.exports = handler(async (req, res) => {
     total: order.T,
     amount: Number(kp.amount) || order.T,
     expiresAt: order.x,
+    payMethod: order.p || 'qris',
     createdAt: order.ts,
     snapToken: order.k,
     redirectUrl: order.u,

@@ -73,18 +73,21 @@
         onClose: () => poll(),
       });
     } catch {
-      toast("QRIS belum bisa dibuka. Tekan Bayar lagi.");
+      toast("Pembayaran belum bisa dibuka. Tekan Bayar lagi.");
     } finally { paying = false; }
   }
 
   function startPay(o) {
     stopTimers();
     active = { token:o.token, orderId:o.orderId, amount:o.amount, expiresAt:o.expiresAt, mode:o.mode,
-      snapToken:o.snapToken, redirectUrl:o.redirectUrl, clientKey:o.clientKey, snapJs:o.snapJs };
+      snapToken:o.snapToken, payMethod:o.payMethod, redirectUrl:o.redirectUrl, clientKey:o.clientKey, snapJs:o.snapJs };
     show("pay");
     $("#payAmount").textContent = money(o.amount);
     $("#payOrderId").textContent = o.orderId;
     $("#payStatusText").textContent = "Menunggu pembayaran…";
+    $(".pay-steps").innerHTML = o.payMethod === "store"
+      ? "<li>Tekan <b>Bayar sekarang</b>, pilih Indomaret atau Alfamart</li><li>Tunjukkan kode bayar ke kasir</li><li>Pesanan diproses otomatis setelah lunas</li>"
+      : "<li>Tekan <b>Bayar sekarang</b></li><li>Scan QRIS dengan m-banking atau e-wallet</li><li>Halaman ini otomatis berubah saat lunas</li>";
     $("#sandboxBox").hidden = o.mode !== "sandbox" || !(window.zsAuth && zsAuth.isAdmin()); // info uji coba hanya untuk admin
     tick(); tickTimer = setInterval(tick, 1000);
     pollTimer = setInterval(poll, 3000); poll();
@@ -94,7 +97,8 @@
   function tick() {
     if (!active) return;
     const left = Math.max(0, Math.floor((active.expiresAt - Date.now()) / 1000));
-    $("#payTimer").textContent = String(Math.floor(left/60)).padStart(2,"0") + ":" + String(left%60).padStart(2,"0");
+    const two = n => String(n).padStart(2,"0");
+    $("#payTimer").textContent = (left >= 3600 ? two(Math.floor(left/3600)) + ":" : "") + two(Math.floor(left/60) % 60) + ":" + two(left%60);
     $("#payTimer").classList.toggle("low", left < 60);
     if (left === 0 && !active.finalCheck) { active.finalCheck = true; poll(true); }
   }
