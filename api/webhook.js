@@ -5,7 +5,7 @@
  * Lalu status dibaca ulang dari API KiPay sebelum pesanan dipenuhi.
  */
 const crypto = require('crypto');
-const { handler, readRaw } = require('../lib/core');
+const { handler } = require('../lib/core');
 const { loadTransaction } = require('../lib/orders');
 const { fulfill } = require('../lib/fulfill');
 const store = require('../lib/store');
@@ -22,14 +22,29 @@ function validSignature(headers, raw) {
   return want.length === got.length && crypto.timingSafeEqual(want, got);
 }
 
+/** Body mentah. Di Vercel stream bisa sudah terpakai, jadi jangan menunggu tanpa batas. */
+function rawBody(req) {
+  const parsed = () => {
+    const b = req.body;
+    if (Buffer.isBuffer(b)) return b;
+    return Buffer.from(typeof b === 'string' ? b : JSON.stringify(b || {}));
+  };
+  if (req.readableEnded) return Promise.resolve(parsed());
+  return new Promise((ok, no) => {
+    const chunks = [];
+    const timer = setTimeout(() => { try { ok(parsed()); } catch (e) { no(e); } }, 2000);
+    req.on('data', (c) => chunks.push(c));
+    req.on('end', () => { clearTimeout(timer); ok(Buffer.concat(chunks)); });
+    req.on('error', (e) => { clearTimeout(timer); no(e); });
+  });
+}
+
 const plain = (res, status, text) => { res.statusCode = status; res.setHeader('Content-Type', 'text/plain'); res.end(text); };
 
 module.exports = handler(async (req, res) => {
   if (req.method !== 'POST') return plain(res, 405, 'method not allowed');
-  // Baca stream langsung (jangan sentuh req.body) supaya byte-nya persis seperti yang ditandatangani.
-  const raw = req.readableEnded ? await readRaw(req) : await new Promise((ok, no) => {
-    const c = []; req.on('data', (x) => c.push(x)); req.on('end', () => ok(Buffer.concat(c))); req.on('error', no);
-  });
+  // Baca stream dulu (belum menyentuh req.body) supaya byte-nya persis seperti yang ditandatangani.
+  const raw = await rawBody(req);
   if (raw.length > 100000 || !validSignature(req.headers, raw)) {
     console.error('[webhook] signature tidak cocok atau kedaluwarsa');
     return plain(res, 401, 'invalid signature');
