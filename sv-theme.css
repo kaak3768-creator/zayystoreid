@@ -181,3 +181,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .sv-promo,.sv-hot-ic,.wa-float{animation:none!important}
   .sv-card.product-card,.sv-card.product-card:hover,.sv-card.product-card.touch,.sv-section .how-card:hover{transform:none!important;transition:none}
 }
+
+.brand-logo{width:38px;height:38px;flex:0 0 auto;border-radius:10px;display:block}
+.sv-header.nova-shrink .brand-logo{transform:scale(.9)}
+@media(max-width:560px){.brand-logo{width:34px;height:34px}}
