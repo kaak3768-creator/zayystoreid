@@ -121,9 +121,9 @@
 
     g("pvBundle").innerHTML = Array.isArray(p.bundle) && p.bundle.length
       ? `<h4>🎁 Isi paket</h4><ul>${p.bundle.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>` : "";
-    const en = localStorage.getItem("zs_lang")==="en"&&p.usd>0, cur = en ? p.usd : p.price, old = en ? p.usdWas : p.was, fm = en ? (n) => "$" + Number(n).toFixed(2) : money, was = old > cur ? old : 0, save = was ? was - cur : 0;
+    const en = localStorage.getItem("zs_lang")==="en"&&p.usd>0, now = en ? p.usd : p.price, old = en ? p.usdWas : p.was, fm = en ? (n) => "$" + Number(n).toFixed(2) : money, was = old > now ? old : 0, save = was ? was - now : 0;
     g("pvWas").textContent = save ? fm(was) : "";
-    g("pvPrice").textContent = fm(cur);
+    g("pvPrice").textContent = fm(now);
     g("pvSave").textContent = save ? `Hemat ${fm(save)}` : "";
     buy.disabled = p.stock === 0 || !!p.soon;
     buy.textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok habis" : "Beli Sekarang";
