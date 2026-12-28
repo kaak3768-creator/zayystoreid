@@ -62,3 +62,7 @@ img,video{max-width:100%}
 .fx-spark{display:none!important}
 
 .zs-soon{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);z-index:4;background:#0b2447e6;color:#ffd23f;border:2px solid #ffd23f;border-radius:10px;padding:7px 14px;font:800 14px Poppins,sans-serif;letter-spacing:1px;white-space:nowrap;pointer-events:none}
+/* HP: harga coret & label hemat tidak patah, nama kategori tidak terpotong */
+.sv-card .sv-was{flex-wrap:wrap;row-gap:2px}
+.sv-card .sv-was s,.sv-card .sv-was em{white-space:nowrap}
+@media(max-width:700px){.sv-tabs .filter{flex:0 0 auto!important;min-width:84px;width:auto!important;padding-left:8px;padding-right:8px;white-space:nowrap}}

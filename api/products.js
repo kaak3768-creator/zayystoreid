@@ -9,7 +9,7 @@ const mask = (s) => { s = String(s || '').split('@')[0].replace(/[^A-Za-z0-9_. ]
 // Pembelian NYATA terbaru (sudah lunas) untuk banner "baru saja membeli". Tidak pernah dikarang.
 async function recentFeed() {
   if (!store.enabled()) return [];
-  const ids = await store.lrange('zs:orders', 0, 24);
+  const ids = await store.lrange('zs:orders', 0, 99);
   if (!ids.length) return [];
   const [os, ds] = await Promise.all([store.mget(ids.map((t) => `zs:order:${t}`)), store.mget(ids.map((t) => `zs:done:${t}`))]);
   const out = [];
@@ -21,7 +21,8 @@ async function recentFeed() {
     const extra = o.i.length > 1 ? ` +${o.i.length - 1} lainnya` : '';
     out.push({ who: mask(o.u || (o.a && o.a) || o.e), item: (first[2] || first[0]) + extra, ts: d.paidAt });
   });
-  return out.slice(0, 10);
+  // satu teks per pembeli+produk supaya notifikasi tidak terlihat mengulang
+  return out.filter((x, i) => out.findIndex((y) => y.who === x.who && y.item === x.item) === i);
 }
 
 // Daftar produk publik untuk etalase (tanpa data internal). ?feed=1 -> pembelian terbaru.
