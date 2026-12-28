@@ -47,13 +47,13 @@
   function render() {
     const photos = [p.img, ...(p.gallery || [])].filter(Boolean);
     const cover = $("#blCover");
-    if (photos.length) { cover.src = photos[0]; cover.alt = p.name; } else cover.parentNode.classList.add("empty");
+    if (photos.length) { cover.src = photos[0]; cover.alt = p.name; cover.parentNode.style.setProperty("--ph", `url("${photos[0]}")`); } else cover.parentNode.classList.add("empty");
     if (photos.length > 1) {
       const th = $("#blThumbs"); th.hidden = false;
       th.innerHTML = photos.map((u, i) => `<button type="button" class="${i ? "" : "on"}" aria-label="Foto ${i + 1}"><img src="${esc(u)}" alt=""></button>`).join("");
       th.addEventListener("click", (e) => {
         const b = e.target.closest("button"); if (!b) return;
-        cover.src = b.firstChild.src; [...th.children].forEach((x) => x.classList.toggle("on", x === b));
+        cover.src = b.firstChild.src; cover.parentNode.style.setProperty("--ph", `url("${b.firstChild.src}")`); [...th.children].forEach((x) => x.classList.toggle("on", x === b));
       });
     }
     $("#blName").textContent = p.name;

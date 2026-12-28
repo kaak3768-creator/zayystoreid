@@ -72,3 +72,9 @@ label.bl-qris{cursor:pointer;margin-bottom:8px;position:relative}label.bl-qris i
 .bl-group label.bl-qris{margin:10px}
 .bl-group label.bl-qris b img{display:block;width:44px;height:22px;object-fit:contain;margin:0 auto}
 .bl-group label.bl-qris span strong{display:block;font-size:14px;font-weight:600;color:#142744}
+
+/* Foto utuh dengan latar blur abu-abu */
+.bl-cover{background:#c3c7cd;isolation:isolate}
+.bl-cover::before{content:"";position:absolute;inset:-20px;z-index:-1;background:var(--ph,none) center/cover no-repeat;filter:blur(14px) grayscale(1) brightness(1.05)}
+.bl-cover img{object-fit:contain}
+.bl-thumbs button{background:#b9bec6}.bl-thumbs img{width:100%;height:100%;object-fit:contain}
