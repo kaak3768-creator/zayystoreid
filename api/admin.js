@@ -94,9 +94,9 @@ module.exports = handler(async (req, res) => {
 
     if (b.action === 'save-product') {
       const name = String(b.name || '').trim().slice(0, 80);
-      const price = Number(b.price);
+      const price = b.price === '' || b.price === null || b.price === undefined ? NaN : Number(b.price);
       if (name.length < 2) throw new HttpError(400, 'Nama produk minimal 2 karakter.');
-      if (!Number.isInteger(price) || price < 1000 || price > 100_000_000) throw new HttpError(400, 'Harga harus bilangan bulat, minimal Rp 1.000.');
+      if (!Number.isInteger(price) || (price !== 0 && price < 1000) || price < 0 || price > 100_000_000) throw new HttpError(400, 'Harga harus 0 (gratis) atau minimal Rp 1.000.');
       const list = (await store.getJson('zs:products')) || [];
       let p = b.id ? list.find((x) => x.id === b.id) : null;
       if (b.id && !p) throw new HttpError(404, 'Produk tidak ditemukan.');
@@ -131,7 +131,7 @@ module.exports = handler(async (req, res) => {
       const usd = toUsd(b.usd), usdOrig = toUsd(b.usdOrig);
       if (usd !== null && !(usd >= 0.1 && usd <= 100000)) throw new HttpError(400, 'Harga dollar minimal $0.10.');
       if (usdOrig !== null && !(usd !== null && usdOrig > usd && usdOrig <= 100000)) throw new HttpError(400, 'Harga asli dollar harus lebih besar dari harga jual dollar (isi keduanya).');
-      if (usd !== null) p.usd = usd; else delete p.usd;
+      if (usd !== null && price > 0) p.usd = usd; else delete p.usd;
       if (usdOrig !== null) p.usdOrig = usdOrig; else delete p.usdOrig;
       if (p.type === 'auto' && !p.autoText) throw new HttpError(400, 'Produk otomatis wajib mengisi teks yang akan dikirim ke pembeli.');
       let stockVal = null;                                  // kosong = tanpa batas

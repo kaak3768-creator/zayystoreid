@@ -2,7 +2,7 @@
 (() => {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+  const rp = (n) => Number(n || 0) === 0 ? "Gratis" : "Rp " + Number(n).toLocaleString("id-ID");
   const say = (m) => (window.toast ? window.toast(m) : null);
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -5,7 +5,7 @@
   "use strict";
   const $ = (s, r = document) => r.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const money = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+  const money = (n) => Number(n) === 0 ? "Gratis" : "Rp " + Number(n).toLocaleString("id-ID");
   const list = () => window.ZS_LIST || [];
   const catInfo = (id) => {
     for (const c of window.ZS_CATS || []) {

@@ -105,8 +105,8 @@
     upsertOrder({ orderId:s.orderId, status:"paid" });
     show("done"); window.zsConfetti && zsConfetti();
     $("#doneIcon").className = "done-icon"; $("#doneIcon").textContent = "✓";
-    $("#doneTitle").innerHTML = "Pembayaran <span>berhasil!</span>";
-    $("#doneSub").innerHTML = `ID Pesanan <b>${esc(s.orderId)}</b> • ${money(s.total)}${s.email ? `<br>Salinan detail dikirim ke <b>${esc(s.email)}</b> (cek folder spam bila belum masuk).` : ""}`;
+    $("#doneTitle").innerHTML = `${s.total === 0 ? "Pesanan" : "Pembayaran"} <span>berhasil!</span>`;
+    $("#doneSub").innerHTML = `ID Pesanan <b>${esc(s.orderId)}</b> • ${s.total === 0 ? "Gratis" : money(s.total)}${s.email ? `<br>Salinan detail dikirim ke <b>${esc(s.email)}</b> (cek folder spam bila belum masuk).` : ""}`;
     $("#deliveryList").innerHTML = (s.deliveries || []).map(d => `
       <div class="delivery ${d.manual ? "manual" : ""}">
         <div class="d-head"><b>${esc(d.title)}</b><span>× ${d.qty}</span></div>
@@ -183,5 +183,5 @@
   // tab lain/ponsel dibuka kembali setelah bayar di aplikasi bank -> segera cek status
   document.addEventListener("visibilitychange", () => { if (!document.hidden && active && modal.classList.contains("open") && !steps.pay.hidden) poll(); });
 
-  window.ZSCheckout = { start: o => { openModal(); upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); startPay(o); }, openOrder };
+  window.ZSCheckout = { start: o => { upsertOrder({ token:o.token, orderId:o.orderId, total:o.total, ts:Date.now(), status:"pending" }); if (o.free) return openOrder(o.token); openModal(); startPay(o); }, openOrder };
 })();

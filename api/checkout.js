@@ -44,8 +44,9 @@ module.exports = handler(async (req, res) => {
 
   const orderId = newOrderId();
   const now = Date.now();
-  const tx = await kipay('POST', '', { amount: total, note: orderId });
-  if (!tx.trx_id || !tx.amount) throw new HttpError(502, 'Respons payment gateway tidak lengkap.');
+  const free = total === 0; // produk gratis: tidak lewat payment gateway (harga dihitung server)
+  const tx = free ? { amount: 0, mode: 'live' } : await kipay('POST', '', { amount: total, note: orderId });
+  if (!free && (!tx.trx_id || !tx.amount)) throw new HttpError(502, 'Respons payment gateway tidak lengkap.');
   const mode = tx.mode === 'sandbox' ? 'sandbox' : 'live';
   // Sandbox = pembayaran palsu. Di web asli hanya admin yang boleh, supaya produk tidak bisa diambil gratis.
   if (mode === 'sandbox' && process.env.VERCEL && session.r !== 'admin') throw new HttpError(403, 'Pembayaran sedang dalam tahap uji coba. Coba lagi nanti.');
@@ -56,6 +57,7 @@ module.exports = handler(async (req, res) => {
     o: orderId,
     t: orderId,
     r: tx.trx_id,
+    f: free ? 1 : undefined,
     P: Number(tx.amount), // nominal yang harus dibayar (termasuk kode unik)
     e: email,
     w: wa,
@@ -77,7 +79,7 @@ module.exports = handler(async (req, res) => {
       store.setJson(`zs:order:${order.t}`, order, 365 * 86400),
       store.lpush(`zs:uorders:${order.a}`, order.t), // daftar "Cek Pesanan" milik akun
       store.lpush('zs:orders', order.t), // riwayat untuk Admin Panel
-      store.setJson(`zs:trx:${order.r}`, order.t, 365 * 86400), // untuk webhook
+      free ? null : store.setJson(`zs:trx:${order.r}`, order.t, 365 * 86400), // untuk webhook
     ]);
   }
 
@@ -87,6 +89,7 @@ module.exports = handler(async (req, res) => {
     mode,
     total,
     amount: order.P,
+    free,
     items: cart.lines.map((l) => ({ name: l.name, qty: l.qty })),
     expiresAt,
   });

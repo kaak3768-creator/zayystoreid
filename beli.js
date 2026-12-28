@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const money = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+  const money = (n) => Number(n) === 0 ? "Gratis" : "Rp " + Number(n).toLocaleString("id-ID");
   const store = { get(k) { try { return localStorage.getItem(k) || ""; } catch { return ""; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   window.toast = (m) => { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => el.classList.remove("show"), 2800); };
   const api = async (path, body, headers) => {
@@ -40,7 +40,7 @@
     $("#blSum").innerHTML = row("Produk", esc(p.name)) + row("Harga", fm(p.price)) + row("Stok", p.stock == null ? "Tersedia" : p.stock)
       + (discount ? row(`Voucher ${esc(coupon)}`, "-" + fm(discount), "disc") : "")
       + picked().map((a) => row(esc(a.name), "+" + (isUsd() ? usdFmt(a.price / 18400) : money(a.price)))).join("") + row("Total", fmTotal(), "tot");
-    $("#blPay").textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok Habis" : "Bayar " + fmTotal();
+    $("#blPay").textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok Habis" : total() === 0 ? "Ambil Gratis" : "Bayar " + fmTotal();
     $("#blPay").disabled = p.soon || p.stock === 0;
   }
 

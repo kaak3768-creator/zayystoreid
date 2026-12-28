@@ -3,7 +3,7 @@
   "use strict";
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const money = (n) => "Rp " + Number(n).toLocaleString("id-ID");
+  const money = (n) => Number(n) === 0 ? "Gratis" : "Rp " + Number(n).toLocaleString("id-ID");
   window.toast = (m) => { const el = $("#toast"); el.textContent = m; el.classList.add("show"); clearTimeout(window.toastTimer); window.toastTimer = setTimeout(() => el.classList.remove("show"), 2800); };
   const BADGE = { pending: ["Menunggu pembayaran", "wait", "Bayar"], process: ["Lunas • diproses admin", "proc", "Detail"], done: ["Selesai", "ok", "Detail"], expired: ["Kedaluwarsa", "off", ""] };
   let list = [], seq = 0;

@@ -4,7 +4,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const rp = (n) => "Rp " + Number(n || 0).toLocaleString("id-ID");
+  const rp = (n) => Number(n || 0) === 0 ? "Gratis" : "Rp " + Number(n).toLocaleString("id-ID");
   const list = () => window.ZS_LIST || [];
   const byId = (id) => list().find((p) => String(p.id) === String(id));
   const grid = $("#productGrid");
