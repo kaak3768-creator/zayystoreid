@@ -233,3 +233,4 @@ html.nova-night .checkout-modal .co-summary{background:#13244f;border-color:#274
 .pv-th img{object-fit:contain}
 /* tombol ganti bahasa jangan menutupi harga di halaman produk */
 body:has(.pv-ov.open) .zl-sw{display:none}
+.sv-was .sv-free{font:600 11px Poppins,sans-serif;color:#15924a}

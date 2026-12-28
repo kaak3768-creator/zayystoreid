@@ -126,7 +126,7 @@
     g("pvPrice").textContent = fm(now);
     g("pvSave").textContent = save ? `Hemat ${fm(save)}` : "";
     buy.disabled = p.stock === 0 || !!p.soon;
-    buy.textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok habis" : "Beli Sekarang";
+    buy.textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok habis" : p.price === 0 ? "Ambil Gratis" : "Beli Sekarang";
 
     stage.classList.toggle("is-empty", !imgs.length);
     stage.classList.toggle("is-single", imgs.length < 2);
