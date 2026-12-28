@@ -9,6 +9,8 @@ module.exports = handler(async (req, res) => {
   const session = getSession(req);
   if (!session) throw new HttpError(401, 'Silakan login dulu.');
   // POST = hapus dari riwayat akun ini saja; data pesanan tetap ada untuk admin & pembayaran
+  // akun yang sudah dihapus admin tidak boleh memakai sesi lamanya
+  if (session && session.r === 'user' && store.enabled() && !(await store.getJson(`zs:user:${session.e}`))) throw new HttpError(401, 'Akun tidak ditemukan.');
   if (req.method === 'POST') {
     const { orderId } = await readJson(req);
     if (typeof orderId !== 'string' || !/^[\w-]{1,64}$/.test(orderId)) throw new HttpError(400, 'ID pesanan tidak valid.');

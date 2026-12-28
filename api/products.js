@@ -9,7 +9,8 @@ const mask = (s) => { s = String(s || '').split('@')[0].replace(/[^A-Za-z0-9_. ]
 // Pembelian NYATA terbaru (sudah lunas) untuk banner "baru saja membeli". Tidak pernah dikarang.
 async function recentFeed() {
   if (!store.enabled()) return [];
-  const ids = await store.lrange('zs:orders', 0, 99);
+  const gone = new Set(await store.smembers('zs:adel'));
+  const ids = (await store.lrange('zs:orders', 0, 99)).filter((t) => !gone.has(t));
   if (!ids.length) return [];
   const [os, ds] = await Promise.all([store.mget(ids.map((t) => `zs:order:${t}`)), store.mget(ids.map((t) => `zs:done:${t}`))]);
   const out = [];

@@ -25,7 +25,8 @@ async function allUsers() {
 }
 
 async function loadOrders() {                       // 300 pesanan terakhir + data lunas + status kirim
-  const ids = await store.lrange('zs:orders', 0, 299);
+  const gone = new Set(await store.smembers('zs:adel'));   // riwayat yang sudah dihapus admin
+  const ids = (await store.lrange('zs:orders', 0, 299)).filter((t) => !gone.has(t));
   const [os, ds, ss] = await Promise.all([
     store.mget(ids.map((t) => `zs:order:${t}`)), store.mget(ids.map((t) => `zs:done:${t}`)), store.mget(ids.map((t) => `zs:ship:${t}`)),
   ]);
@@ -198,6 +199,21 @@ module.exports = handler(async (req, res) => {
       for (const t of Array.isArray(gone.gallery) ? gone.gallery : []) await store.del(`zs:gimg:${b.id}:${t}`).catch(() => {});
       await store.del(`zs:img:${b.id}`).catch(() => {});
       await store.del(`zs:stock:${b.id}`).catch(() => {});
+      return send(res, 200, { ok: true });
+    }
+
+    if (b.action === 'delete-order') {                      // hilang dari panel & statistik; data pembeli (Cek Pesanan) tetap aman
+      const t = String(b.trx || '');
+      if (!/^[A-Za-z0-9_.:-]{4,80}$/.test(t) || !(await store.getJson(`zs:order:${t}`))) throw new HttpError(404, 'Pesanan tidak ditemukan.');
+      await store.sadd('zs:adel', t);
+      return send(res, 200, { ok: true });
+    }
+
+    if (b.action === 'delete-user') {                       // akun benar-benar dihapus (email bisa daftar ulang)
+      const email = String(b.email || '').trim().toLowerCase();
+      if (!(await store.getJson(`zs:user:${email}`))) throw new HttpError(404, 'User tidak ditemukan.');
+      for (const k of [`zs:user:${email}`, `zs:fail:${email}`, `zs:uorders:${email}`, `zs:uhide:${email}`]) await store.del(k);
+      await store.srem('zs:users', email);
       return send(res, 200, { ok: true });
     }
 

@@ -69,6 +69,7 @@ function startMock() {
         case 'LPUSH': { const l = kv.get(k) || []; l.unshift(a[1]); kv.set(k, l); return json(200, { result: l.length }); }
         case 'LRANGE': { const l = kv.get(k) || []; return json(200, { result: l.slice(+a[1], +a[2] === -1 ? undefined : +a[2] + 1) }); }
         case 'SADD': { const l = kv.get(k) || []; if (!l.includes(a[1])) l.push(a[1]); kv.set(k, l); return json(200, { result: 1 }); }
+        case 'SREM': { kv.set(k, (kv.get(k) || []).filter((x) => x !== a[1])); return json(200, { result: 1 }); }
         case 'SMEMBERS': return json(200, { result: kv.get(k) || [] });
         case 'MGET': return json(200, { result: a.map((x) => kv.get(x) ?? null) });
         case 'INCRBY': { const v = Number(kv.get(k) ?? 0) + Number(a[1]); kv.set(k, String(v)); return json(200, { result: v }); }
