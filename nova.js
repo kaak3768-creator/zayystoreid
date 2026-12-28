@@ -19,7 +19,7 @@
   /* 1. teks mengetik di hero */
   const typeEl = $("#novaType");
   if (typeEl) {
-    const words = localStorage.getItem("zs_lang") === "en" ? ["Minecraft Accounts", "Custom Skins", "Premium Servers", "Plugins & Mods", "Minecoins"] : ["Akun Minecraft", "Skin custom", "Server premium", "Plugin & Mod", "Minecoins"];
+    const words = ["Akun Minecraft", "Skin custom", "Server premium", "Plugin & Mod", "Minecoins"];
     if (reduce) typeEl.textContent = words[0];
     else {
       let w = 0, i = 0, del = false;
@@ -68,7 +68,7 @@
     strip.hidden = !ids.length;
     $("#novaRecentRow").innerHTML = ids.map((id) => {
       const p = byId(id);
-      return `<button type="button" class="nova-chip" data-id="${esc(id)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="ph">🎮</div>'}<span><b>${esc(p.name)}</b><em>${localStorage.getItem("zs_lang")==="en"&&p.usd>0?"$"+p.usd.toFixed(2):rp(p.price)}</em></span></button>`;
+      return `<button type="button" class="nova-chip" data-id="${esc(id)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="ph">🎮</div>'}<span><b>${esc(p.name)}</b><em>${rp(p.price)}</em></span></button>`;
     }).join("");
   }
   function remember(id) {
@@ -132,7 +132,7 @@
         .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.price - b.price).slice(0, 2);
       if (!picks.length) { up.hidden = true; return; }
       up.hidden = false;
-      up.innerHTML = '<h4>✨ Mungkin kamu suka</h4><div class="nova-up-row">' + picks.map((p) => `<button type="button" data-id="${esc(p.id)}"><span><b>${esc(p.name)}</b><em>${localStorage.getItem("zs_lang")==="en"&&p.usd>0?"$"+p.usd.toFixed(2):rp(p.price)}</em></span><i>+ Tambah</i></button>`).join("") + "</div>";
+      up.innerHTML = '<h4>✨ Mungkin kamu suka</h4><div class="nova-up-row">' + picks.map((p) => `<button type="button" data-id="${esc(p.id)}"><span><b>${esc(p.name)}</b><em>${rp(p.price)}</em></span><i>+ Tambah</i></button>`).join("") + "</div>";
     };
     up.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-id]"); if (!b) return;
