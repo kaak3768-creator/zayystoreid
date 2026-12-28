@@ -126,6 +126,13 @@ module.exports = handler(async (req, res) => {
         if (!Number.isInteger(orig) || orig <= price || orig > 100_000_000) throw new HttpError(400, 'Harga asli harus bilangan bulat dan lebih besar dari harga jual (kosongkan bila tanpa diskon).');
         p.orig = orig;
       } else delete p.orig;
+      // Harga dollar (opsional), hanya untuk tampilan mode Internasional; yang ditagih tetap Rupiah.
+      const toUsd = (v) => (v === '' || v === null || v === undefined) ? null : Math.round(Number(v) * 100) / 100;
+      const usd = toUsd(b.usd), usdOrig = toUsd(b.usdOrig);
+      if (usd !== null && !(usd >= 0.1 && usd <= 100000)) throw new HttpError(400, 'Harga dollar minimal $0.10.');
+      if (usdOrig !== null && !(usd !== null && usdOrig > usd && usdOrig <= 100000)) throw new HttpError(400, 'Harga asli dollar harus lebih besar dari harga jual dollar (isi keduanya).');
+      if (usd !== null) p.usd = usd; else delete p.usd;
+      if (usdOrig !== null) p.usdOrig = usdOrig; else delete p.usdOrig;
       if (p.type === 'auto' && !p.autoText) throw new HttpError(400, 'Produk otomatis wajib mengisi teks yang akan dikirim ke pembeli.');
       let stockVal = null;                                  // kosong = tanpa batas
       if (b.stock !== '' && b.stock !== null && b.stock !== undefined) {

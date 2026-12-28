@@ -68,7 +68,7 @@
     strip.hidden = !ids.length;
     $("#novaRecentRow").innerHTML = ids.map((id) => {
       const p = byId(id);
-      return `<button type="button" class="nova-chip" data-id="${esc(id)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="ph">🎮</div>'}<span><b>${esc(p.name)}</b><em>${rp(p.price)}</em></span></button>`;
+      return `<button type="button" class="nova-chip" data-id="${esc(id)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : '<div class="ph">🎮</div>'}<span><b>${esc(p.name)}</b><em>${localStorage.getItem("zs_lang")==="en"&&p.usd>0?"$"+p.usd.toFixed(2):rp(p.price)}</em></span></button>`;
     }).join("");
   }
   function remember(id) {
@@ -132,7 +132,7 @@
         .sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || a.price - b.price).slice(0, 2);
       if (!picks.length) { up.hidden = true; return; }
       up.hidden = false;
-      up.innerHTML = '<h4>✨ Mungkin kamu suka</h4><div class="nova-up-row">' + picks.map((p) => `<button type="button" data-id="${esc(p.id)}"><span><b>${esc(p.name)}</b><em>${rp(p.price)}</em></span><i>+ Tambah</i></button>`).join("") + "</div>";
+      up.innerHTML = '<h4>✨ Mungkin kamu suka</h4><div class="nova-up-row">' + picks.map((p) => `<button type="button" data-id="${esc(p.id)}"><span><b>${esc(p.name)}</b><em>${localStorage.getItem("zs_lang")==="en"&&p.usd>0?"$"+p.usd.toFixed(2):rp(p.price)}</em></span><i>+ Tambah</i></button>`).join("") + "</div>";
     };
     up.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-id]"); if (!b) return;

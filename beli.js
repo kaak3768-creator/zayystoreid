@@ -29,12 +29,18 @@
   const picked = () => [...document.querySelectorAll("#blAdds input:checked")].map((i) => p.addons.find((a) => a.id === i.value));
   const total = () => p.price - discount + picked().reduce((s, a) => s + a.price, 0);
 
+  const isUsd = () => localStorage.getItem("zs_lang") === "en" && p.usd > 0;
+  const usdFmt = (n) => "$" + Number(n).toFixed(2);
+  // Rupiah → tampilan $ memakai perbandingan harga produk, supaya cocok dengan harga dollar yang diisi admin
+  const fm = (n) => (isUsd() ? usdFmt((n * p.usd) / p.price) : money(n));
+  const fmTotal = () => (isUsd() ? usdFmt(p.usd + (total() - p.price + discount) / 18400 - (discount * p.usd) / p.price) : money(total()));
+
   function paint() {
     const row = (a, b, c = "") => `<div class="row ${c}"><span>${a}</span><b>${b}</b></div>`;
-    $("#blSum").innerHTML = row("Produk", esc(p.name)) + row("Harga", money(p.price)) + row("Stok", p.stock == null ? "Tersedia" : p.stock)
-      + (discount ? row(`Voucher ${esc(coupon)}`, "-" + money(discount), "disc") : "")
-      + picked().map((a) => row(esc(a.name), "+" + money(a.price))).join("") + row("Total", money(total()), "tot");
-    $("#blPay").textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok Habis" : "Bayar " + money(total());
+    $("#blSum").innerHTML = row("Produk", esc(p.name)) + row("Harga", fm(p.price)) + row("Stok", p.stock == null ? "Tersedia" : p.stock)
+      + (discount ? row(`Voucher ${esc(coupon)}`, "-" + fm(discount), "disc") : "")
+      + picked().map((a) => row(esc(a.name), "+" + (isUsd() ? usdFmt(a.price / 18400) : money(a.price)))).join("") + row("Total", fmTotal(), "tot");
+    $("#blPay").textContent = p.soon ? "Coming Soon" : p.stock === 0 ? "Stok Habis" : "Bayar " + fmTotal();
     $("#blPay").disabled = p.soon || p.stock === 0;
   }
 
@@ -51,10 +57,11 @@
       });
     }
     $("#blName").textContent = p.name;
-    $("#blPrice").textContent = money(p.price);
-    if (p.was > p.price) {
-      const pct = Math.round((1 - p.price / p.was) * 100);
-      $("#blWasRow").hidden = false; $("#blWas").textContent = money(p.was); $("#blPct").textContent = `-${pct}%`;
+    $("#blPrice").textContent = fm(p.price);
+    const cur = isUsd() ? p.usd : p.price, old = isUsd() ? p.usdWas : p.was;
+    if (old > cur) {
+      const pct = Math.round((1 - cur / old) * 100);
+      $("#blWasRow").hidden = false; $("#blWas").textContent = isUsd() ? usdFmt(old) : money(old); $("#blPct").textContent = `-${pct}%`;
       $("#blBadge").hidden = false; $("#blBadge").textContent = `-${pct}%`;
     }
     $("#blDesc").innerHTML = fmt(p.detail || p.desc) || "<p>Deskripsi belum diisi.</p>";
