@@ -6,6 +6,7 @@
  */
 const { handler, send, readJson, requireMethod, HttpError, signSession, getSession, adminCreds, safeEq, hashPw, checkPw } = require('../lib/core');
 const store = require('../lib/store');
+const discord = require('../lib/discord');
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const uKey = (e) => `zs:user:${e}`;
@@ -28,6 +29,7 @@ module.exports = handler(async (req, res) => {
     const now = Date.now();
     await store.setJson(uKey(email), { email, name, pw: hashPw(pw), createdAt: now, lastSeen: now, visits: 1 }, 0);
     await store.sadd('zs:users', email);
+    await discord.newUser({ name, email, total: (await store.smembers('zs:users')).length });
     return out(res, { e: email, n: name, r: 'user' });
   }
 

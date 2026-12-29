@@ -3,6 +3,7 @@ const crypto = require('crypto');
 const { handler, send, readJson, requireMethod, HttpError, kipay, kipayTime, signToken, getSession } = require('../lib/core');
 const { priceCart, getProducts, pickAddons } = require('../lib/catalog');
 const store = require('../lib/store');
+const discord = require('../lib/discord');
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,}$/;
 const WA_RE = /^(628\d{7,11}|(?!62)[1-9]\d{7,14})$/;
@@ -82,6 +83,8 @@ module.exports = handler(async (req, res) => {
       free ? null : store.setJson(`zs:trx:${order.r}`, order.t, 365 * 86400), // untuk webhook
     ]);
   }
+
+  if (!free) await discord.pendingOrder(order);   // pesanan gratis langsung dinotifikasi saat diklaim
 
   send(res, 200, {
     token: signToken(order),
